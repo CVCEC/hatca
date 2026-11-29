@@ -7,19 +7,20 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/hat-ca.css?v=3">
+<link rel="stylesheet" href="css/hat-ca.css?v=4">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="data/bai-hat.js"></script>
-<script src="js/chung.js"></script>
+<script src="data/bai-hat-en.js"></script>
+<script src="js/chung.js?v=2"></script>
 </head>
 <body class="ttv-trang">
 
 <header class="ttv-canh hc-dau-bai">
   <div class="hc-dau-bai-trong">
-    <a class="ttv-nut-phu hc-ve" href="index.html">← Các bài</a>
+    <a class="ttv-nut-phu hc-ve" id="nut-ve" href="index.html">Các bài</a>
     <div class="hc-ten-bai">
       <span class="hc-nhan" id="nhan-bai"></span>
-      <h1 class="ttv-tieu-de" id="ten-bai"></h1>
+      <h1 class="ttv-tieu-de" id="ten-bai" lang="vi"></h1>
       <p class="hc-phu" id="en-bai" lang="en"></p>
     </div>
     <img src="https://mau.cvcec.org/assets/trau-listening.png" alt="">
@@ -39,7 +40,10 @@
 <script>
 (function () {
   "use strict";
-  var D = window.HAT_CA, tao = HC.tao;
+  var D = window.HAT_CA, tao = HC.tao, T = HC.t, bt = HC.bt, nhanBt = HC.nhanBt;
+  var E = window.HAT_CA_EN || { nguon: {}, mien: {}, bai: {} };
+  function laEn() { return HC.nn() === "en"; }
+  function chuVi(the, lop, chu) { return HC.vi(tao(the, lop, chu)); }   // chữ của bài: luôn tiếng Việt
 
   /* ---------- Chọn bài theo #ma-bai ---------- */
   var ma = decodeURIComponent(location.hash.slice(1));
@@ -47,26 +51,42 @@
   if (!b) { b = D.bai.filter(function (x) { return x.trangThai !== "du-kien"; })[0]; history.replaceState(null, "", "#" + b.ma); }
   window.addEventListener("hashchange", function () { location.reload(); });
   var p = HC.phan(b.phan);
-  document.title = b.ten + " – Hát cùng Trâu Con – Trường Tiếng Việt Của Em";
-  document.getElementById("nhan-bai").textContent = "Phần " + p.so + " · " + p.ten + " · Bài " + b.so;
-  document.getElementById("ten-bai").textContent = b.ten;
-  document.getElementById("en-bai").textContent = b.en;
-
-  // Học thử (khách chưa đăng nhập): cổng báo chế độ học, bộ mẫu tự mời đăng nhập nếu không phải bài thử
-  document.addEventListener("ttv-che-do", function () { if (window.TTV && TTV.choPhepBai) TTV.choPhepBai(b.ma); });
+  var EB = E.bai[b.ma] || {};   // lời dịch phần hướng dẫn của bài (data/bai-hat-en.js)
+  // Câu hướng dẫn của bài: tiếng Anh nếu đã có lời dịch, không thì giữ tiếng Việt
+  function dich(vi, en) { return laEn() && en ? en : vi; }
 
   var noiDung = document.getElementById("noi-dung");
   var nav = document.getElementById("buoc-nav");
 
+  function veDau() {
+    document.title = b.ten + T(" – Hát cùng Trâu Con – Trường Tiếng Việt Của Em", " – Sing with Trâu Con – Trường Tiếng Việt Của Em");
+    document.getElementById("nhan-bai").textContent = T("Phần " + p.so + " · " + p.ten + " · Bài " + b.so, "Part " + p.so + " · " + p.en + " · Lesson " + b.so);
+    document.getElementById("ten-bai").textContent = b.ten;
+    document.getElementById("en-bai").textContent = b.en;
+    nhanBt(document.getElementById("nut-ve"), "lui", T("Các bài", "Lessons"));
+    nav.setAttribute("aria-label", T("Các bước của bài", "Lesson steps"));
+  }
+  veDau();
+
+  // Học thử (khách chưa đăng nhập): cổng báo chế độ học, bộ mẫu tự mời đăng nhập nếu không phải bài thử
+  document.addEventListener("ttv-che-do", function () { if (window.TTV && TTV.choPhepBai) TTV.choPhepBai(b.ma); });
+
   /* ---------- Bài đang soạn ---------- */
   if (b.trangThai === "du-kien") {
-    nav.hidden = true;
-    var o = tao("section", "ttv-the hc-dang-soan");
-    var im = tao("img"); im.src = HC.trau("trau-peeking.png"); im.alt = ""; o.appendChild(im);
-    o.appendChild(tao("h2", "ttv-tieu-de", "Bài này đang được soạn"));
-    o.appendChild(tao("p", null, "Mình đang chuẩn bị bài “" + b.ten + "” cho các bạn. Các bạn học bài khác trước nhé!"));
-    var ve = tao("a", "ttv-nut", "Về danh sách bài"); ve.href = "index.html"; o.appendChild(ve);
-    noiDung.appendChild(o);
+    var veDangSoan = function () {
+      nav.hidden = true; noiDung.textContent = "";
+      var o = tao("section", "ttv-the hc-dang-soan");
+      var im = tao("img"); im.src = HC.trau("trau-peeking.png"); im.alt = ""; o.appendChild(im);
+      o.appendChild(tao("h2", "ttv-tieu-de", T("Bài này đang được soạn", "This lesson is being prepared")));
+      var ps = tao("p", null, T("Mình đang chuẩn bị bài “", "I'm getting “"));
+      ps.appendChild(chuVi("span", null, b.ten));
+      ps.appendChild(document.createTextNode(T("” cho các bạn. Các bạn học bài khác trước nhé!", "” ready for you. Try another lesson first!")));
+      o.appendChild(ps);
+      var ve = tao("a", "ttv-nut", T("Về danh sách bài", "Back to the lessons")); ve.href = "index.html"; o.appendChild(ve);
+      noiDung.appendChild(o);
+    };
+    veDangSoan();
+    HC.khiDoiNgonNgu(function () { veDau(); veDangSoan(); });
     return;
   }
 
@@ -77,10 +97,11 @@
   function dungNhip() { if (dangChay) { dangChay.dung(); dangChay = null; } }
 
   /* Giọng đọc (quy tắc 7): có tệp của trường (amThanh: true) thì phát tệp; chưa có thì bộ mẫu
-     tạm đọc bằng giọng máy. Chỉ gọi qua TTV.phat (hoặc TTV.giong.phat ở bản bộ mẫu cũ), không gọi speechSynthesis. */
+     tạm đọc bằng giọng máy. Chỉ gọi qua TTV.phat (hoặc TTV.giong.phat ở bản bộ mẫu cũ), không gọi speechSynthesis.
+     Lời bài luôn đọc bằng tiếng Việt, kể cả khi giao diện là tiếng Anh. */
   function phatGiong(tep, chu) {
     dungNhip();
-    var T = window.TTV, f = T && (typeof T.phat === "function" ? T.phat : (T.giong && T.giong.phat));
+    var T2 = window.TTV, f = T2 && (typeof T2.phat === "function" ? T2.phat : (T2.giong && T2.giong.phat));
     if (f) { try { return f({ tep: b.amThanh ? tep : null, chu: chu }); } catch (e) {} }
     else if (b.amThanh) HC.phatTep(tep);
   }
@@ -99,22 +120,30 @@
     } catch (e) {}
   }
 
-  /* ---------- Năm bước ---------- */
+  /* ---------- Năm bước (thêm bước 6 không tính sao) ---------- */
+  // bt: tên biểu tượng nét đơn của bộ mẫu (thay emoji ở phần giao diện)
   var BUOC = [
-    { id: "nghe", bieu: "🎵", ten: "Nghe & đọc theo", ngan: "Nghe", trau: "trau-listening.png",
-      loi: "Các bạn vỗ tay theo tiếng mõ nhé: mỗi tiếng một cái vỗ. Nghe tiếng trống “tùng” là hết một câu!" },
-    { id: "hieu", bieu: "🔍", ten: "Hiểu lời", ngan: "Hiểu lời", trau: "trau-reading.png",
-      loi: "Bài này nói gì nhỉ? Các bạn lật từng thẻ để biết nghĩa, rồi trả lời mấy câu hỏi của mình nhé." },
-    { id: "nho", bieu: "🧠", ten: "Nhớ lời", ngan: "Nhớ lời", trau: "trau-thinking.png",
-      loi: "Mình cùng học thuộc nhé! Các bạn làm lần lượt ba hoạt động: điền từ, xếp câu và che dần chữ." },
-    { id: "choi", bieu: "🎮", ten: "Chơi mà nhớ", ngan: "Chơi", trau: "trau-cheer.png",
-      loi: "Đến giờ chơi rồi! Các bạn lật thẻ tìm tiếng cùng vần, rồi tiếp sức đọc bài để đưa mình về quê nhé." },
-    { id: "cungChoi", bieu: "🤸", ten: "Cùng chơi", ngan: "Cùng chơi", trau: "trau-wave.png",
-      loi: "Bây giờ các bạn rủ cả nhà, rủ bạn bè cùng chơi trò dân gian thật nhé!" },
+    { id: "nghe", bt: "nhac", ten: ["Nghe & đọc theo", "Listen & chant along"], ngan: ["Nghe", "Listen"], trau: "trau-listening.png",
+      loi: ["Các bạn vỗ tay theo tiếng mõ nhé: mỗi tiếng một cái vỗ. Nghe tiếng trống “tùng” là hết một câu!",
+            "Clap along with the woodblock: one clap for each syllable. When you hear the drum “tùng”, that's the end of a line!"] },
+    { id: "hieu", bt: "kinh-lup", ten: ["Hiểu lời", "Understand the words"], ngan: ["Hiểu lời", "Words"], trau: "trau-reading.png",
+      loi: ["Bài này nói gì nhỉ? Các bạn lật từng thẻ để biết nghĩa, rồi trả lời mấy câu hỏi của mình nhé.",
+            "What is this piece about? Turn over each card to learn the meaning, then answer my questions."] },
+    { id: "nho", bt: "goi-y", ten: ["Nhớ lời", "Remember the words"], ngan: ["Nhớ lời", "Recall"], trau: "trau-thinking.png",
+      loi: ["Mình cùng học thuộc nhé! Các bạn làm lần lượt ba hoạt động: điền từ, xếp câu và che dần chữ.",
+            "Let's learn it by heart! Do the three activities in turn: fill in the words, order the lines, then hide and recall."] },
+    { id: "choi", bt: "tro-choi", ten: ["Chơi mà nhớ", "Play to remember"], ngan: ["Chơi", "Play"], trau: "trau-cheer.png",
+      loi: ["Đến giờ chơi rồi! Các bạn lật thẻ tìm tiếng cùng vần, rồi tiếp sức đọc bài để đưa mình về quê nhé.",
+            "Game time! Turn over cards to find rhyming words, then do the relay reading to bring me home to the village."] },
+    { id: "cungChoi", bt: "nguoi-lon", ten: ["Cùng chơi", "Play together"], ngan: ["Cùng chơi", "Group"], trau: "trau-wave.png",
+      loi: ["Bây giờ các bạn rủ cả nhà, rủ bạn bè cùng chơi trò dân gian thật nhé!",
+            "Now invite your family and friends to play a real folk game together!"] },
     // Bước cuối, không tính sao (vẫn 5 sao mỗi bài): video giảng viên âm nhạc dạy hát (b.videoGiangVien)
-    { id: "hocHat", bieu: "🎼", ten: "Học hát cùng giảng viên", ngan: "Học hát", trau: "trau-listening.png", khongSao: true,
-      loi: "Cuối cùng, mình cùng học hát với thầy cô dạy nhạc nhé! Các bạn nghe thầy cô hát từng câu rồi hát theo." }
+    { id: "hocHat", bt: "micro", ten: ["Học hát cùng giảng viên", "Sing with a teacher"], ngan: ["Học hát", "Sing"], trau: "trau-listening.png", khongSao: true,
+      loi: ["Cuối cùng, mình cùng học hát với thầy cô dạy nhạc nhé! Các bạn nghe thầy cô hát từng câu rồi hát theo.",
+            "Finally, let's learn to sing with a music teacher! Listen to each line, then sing it back."] }
   ];
+  function L(cap) { return cap[laEn() ? 1 : 0]; }
   var BUOC_CUOI_CO_SAO = 4; // "Cùng chơi"
   var buocHien = Math.max(0, BUOC.findIndex(function (x) { return !x.khongSao && !tt.sao[x.id]; }));
   if (HC.soSao(b.ma) === 5) buocHien = 0;
@@ -124,13 +153,14 @@
     BUOC.forEach(function (x, i) {
       var n = tao("button"); n.type = "button";
       if (i === buocHien) n.setAttribute("aria-current", "step");
-      n.appendChild(tao("span", "bieu", x.bieu));
-      n.appendChild(tao("span", "chu", x.ngan));
+      var bi = bt(x.bt); bi.classList.add("bieu"); n.appendChild(bi);
+      n.appendChild(tao("span", "chu", L(x.ngan)));
       if (!x.khongSao) {
         var s = tao("span", "ttv-sao" + (tt.sao[x.id] ? "" : " ttv-sao-tat"));
-        s.setAttribute("aria-label", tt.sao[x.id] ? "đã có sao" : "chưa có sao"); n.appendChild(s);
+        s.setAttribute("aria-hidden", "true"); n.appendChild(s);
       }
-      n.setAttribute("aria-label", "Bước " + (i + 1) + ": " + x.ten);
+      n.setAttribute("aria-label", T("Bước ", "Step ") + (i + 1) + ": " + L(x.ten) +
+        (x.khongSao ? "" : tt.sao[x.id] ? T(" (đã có sao)", " (star earned)") : T(" (chưa có sao)", " (no star yet)")));
       n.addEventListener("click", function () { moBuoc(i); });
       nav.appendChild(n);
     });
@@ -143,59 +173,70 @@
     hopTB.classList.add("hien"); clearTimeout(henTB);
     henTB = setTimeout(function () { hopTB.classList.remove("hien"); }, 2200);
   }
-  function nhan(noi, dung, chu) {
+  function nhan(noi, dung, chu, chuLaVi) {
     noi.textContent = "";
-    noi.appendChild(tao("span", dung ? "ttv-nhan-dung" : "ttv-nhan-sai", dung ? "Đúng rồi!" : "Thử lại nhé"));
-    if (chu) noi.appendChild(tao("span", null, chu));
+    noi.appendChild(tao("span", dung ? "ttv-nhan-dung" : "ttv-nhan-sai", dung ? T("Đúng rồi!", "Correct!") : T("Thử lại nhé", "Try again!")));
+    if (chu) noi.appendChild(chuLaVi ? chuVi("span", null, chu) : tao("span", null, chu));
   }
-  function lac(el) { el.classList.remove("lac"); void el.offsetWidth; el.classList.add("lac"); }
+  // Lắc nhẹ một lần khi sai: hiệu ứng chung của bộ mẫu
+  function lac(el) { el.classList.remove("ttv-lac"); void el.offsetWidth; el.classList.add("ttv-lac"); }
   function datSao(id) {
     if (tt.sao[id]) return;
     tt.sao[id] = true; luu(); HC.ting(); veNav();
     var n = HC.soSao(b.ma);
-    thongBao(n === 5 ? "Đủ 5 sao! Các bạn đã thuộc bài!" : "Được 1 sao! (" + n + "/5)");
+    thongBao(n === 5 ? T("Đủ 5 sao! Các bạn đã thuộc bài!", "5 stars! You know this piece by heart!") : T("Được 1 sao! (", "You earned a star! (") + n + "/5)");
     if (n === 5) { var x = veXongBai(); noiDung.insertBefore(x, noiDung.children[2] || null); x.scrollIntoView({ behavior: "smooth", block: "center" }); }
   }
   function ghiXong(k) { if (!tt.xong[k]) { tt.xong[k] = true; luu(); } }
+  // Nút EN (hệ nút chung): mở phần giải thích tiếng Anh; ở chế độ English thì mở sẵn
   function nutEn(idDich) {
-    var n = tao("button", "hc-en", "EN"); n.type = "button"; n.lang = "en";
-    n.setAttribute("aria-expanded", "false"); n.setAttribute("aria-controls", idDich);
+    var mo0 = laEn();
+    var n = tao("button", "ttv-nut-en hc-en", "English"); n.type = "button"; n.lang = "en";
+    n.setAttribute("aria-expanded", String(mo0)); n.setAttribute("aria-controls", idDich);
+    n.setAttribute("aria-label", T("Giải thích bằng tiếng Anh", "English explanation"));
     n.addEventListener("click", function () {
       var o = document.getElementById(idDich), mo = !o.classList.contains("mo");
       o.classList.toggle("mo", mo); n.setAttribute("aria-expanded", mo ? "true" : "false");
     });
     return n;
   }
-  function the(tieuDe, nutPhai) {
+  function giaiEn(id, chu, lop) { var e = tao("p", "hc-giai-en" + (lop ? " " + lop : "") + (laEn() ? " mo" : ""), chu); e.id = id; e.lang = "en"; return e; }
+  // tieuDe: chuỗi hoặc phần tử; btTen: biểu tượng trước tiêu đề
+  function the(tieuDe, nutPhai, btTen) {
     var o = tao("section", "hc-the");
     if (tieuDe) {
-      var d = tao("div", "hc-the-dau"); d.appendChild(tao("h3", null, tieuDe));
+      var d = tao("div", "hc-the-dau"), h = tao("h3");
+      if (btTen) h.appendChild(bt(btTen));
+      if (typeof tieuDe === "string") h.appendChild(document.createTextNode(tieuDe)); else h.appendChild(tieuDe);
+      d.appendChild(h);
       if (nutPhai) d.appendChild(nutPhai);
       o.appendChild(d);
     }
     return o;
   }
-  function nut(lop, chu, bam) { var n = tao("button", lop, chu); n.type = "button"; n.addEventListener("click", bam); return n; }
+  function nut(lop, chu, bam) { var n = tao("button", lop, chu); n.type = "button"; if (bam) n.addEventListener("click", bam); return n; }
+  function nutBt(lop, ten, chu, bam, sau) { var n = nut(lop, null, bam); nhanBt(n, ten, chu, sau); return n; }
 
   /* ---------- Vẽ lời bài: mỗi tiếng một ô ---------- */
   // an(i, j, n) → true thì che tiếng thứ j của câu i (câu có n tiếng)
   function veLoi(noi, tuyChon) {
     tuyChon = tuyChon || {};
-    var khoi = tao("div", "hc-loi" + (b.loi.length > 6 ? " hc-hai-cot" : "")), o = [];
+    var khoi = chuVi("div", "hc-loi" + (b.loi.length > 6 ? " hc-hai-cot" : "")), o = [];
     b.loi.forEach(function (cau, i) {
       var dong = tao("p", "hc-cau"), ts = HC.tieng(cau); o[i] = [];
       ts.forEach(function (t, j) {
         var s = tao("span", "hc-tieng", t);
         if (tuyChon.an && tuyChon.an(i, j, ts.length)) {
           s.classList.add("an"); s.setAttribute("role", "button"); s.tabIndex = 0;
-          s.setAttribute("aria-label", "Chữ bị che, chạm để xem");
+          s.setAttribute("aria-label", T("Chữ bị che, chạm để xem", "Hidden word, tap to show"));
           s.addEventListener("click", function () { s.classList.toggle("lo"); });
         }
         dong.appendChild(s); o[i].push(s);
       });
       if (tuyChon.ngheCau) {
-        var n = nut("hc-cau-nghe", "🔊", function () { phatGiong(HC.tepCau(b, i), cau); });
-        n.setAttribute("aria-label", "Nghe câu " + (i + 1)); dong.appendChild(n);
+        var n = nut("hc-cau-nghe ttv-nut-bieu-tuong", null, function () { phatGiong(HC.tepCau(b, i), cau); });
+        n.appendChild(bt("loa")); n.lang = HC.nn();
+        n.setAttribute("aria-label", T("Nghe câu ", "Listen to line ") + (i + 1)); dong.appendChild(n);
       }
       khoi.appendChild(dong);
     });
@@ -209,48 +250,58 @@
     var r = HC.chayNhip(b.loi, b.tempo[nhip], {
       tieng: function (i, j) { boSang(o); o[i][j].classList.add("dang"); },
       xong: function () { boSang(o); dangChay = null; if (goiXong) goiXong(r); },
-      loi: function () { thongBao("Máy này chưa phát được tiếng mõ."); }
+      loi: function () { thongBao(T("Máy này chưa phát được tiếng mõ.", "This device can't play the woodblock sound.")); }
     });
     dangChay = r;
     return r;
   }
   function chonNhip() {
-    var g = tao("div", "hc-nhom"); g.setAttribute("role", "group"); g.setAttribute("aria-label", "Chọn nhịp");
-    [["cham", "🐢 Chậm"], ["vua", "🐇 Vừa"]].forEach(function (x) {
+    var g = tao("div", "hc-nhom"); g.setAttribute("role", "group"); g.setAttribute("aria-label", T("Chọn nhịp", "Choose the beat"));
+    [["cham", T("Chậm", "Slow")], ["vua", T("Vừa", "Medium")]].forEach(function (x) {
       var n = nut("", x[1], function () { nhip = x[0]; g.querySelectorAll("button").forEach(function (k) { k.setAttribute("aria-pressed", String(k === n)); }); });
       n.setAttribute("aria-pressed", String(nhip === x[0])); g.appendChild(n);
     });
     return g;
   }
+  // Nút Đọc theo nhịp ⇄ Dừng
+  function datNutDoc(n, trangThai) {
+    if (trangThai === "dung") nhanBt(n, "tam-dung", T("Dừng", "Stop"));
+    else if (trangThai === "lai") nhanBt(n, "lam-lai", T("Đọc lại", "Chant again"));
+    else nhanBt(n, "phat", T("Đọc theo nhịp", "Chant to the beat"));
+  }
 
   /* =============== BƯỚC 1: NGHE & ĐỌC THEO =============== */
   function veNghe(noi) {
-    var t = the("Lời bài"), o = veLoi(t, { ngheCau: true });
+    var t = the(T("Lời bài", "Lyrics")), o = veLoi(t, { ngheCau: true });
     var hang = tao("div", "hc-hang-nut");
-    var nutDoc = nut("ttv-nut", "▶ Đọc theo nhịp", function () {
-      if (dangChay) { dungNhip(); boSang(o); nutDoc.textContent = "▶ Đọc theo nhịp"; return; }
+    var nutDoc = nut("ttv-nut", null, function () {
+      if (dangChay) { dungNhip(); boSang(o); datNutDoc(nutDoc); return; }
       HC.moAmThanh(); dungGiong();
-      trung = {}; soVo = 0; var batDau = Date.now(); ketQua.textContent = "Vỗ tay vào đây theo nhịp nhé! Mỗi tiếng một cái vỗ.";
-      nutDoc.textContent = "⏹ Dừng";
+      trung = {}; soVo = 0; var batDau = Date.now(); ketQua.textContent = T("Vỗ tay vào đây theo nhịp nhé! Mỗi tiếng một cái vỗ.", "Clap here to the beat! One clap for each syllable.");
+      datNutDoc(nutDoc, "dung");
       docTheoNhip(o, function (r) {
-        nutDoc.textContent = "▶ Đọc lại";
+        datNutDoc(nutDoc, "lai");
         var tong = r.lich.length, dung = Object.keys(trung).length;
-        ketQua.textContent = soVo ? "Bạn vỗ trúng nhịp " + dung + "/" + tong + " tiếng. " + (dung >= tong * 0.7 ? "Giỏi quá!" : nhip === "vua" ? "Lần sau thử nhịp Chậm nhé!" : "Đọc lại và vỗ tay cùng mõ nhé!") : "Các bạn đã đọc hết bài theo nhịp. Lần sau vỗ tay cùng nhé!";
+        ketQua.textContent = soVo
+          ? T("Bạn vỗ trúng nhịp " + dung + "/" + tong + " tiếng. ", "You clapped on the beat for " + dung + "/" + tong + " syllables. ") +
+            (dung >= tong * 0.7 ? T("Giỏi quá!", "Great job!") : nhip === "vua" ? T("Lần sau thử nhịp Chậm nhé!", "Next time, try the Slow beat!") : T("Đọc lại và vỗ tay cùng mõ nhé!", "Chant again and clap with the woodblock!"))
+          : T("Các bạn đã đọc hết bài theo nhịp. Lần sau vỗ tay cùng nhé!", "You chanted the whole piece to the beat. Next time, clap along too!");
         datSao("nghe");
         ghiKetQua("nghe", dung, tong, batDau);
       });
     });
+    datNutDoc(nutDoc);
     hang.appendChild(nutDoc); hang.appendChild(chonNhip());
-    hang.appendChild(nut("ttv-nut-phu", "🔊 Nghe cả bài", function () { phatGiong(HC.tepCaBai(b), b.loi.join(". ")); }));
+    hang.appendChild(nutBt("ttv-nut-phu", "loa", T("Nghe cả bài", "Listen to the whole piece"), function () { phatGiong(HC.tepCaBai(b), b.loi.join(". ")); }));
     t.appendChild(hang);
 
     // Ô vỗ tay: chạm đúng lúc mõ gõ thì sáng xanh
-    var vo = tao("div", "hc-vo-tay"), nutVo = nut("", "👏", null), ketQua = tao("p", null, "Vỗ tay vào đây theo nhịp nhé! Mỗi tiếng một cái vỗ.");
-    nutVo.setAttribute("aria-label", "Vỗ tay");
+    var vo = tao("div", "hc-vo-tay"), nutVo = nut("", "👏", null), ketQua = tao("p", null, T("Vỗ tay vào đây theo nhịp nhé! Mỗi tiếng một cái vỗ.", "Clap here to the beat! One clap for each syllable."));
+    nutVo.setAttribute("aria-label", T("Vỗ tay", "Clap"));
     var trung = {}, soVo = 0;
     nutVo.addEventListener("pointerdown", function (e) {
       e.preventDefault();
-      if (!dangChay) { ketQua.textContent = "Bấm “▶ Đọc theo nhịp” trước, rồi vỗ tay theo nhé!"; return; }
+      if (!dangChay) { ketQua.textContent = T("Bấm “Đọc theo nhịp” trước, rồi vỗ tay theo nhé!", "Tap “Chant to the beat” first, then clap along!"); return; }
       soVo++;
       var bay = dangChay.bayGio(), gan = -1, lech = 9;
       dangChay.lich.forEach(function (x, k) { var d = Math.abs(x.t - bay); if (d < lech) { lech = d; gan = k; } });
@@ -259,42 +310,45 @@
       setTimeout(function () { nutVo.classList.remove("trung", "truot"); }, 160);
     });
     vo.appendChild(nutVo); vo.appendChild(ketQua); t.appendChild(vo);
-    t.appendChild(tao("p", "hc-nho-chu", b.nguon + ". " + (b.diBan || "") + (b.amThanh
+    var nguon = dich(b.nguon, E.nguon[b.nguon]) + ". " + dich(b.diBan || "", EB.diBan);
+    var giong = b.amThanh
       ? (p.id === "baihat"
-        ? " 🔊 Trâu Con hát lời bằng giọng AI để các bạn tập theo; bản hát của thầy cô đang được thu."
-        : " 🔊 Trâu Con đọc bằng giọng AI.")
-      : " Giọng đọc của trường sẽ được thêm sau; hiện nút 🔊 tạm dùng giọng đọc của máy." + (p.id === "baihat" ? " Bài hát cần giọng hát thật; giọng máy chỉ đọc lời." : ""))));
+        ? T(" Trâu Con hát lời bằng giọng AI để các bạn tập theo; bản hát của thầy cô đang được thu.", " Trâu Con sings the words with an AI voice so you can practise; the teachers' recording is on its way.")
+        : T(" Trâu Con đọc bằng giọng AI.", " Trâu Con reads with an AI voice."))
+      : T(" Giọng đọc của trường sẽ được thêm sau; hiện nút Nghe tạm dùng giọng đọc của máy.", " The school's reading voice will be added later; for now the Listen button uses the device's voice.") +
+        (p.id === "baihat" ? T(" Bài hát cần giọng hát thật; giọng máy chỉ đọc lời.", " This song needs a real singing voice; the device voice only reads the words.") : "");
+    t.appendChild(tao("p", "hc-nho-chu", nguon + giong));
     noi.appendChild(t);
   }
 
   /* =============== BƯỚC 2: HIỂU LỜI =============== */
   function veHieu(noi) {
-    var t1 = the("Bài " + (p.id === "dongdao" ? "đồng dao" : p.id === "ve" ? "vè" : "hát") + " này nói gì?", nutEn("en-gt"));
-    t1.appendChild(tao("p", "hc-giai-en", b.gioiThieu.en)).id = "en-gt";
-    t1.querySelector("#en-gt").lang = "en";
-    var gt = tao("p", null, b.gioiThieu.vi); gt.style.cssText = "margin:0;font-size:1.12rem;line-height:1.65"; t1.appendChild(gt);
+    var loai = p.id === "dongdao" ? ["đồng dao", "chant"] : p.id === "ve" ? ["vè", "rhyme"] : ["hát", "song"];
+    var t1 = the(T("Bài " + loai[0] + " này nói gì?", "What is this " + loai[1] + " about?"), nutEn("en-gt"));
+    t1.appendChild(giaiEn("en-gt", b.gioiThieu.en));
+    var gt = chuVi("p", "hc-gioi-thieu", b.gioiThieu.vi); t1.appendChild(gt);
     noi.appendChild(t1);
 
-    // Thẻ từ cần biết
-    var nutE = tao("button", "hc-en", "EN"); nutE.type = "button"; nutE.lang = "en"; nutE.setAttribute("aria-pressed", "false");
-    var t2 = the("Từ cần biết", nutE);
+    // Thẻ từ cần biết (từ và nghĩa tiếng Việt là chữ của bài; nghĩa tiếng Anh hiện sẵn ở chế độ English)
+    var nutE = tao("button", "ttv-nut-en hc-en", "English"); nutE.type = "button"; nutE.lang = "en"; nutE.setAttribute("aria-pressed", String(laEn()));
+    nutE.setAttribute("aria-label", T("Hiện nghĩa tiếng Anh", "Show English meanings"));
+    var t2 = the(T("Từ cần biết", "Words to know"), nutE);
     var dem = tao("p", "hc-tien-do"), luoi = tao("div", "hc-the-tu-luoi"), daXem = {};
     function capDem() {
       var n = Object.keys(daXem).length;
-      dem.textContent = "Đã lật " + n + "/" + b.tuKho.length + " thẻ";
+      dem.textContent = T("Đã lật " + n + "/" + b.tuKho.length + " thẻ", "Cards turned: " + n + "/" + b.tuKho.length);
       if (n === b.tuKho.length) { ghiXong("theTu"); kiemSao(); }
     }
     nutE.addEventListener("click", function () {
       var mo = nutE.getAttribute("aria-pressed") !== "true"; nutE.setAttribute("aria-pressed", String(mo));
-      nutE.style.background = mo ? "var(--ttv-goc-dam)" : ""; nutE.style.color = mo ? "#fff" : "";
       luoi.querySelectorAll(".nghia-en").forEach(function (x) { x.hidden = !mo; });
     });
     b.tuKho.forEach(function (w, k) {
-      var c = tao("button", "hc-the-tu"); c.type = "button"; c.setAttribute("aria-label", "Thẻ từ: " + w.tu + ". Chạm để lật");
+      var c = tao("button", "hc-the-tu"); c.type = "button"; c.setAttribute("aria-label", T("Thẻ từ: ", "Word card: ") + w.tu + T(". Chạm để lật", ". Tap to turn over"));
       var trong = tao("span", "trong");
-      var m1 = tao("span", "mat truoc"); m1.appendChild(tao("span", "hinh", w.hinh)); m1.appendChild(tao("span", "tu", w.tu));
-      var m2 = tao("span", "mat sau"); m2.appendChild(tao("span", "tu", w.tu)); m2.appendChild(tao("span", "nghia", w.nghia));
-      var en = tao("span", "nghia-en", w.en); en.lang = "en"; en.hidden = true; m2.appendChild(en);
+      var m1 = tao("span", "mat truoc"); m1.appendChild(tao("span", "hinh", w.hinh)); m1.appendChild(chuVi("span", "tu", w.tu));
+      var m2 = tao("span", "mat sau"); m2.appendChild(chuVi("span", "tu", w.tu)); m2.appendChild(chuVi("span", "nghia", w.nghia));
+      var en = tao("span", "nghia-en", w.en); en.lang = "en"; en.hidden = !laEn(); m2.appendChild(en);
       trong.appendChild(m1); trong.appendChild(m2); c.appendChild(trong);
       c.addEventListener("click", function () { c.classList.toggle("lat"); if (!daXem[k]) { daXem[k] = 1; c.classList.add("da-xem"); capDem(); } });
       luoi.appendChild(c);
@@ -302,28 +356,28 @@
     t2.appendChild(dem); t2.appendChild(luoi); noi.appendChild(t2);
     capDem();
 
-    // Câu hỏi nhanh
-    var t3 = the("Câu hỏi nhanh"), k = 0, khung = tao("div"), dungNgay = 0, saiCau = false, batDauHoi = Date.now();
+    // Câu hỏi nhanh (câu hỏi và đáp án tiếng Việt là chữ của bài; câu dịch tiếng Anh hiện sẵn ở chế độ English)
+    var t3 = the(T("Câu hỏi nhanh", "Quick questions")), k = 0, khung = tao("div"), dungNgay = 0, saiCau = false, batDauHoi = Date.now();
     t3.appendChild(khung); noi.appendChild(t3);
     function veCau() {
       khung.textContent = "";
       if (k >= b.cauHoi.length) {
-        khung.appendChild(tao("p", "ttv-nhan-dung", "Bạn trả lời đúng hết " + b.cauHoi.length + " câu!"));
-        khung.appendChild(nut("ttv-nut-phu", "Làm lại", function () { k = 0; dungNgay = 0; batDauHoi = Date.now(); veCau(); }));
+        khung.appendChild(tao("p", "ttv-nhan-dung", T("Bạn trả lời đúng hết " + b.cauHoi.length + " câu!", "You answered all " + b.cauHoi.length + " questions correctly!")));
+        khung.appendChild(nutBt("ttv-nut-phu", "lam-lai", T("Làm lại", "Do it again"), function () { k = 0; dungNgay = 0; batDauHoi = Date.now(); veCau(); }));
         ghiXong("cauHoi"); kiemSao();
         ghiKetQua("cau-hoi", dungNgay, b.cauHoi.length, batDauHoi); return;
       }
       var q = b.cauHoi[k]; saiCau = false;
-      khung.appendChild(tao("p", "hc-tien-do", "Câu " + (k + 1) + "/" + b.cauHoi.length));
-      var dh = tao("div", "hc-the-dau"); dh.appendChild(tao("p", "hc-hoi", q.hoi));
+      khung.appendChild(tao("p", "hc-tien-do", T("Câu ", "Question ") + (k + 1) + "/" + b.cauHoi.length));
+      var dh = tao("div", "hc-the-dau"); dh.appendChild(chuVi("p", "hc-hoi", q.hoi));
       var idE = "en-q" + k; dh.appendChild(nutEn(idE)); khung.appendChild(dh);
-      var e = tao("p", "hc-giai-en hc-hoi-en", q.en); e.id = idE; e.lang = "en"; khung.appendChild(e);
+      khung.appendChild(giaiEn(idE, q.en, "hc-hoi-en"));
       var ph = tao("div", "hc-phan-hoi"), chon = tao("div", "hc-chon");
       HC.tron(q.chon.map(function (c, i) { return { c: c, i: i }; })).forEach(function (x) {
-        var n = tao("button"); n.type = "button";
-        n.appendChild(tao("span", "hinh", x.c.hinh)); n.appendChild(tao("span", null, x.c.chu));
+        var n = tao("button", "ttv-o-chon"); n.type = "button";
+        n.appendChild(tao("span", "hinh", x.c.hinh)); n.appendChild(chuVi("span", null, x.c.chu));
         n.addEventListener("click", function () {
-          if (x.i === q.dung) { if (!saiCau) dungNgay++; n.classList.add("dung"); nhan(ph, true); chon.querySelectorAll("button").forEach(function (z) { z.disabled = true; }); setTimeout(function () { k++; veCau(); }, 900); }
+          if (x.i === q.dung) { if (!saiCau) dungNgay++; n.classList.add("dung", "ttv-nay"); nhan(ph, true); chon.querySelectorAll("button").forEach(function (z) { z.disabled = true; }); setTimeout(function () { k++; veCau(); }, 900); }
           else { saiCau = true; n.classList.add("sai"); n.disabled = true; nhan(ph, false); lac(n); }
         });
         chon.appendChild(n);
@@ -337,26 +391,28 @@
   /* ---------- Thanh chọn hoạt động con ---------- */
   function chonHoatDong(noi, ds, hien, doi) {
     var g = tao("div", "hc-hd-chon" + (ds.length === 2 ? " hai" : "")); g.setAttribute("role", "group");
+    g.setAttribute("aria-label", T("Chọn hoạt động", "Choose an activity"));
     ds.forEach(function (x, i) {
       var n = tao("button"); n.type = "button"; n.setAttribute("aria-pressed", String(i === hien));
-      n.appendChild(tao("span", "bieu", x.bieu));
-      var c = tao("span"); c.appendChild(document.createTextNode(x.ten)); c.appendChild(tao("small", null, x.mo)); n.appendChild(c);
-      if (tt.xong[x.id]) n.appendChild(tao("span", "xong", "✓"));
+      var bi = bt(x.bt); bi.classList.add("bieu"); n.appendChild(bi);
+      var c = tao("span"); c.appendChild(document.createTextNode(L(x.ten))); c.appendChild(tao("small", null, L(x.mo))); n.appendChild(c);
+      if (tt.xong[x.id]) n.appendChild(dauXong());
       n.addEventListener("click", function () { doi(i); });
       g.appendChild(n);
     });
     noi.appendChild(g);
   }
+  function dauXong() { var s = bt("dung"); s.classList.add("xong"); s.removeAttribute("aria-hidden"); s.setAttribute("role", "img"); s.setAttribute("aria-label", T("đã xong", "done")); return s; }
 
   /* =============== BƯỚC 3: NHỚ LỜI =============== */
   var HD_NHO = [
-    { id: "dienTu", bieu: "✏️", ten: "Điền từ", mo: "Chọn tiếng còn thiếu" },
-    { id: "xepCau", bieu: "🔢", ten: "Xếp câu", mo: "Xếp lại bài cho đúng" },
-    { id: "anDan", bieu: "🙈", ten: "Che dần", mo: "Đọc thuộc khi chữ bị che" }
+    { id: "dienTu", bt: "but", ten: ["Điền từ", "Fill in"], mo: ["Chọn tiếng còn thiếu", "Choose the missing word"] },
+    { id: "xepCau", bt: "sach", ten: ["Xếp câu", "Order the lines"], mo: ["Xếp lại bài cho đúng", "Put the piece back in order"] },
+    { id: "anDan", bt: "kinh-lup", ten: ["Che dần", "Hide & recall"], mo: ["Đọc thuộc khi chữ bị che", "Say it by heart as words disappear"] }
   ];
   var hdNho = Math.max(0, HD_NHO.findIndex(function (x) { return !tt.xong[x.id]; }));
   function veNho(noi) {
-    var khung = tao("div"); khung.style.cssText = "display:grid;gap:14px"; noi.appendChild(khung);
+    var khung = tao("div", "hc-luoi-hd"); noi.appendChild(khung);
     function ve() {
       dungNhip(); khung.textContent = "";
       chonHoatDong(khung, HD_NHO, hdNho, function (i) { hdNho = i; ve(); });
@@ -365,11 +421,11 @@
         ghiXong(id);
         if (HD_NHO.every(function (x) { return tt.xong[x.id]; })) datSao("nho");
         var tiep = HD_NHO.findIndex(function (x) { return !tt.xong[x.id]; });
-        var hang = tao("div", "hc-hang-nut"); hang.style.marginTop = "12px";
-        if (tiep >= 0) hang.appendChild(nut("ttv-nut", "Hoạt động tiếp: " + HD_NHO[tiep].ten + " →", function () { hdNho = tiep; ve(); }));
-        hang.appendChild(nut("ttv-nut-phu", "Làm lại", function () { ve(); }));
+        var hang = tao("div", "hc-hang-nut hc-hang-sau");
+        if (tiep >= 0) hang.appendChild(nutBt("ttv-nut", "tiep", T("Hoạt động tiếp: ", "Next activity: ") + L(HD_NHO[tiep].ten), function () { hdNho = tiep; ve(); }, true));
+        hang.appendChild(nutBt("ttv-nut-phu", "lam-lai", T("Làm lại", "Do it again"), function () { ve(); }));
         t.appendChild(hang);
-        var nc = khung.querySelectorAll(".hc-hd-chon button")[hdNho]; if (!nc.querySelector(".xong")) nc.appendChild(tao("span", "xong", "✓"));
+        var nc = khung.querySelectorAll(".hc-hd-chon button")[hdNho]; if (!nc.querySelector(".xong")) nc.appendChild(dauXong());
       });
     }
     ve();
@@ -377,9 +433,9 @@
 
   // Điền từ: bài hiện đủ, chỗ trống sáng lần lượt
   function dienTu(t, xong) {
-    t.appendChild(tao("p", "hc-hoi", "Ô đang sáng cần tiếng nào?"));
+    t.appendChild(tao("p", "hc-hoi", T("Ô đang sáng cần tiếng nào?", "Which word goes in the highlighted box?")));
     var ds = b.dienTu.slice().sort(function (x, y) { return x[0] - y[0]; });
-    var o = {}, khoi = tao("div", "hc-loi" + (b.loi.length > 6 ? " hc-hai-cot" : ""));
+    var o = {}, khoi = chuVi("div", "hc-loi" + (b.loi.length > 6 ? " hc-hai-cot" : ""));
     b.loi.forEach(function (cau, i) {
       var dong = tao("p", "hc-cau");
       HC.tieng(cau).forEach(function (w) {
@@ -390,17 +446,17 @@
       khoi.appendChild(dong);
     });
     t.appendChild(khoi);
-    var chon = tao("div", "hc-chon ngan"), ph = tao("div", "hc-phan-hoi"), k = 0, dungNgay = 0, saiO = false, batDau = Date.now();
+    var chon = chuVi("div", "hc-chon ngan"), ph = tao("div", "hc-phan-hoi"), k = 0, dungNgay = 0, saiO = false, batDau = Date.now();
     t.appendChild(chon); t.appendChild(ph);
     var kho = ds.map(function (x) { return x[1]; }).concat(b.nhieu || []);
     function veO() {
       Object.keys(o).forEach(function (x) { o[x].classList.toggle("dang", +x === k); });
       chon.textContent = "";
-      if (k >= ds.length) { nhan(ph, true, "Bạn điền đủ " + ds.length + " chỗ trống!"); xong("dienTu"); ghiKetQua("dien-tu", dungNgay, ds.length, batDau); return; }
+      if (k >= ds.length) { nhan(ph, true, T("Bạn điền đủ " + ds.length + " chỗ trống!", "You filled all " + ds.length + " blanks!")); xong("dienTu"); ghiKetQua("dien-tu", dungNgay, ds.length, batDau); return; }
       var dung = ds[k][1];
       var sai = HC.tron(kho.filter(function (w) { return HC.nfc(w) !== HC.nfc(dung); })).slice(0, 2);
       HC.tron([dung].concat(sai)).forEach(function (w) {
-        var n = nut("", w, function () {
+        var n = nut("ttv-o-chon", w, function () {
           if (HC.nfc(w) === HC.nfc(dung)) { if (!saiO) dungNgay++; saiO = false; o[k].classList.add("dien"); nhan(ph, true); k++; veO(); }
           else { saiO = true; n.classList.add("sai"); n.disabled = true; nhan(ph, false); lac(n); }
         });
@@ -412,11 +468,11 @@
 
   // Xếp câu: chạm câu tiếp theo theo đúng thứ tự
   function xepCau(t, xong) {
-    t.appendChild(tao("p", "hc-hoi", "Chạm vào câu tiếp theo của bài nhé!"));
+    t.appendChild(tao("p", "hc-hoi", T("Chạm vào câu tiếp theo của bài nhé!", "Tap the next line of the piece!")));
     var vung = tao("div", "hc-xep");
     var trai = tao("div", "hc-xep-khung"), phai = tao("div", "hc-xep-khung");
-    trai.appendChild(tao("h4", null, "Các câu bị xáo trộn")); phai.appendChild(tao("h4", null, "Bài của em"));
-    var dsT = tao("div", "hc-xep-ds"), dsP = tao("div", "hc-xep-ds");
+    trai.appendChild(tao("h4", null, T("Các câu bị xáo trộn", "Mixed-up lines"))); phai.appendChild(tao("h4", null, T("Bài của em", "Your piece")));
+    var dsT = chuVi("div", "hc-xep-ds"), dsP = chuVi("div", "hc-xep-ds");
     trai.appendChild(dsT); phai.appendChild(dsP); vung.appendChild(trai); vung.appendChild(phai); t.appendChild(vung);
     var ph = tao("div", "hc-phan-hoi"), canTim = 0, cac = [], dungNgay = 0, saiCau = false, batDau = Date.now();
     function cung(i, j) { return HC.nfc(b.loi[i]) === HC.nfc(b.loi[j]); }   // hai câu giống hệt nhau thì chạm câu nào cũng đúng
@@ -428,41 +484,43 @@
           n.remove(); n.daXep = true; var d = tao("div", "da"); d.appendChild(tao("span", "so", String(canTim + 1))); d.appendChild(tao("span", null, b.loi[canTim])); dsP.appendChild(d);
           if (!saiCau) dungNgay++; saiCau = false;
           canTim++; nhan(ph, true);
-          if (canTim === b.loi.length) { nhan(ph, true, "Bạn đã xếp xong cả bài!"); goiY.remove(); xong("xepCau"); ghiKetQua("xep-cau", dungNgay, b.loi.length, batDau); }
+          if (canTim === b.loi.length) { nhan(ph, true, T("Bạn đã xếp xong cả bài!", "You put the whole piece in order!")); goiY.remove(); xong("xepCau"); ghiKetQua("xep-cau", dungNgay, b.loi.length, batDau); }
         } else { saiCau = true; nhan(ph, false); lac(n); }
       });
       cac[i] = n; dsT.appendChild(n);
     });
-    var goiY = nut("ttv-nut-phu", "💡 Gợi ý", function () {
+    var goiY = nutBt("ttv-nut-phu", "goi-y", T("Gợi ý", "Hint"), function () {
       var n = cac.filter(function (x, i) { return x && !x.daXep && cung(i, canTim); })[0]; if (!n) return; saiCau = true; n.classList.add("goi-y"); setTimeout(function () { n.classList.remove("goi-y"); }, 1300);
     });
-    var hang = tao("div", "hc-hang-nut"); hang.style.marginTop = "10px"; hang.appendChild(goiY);
+    var hang = tao("div", "hc-hang-nut hc-hang-sau"); hang.appendChild(goiY);
     t.appendChild(hang); t.appendChild(ph);
   }
 
   // Che dần: bốn vòng, mỗi vòng che thêm chữ
   function anDan(t, xong) {
     var VONG = [
-      { ten: "Vòng 1/4: Đọc cả bài", an: function () { return false; } },
-      { ten: "Vòng 2/4: Che tiếng cuối câu", an: function (i, j, n) { return j === n - 1; } },
-      { ten: "Vòng 3/4: Che nửa câu", an: function (i, j, n) { return j >= Math.ceil(n / 2); } },
-      { ten: "Vòng 4/4: Chỉ còn tiếng đầu câu", an: function (i, j) { return j >= 1; } }
+      { ten: ["Vòng 1/4: Đọc cả bài", "Round 1/4: Read the whole piece"], an: function () { return false; } },
+      { ten: ["Vòng 2/4: Che tiếng cuối câu", "Round 2/4: The last word of each line is hidden"], an: function (i, j, n) { return j === n - 1; } },
+      { ten: ["Vòng 3/4: Che nửa câu", "Round 3/4: Half of each line is hidden"], an: function (i, j, n) { return j >= Math.ceil(n / 2); } },
+      { ten: ["Vòng 4/4: Chỉ còn tiếng đầu câu", "Round 4/4: Only the first word is left"], an: function (i, j) { return j >= 1; } }
     ];
     var v = 0, khung = tao("div"); t.appendChild(khung);
     function ve() {
       dungNhip(); khung.textContent = "";
-      khung.appendChild(tao("p", "hc-tien-do", VONG[v].ten));
-      khung.appendChild(tao("p", null, v ? "Đọc to cả bài theo nhịp. Quên chữ nào thì chạm vào ô đó để xem." : "Đọc to cả bài theo nhịp một lần nhé."));
+      khung.appendChild(tao("p", "hc-tien-do", L(VONG[v].ten)));
+      khung.appendChild(tao("p", null, v ? T("Đọc to cả bài theo nhịp. Quên chữ nào thì chạm vào ô đó để xem.", "Read the whole piece aloud to the beat. Forgot a word? Tap its box to see it.")
+                                          : T("Đọc to cả bài theo nhịp một lần nhé.", "Read the whole piece aloud to the beat once.")));
       var o = veLoi(khung, { an: VONG[v].an });
-      var hang = tao("div", "hc-hang-nut"), nd = nut("ttv-nut-phu", "▶ Đọc theo nhịp", function () {
-        if (dangChay) { dungNhip(); boSang(o); nd.textContent = "▶ Đọc theo nhịp"; return; }
-        nd.textContent = "⏹ Dừng"; docTheoNhip(o, function () { nd.textContent = "▶ Đọc lại"; });
+      var hang = tao("div", "hc-hang-nut"), nd = nut("ttv-nut-phu", null, function () {
+        if (dangChay) { dungNhip(); boSang(o); datNutDoc(nd); return; }
+        datNutDoc(nd, "dung"); docTheoNhip(o, function () { datNutDoc(nd, "lai"); });
       });
+      datNutDoc(nd);
       hang.appendChild(nd); hang.appendChild(chonNhip());
-      hang.appendChild(nut("ttv-nut", v < 3 ? "Mình đọc được rồi →" : "Mình thuộc bài rồi! ✓", function () {
+      hang.appendChild(nutBt("ttv-nut", v < 3 ? "tiep" : "dung", v < 3 ? T("Mình đọc được rồi", "I can read it") : T("Mình thuộc bài rồi!", "I know it by heart!"), function () {
         if (v < 3) { v++; ve(); }
-        else { dungNhip(); khung.textContent = ""; khung.appendChild(tao("p", "ttv-nhan-dung", "Tuyệt vời! Các bạn đọc thuộc cả bài rồi!")); xong("anDan"); }
-      }));
+        else { dungNhip(); khung.textContent = ""; khung.appendChild(tao("p", "ttv-nhan-dung", T("Tuyệt vời! Các bạn đọc thuộc cả bài rồi!", "Wonderful! You know the whole piece by heart!"))); xong("anDan"); }
+      }, true));
       khung.appendChild(hang);
     }
     ve();
@@ -470,12 +528,12 @@
 
   /* =============== BƯỚC 4: CHƠI MÀ NHỚ =============== */
   var HD_CHOI = [
-    { id: "latThe", bieu: "🃏", ten: "Lật thẻ tìm vần", mo: "Tìm hai tiếng cùng vần" },
-    { id: "tiepSuc", bieu: "🏃", ten: "Tiếp sức đọc bài", mo: "Chọn câu tiếp theo, đưa Trâu Con về quê" }
+    { id: "latThe", bt: "tro-choi", ten: ["Lật thẻ tìm vần", "Rhyme cards"], mo: ["Tìm hai tiếng cùng vần", "Find two words that rhyme"] },
+    { id: "tiepSuc", bt: "tiep", ten: ["Tiếp sức đọc bài", "Relay reading"], mo: ["Chọn câu tiếp theo, đưa Trâu Con về quê", "Choose the next line and lead Trâu Con home"] }
   ];
   var hdChoi = Math.max(0, HD_CHOI.findIndex(function (x) { return !tt.xong[x.id]; }));
   function veChoi(noi) {
-    var khung = tao("div"); khung.style.cssText = "display:grid;gap:14px"; noi.appendChild(khung);
+    var khung = tao("div", "hc-luoi-hd"); noi.appendChild(khung);
     function ve() {
       khung.textContent = "";
       chonHoatDong(khung, HD_CHOI, hdChoi, function (i) { hdChoi = i; ve(); });
@@ -484,26 +542,26 @@
         ghiXong(id);
         if (HD_CHOI.every(function (x) { return tt.xong[x.id]; })) datSao("choi");
         var tiep = HD_CHOI.findIndex(function (x) { return !tt.xong[x.id]; });
-        var hang = tao("div", "hc-hang-nut"); hang.style.marginTop = "12px";
-        if (tiep >= 0) hang.appendChild(nut("ttv-nut", "Trò tiếp: " + HD_CHOI[tiep].ten + " →", function () { hdChoi = tiep; ve(); }));
-        hang.appendChild(nut("ttv-nut-phu", "Chơi lại", function () { ve(); }));
+        var hang = tao("div", "hc-hang-nut hc-hang-sau");
+        if (tiep >= 0) hang.appendChild(nutBt("ttv-nut", "tiep", T("Trò tiếp: ", "Next game: ") + L(HD_CHOI[tiep].ten), function () { hdChoi = tiep; ve(); }, true));
+        hang.appendChild(nutBt("ttv-nut-phu", "lam-lai", T("Chơi lại", "Play again"), function () { ve(); }));
         t.appendChild(hang);
-        var nc = khung.querySelectorAll(".hc-hd-chon button")[hdChoi]; if (!nc.querySelector(".xong")) nc.appendChild(tao("span", "xong", "✓"));
+        var nc = khung.querySelectorAll(".hc-hd-chon button")[hdChoi]; if (!nc.querySelector(".xong")) nc.appendChild(dauXong());
       });
     }
     ve();
   }
 
   function latThe(t, xong) {
-    t.appendChild(tao("p", "hc-hoi", "Lật hai thẻ. Hai tiếng cùng vần thì giữ lại!"));
-    var dem = tao("p", "hc-tien-do"), luoi = tao("div", "hc-lat-luoi"), ph = tao("div", "hc-phan-hoi");
+    t.appendChild(tao("p", "hc-hoi", T("Lật hai thẻ. Hai tiếng cùng vần thì giữ lại!", "Turn over two cards. If the two words rhyme, they stay up!")));
+    var dem = tao("p", "hc-tien-do"), luoi = chuVi("div", "hc-lat-luoi"), ph = tao("div", "hc-phan-hoi");
     t.appendChild(dem); t.appendChild(luoi); t.appendChild(ph);
     var the2 = [];
     b.vanCap.forEach(function (c, k) { the2.push({ chu: c[0], cap: k }); the2.push({ chu: c[1], cap: k }); });
-    var mo = [], luot = 0, khop = 0, ban = false, batDau = Date.now();
-    function capDem() { dem.textContent = "Lượt lật: " + luot + " · Cặp vần đã tìm: " + khop + "/" + b.vanCap.length; }
+    var mo = [], luot = 0, khop = 0, ban = false, batDau = Date.now(), UP = T("Thẻ úp", "Face-down card");
+    function capDem() { dem.textContent = T("Lượt lật: " + luot + " · Cặp vần đã tìm: " + khop + "/" + b.vanCap.length, "Turns: " + luot + " · Rhyme pairs found: " + khop + "/" + b.vanCap.length); }
     HC.tron(the2).forEach(function (x) {
-      var n = tao("button", "hc-lat"); n.type = "button"; n.setAttribute("aria-label", "Thẻ úp");
+      var n = tao("button", "hc-lat"); n.type = "button"; n.setAttribute("aria-label", UP);
       var trong = tao("span", "trong"); trong.appendChild(tao("span", "mat truoc", "♪")); trong.appendChild(tao("span", "mat sau", x.chu));
       n.appendChild(trong);
       n.addEventListener("click", function () {
@@ -513,15 +571,15 @@
         luot++; var a = mo[0], c = mo[1]; mo = [];
         if (a.x.cap === c.x.cap) {
           a.n.classList.add("khop"); c.n.classList.add("khop"); khop++; HC.ting();
-          nhan(ph, true, a.x.chu + " – " + c.x.chu);
+          nhan(ph, true, a.x.chu + " – " + c.x.chu, true);
           if (khop === b.vanCap.length) {
             capDem();
-            nhan(ph, true, "Bạn tìm đủ " + khop + " cặp vần sau " + luot + " lượt lật!");
+            nhan(ph, true, T("Bạn tìm đủ " + khop + " cặp vần sau " + luot + " lượt lật!", "You found all " + khop + " rhyme pairs in " + luot + " turns!"));
             xong("latThe"); ghiKetQua("lat-the", Math.round(10 * khop / Math.max(luot, khop)), 10, batDau); return;
           }
         } else {
           ban = true; nhan(ph, false);
-          setTimeout(function () { a.n.classList.remove("mo"); c.n.classList.remove("mo"); a.n.setAttribute("aria-label", "Thẻ úp"); c.n.setAttribute("aria-label", "Thẻ úp"); ban = false; }, 950);
+          setTimeout(function () { a.n.classList.remove("mo"); c.n.classList.remove("mo"); a.n.setAttribute("aria-label", UP); c.n.setAttribute("aria-label", UP); ban = false; }, 950);
         }
         capDem();
       });
@@ -533,10 +591,10 @@
   function tiepSuc(t, xong) {
     var duong = tao("div", "hc-duong"), da = [];
     for (var i = 0; i < b.loi.length - 1; i++) { var s = tao("span", "hc-da"); da.push(s); duong.appendChild(s); }
-    duong.appendChild(tao("span", "dich", "🏡"));
+    var dich0 = tao("span", "dich", "🏡"); dich0.setAttribute("aria-hidden", "true"); duong.appendChild(dich0);
     var trau = tao("img", "trau-di"); trau.src = HC.trau("trau-hiking.png"); trau.alt = "Trâu Con"; duong.appendChild(trau);
     t.appendChild(duong);
-    var daDoc = tao("div", "hc-da-doc"), hoi = tao("p", "hc-hoi", "Câu tiếp theo là gì?"), chon = tao("div", "hc-chon"), ph = tao("div", "hc-phan-hoi");
+    var daDoc = chuVi("div", "hc-da-doc"), hoi = tao("p", "hc-hoi", T("Câu tiếp theo là gì?", "What is the next line?")), chon = chuVi("div", "hc-chon"), ph = tao("div", "hc-phan-hoi");
     t.appendChild(daDoc); t.appendChild(hoi); t.appendChild(chon); t.appendChild(ph);
     var k = 0, dungNgay = 0, saiBuoc = false, batDau = Date.now();
     function dat() {
@@ -549,15 +607,15 @@
       b.loi.slice(Math.max(0, k - 2), k + 1).forEach(function (c) { daDoc.appendChild(tao("p", null, c)); });
       dat(); chon.textContent = "";
       if (k >= b.loi.length - 1) {
-        hoi.textContent = "Trâu Con về đến quê rồi! Cảm ơn các bạn!";
-        nhan(ph, true, "Bạn đã tiếp sức đọc hết bài!"); xong("tiepSuc"); ghiKetQua("tiep-suc", dungNgay, b.loi.length - 1, batDau); return;
+        hoi.textContent = T("Trâu Con về đến quê rồi! Cảm ơn các bạn!", "Trâu Con is home in the village! Thank you!");
+        nhan(ph, true, T("Bạn đã tiếp sức đọc hết bài!", "You read the whole piece in the relay!")); xong("tiepSuc"); ghiKetQua("tiep-suc", dungNgay, b.loi.length - 1, batDau); return;
       }
       // Câu nhiễu: khác chữ với câu đúng và khác chữ nhau (bài có câu lặp lại)
       var dung = k + 1, daChu = {}; daChu[HC.nfc(b.loi[dung])] = 1;
       var khac = HC.tron(b.loi.map(function (_, i) { return i; }).filter(function (i) { return i !== dung && i !== k; }))
         .filter(function (i) { var c = HC.nfc(b.loi[i]); if (daChu[c]) return false; daChu[c] = 1; return true; }).slice(0, 2);
       HC.tron([dung].concat(khac)).forEach(function (i) {
-        var n = nut("", b.loi[i], function () {
+        var n = nut("ttv-o-chon", b.loi[i], function () {
           if (i === dung) { if (!saiBuoc) dungNgay++; saiBuoc = false; nhan(ph, true); k++; ve(); }
           else { saiBuoc = true; n.classList.add("sai"); n.disabled = true; nhan(ph, false); lac(n); }
         });
@@ -571,28 +629,33 @@
   /* =============== BƯỚC 5: CÙNG CHƠI =============== */
   function veCungChoi(noi) {
     var c = b.cungChoi;
-    var t1 = the("🎲 Trò chơi: " + c.ten, nutEn("en-tro"));
-    var e = tao("p", "hc-giai-en", c.en); e.id = "en-tro"; e.lang = "en"; t1.appendChild(e);
+    var tdTro = tao("span"); tdTro.appendChild(document.createTextNode(T("Trò chơi: ", "Game: "))); tdTro.appendChild(chuVi("span", null, c.ten));
+    var t1 = the(tdTro, nutEn("en-tro"), "tro-choi");
+    t1.appendChild(giaiEn("en-tro", c.en));
     var tin = tao("ul", "hc-tro-tin");
-    tin.appendChild(tao("li", null, "👥 " + c.nguoi)); tin.appendChild(tao("li", null, "📍 " + c.cho));
+    var li1 = tao("li"); nhanBt(li1, "nguoi-lon", dich(c.nguoi, EB.nguoi)); li1.setAttribute("aria-label", T("Số người: ", "Players: ") + dich(c.nguoi, EB.nguoi)); tin.appendChild(li1);
+    var li2 = tao("li"); nhanBt(li2, "ban-do", dich(c.cho, EB.cho)); li2.setAttribute("aria-label", T("Chỗ chơi: ", "Where: ") + dich(c.cho, EB.cho)); tin.appendChild(li2);
     t1.appendChild(tin);
-    var ol = tao("ol", "hc-tro-buoc");
+    // Các bước chơi: chữ tiếng Việt của bài (ở chế độ English, phần giải thích tiếng Anh ở trên đã mở sẵn)
+    var ol = chuVi("ol", "hc-tro-buoc");
     c.buoc.forEach(function (x) { var li = tao("li"); li.appendChild(tao("span", "hinh", x.hinh)); li.appendChild(document.createTextNode(x.chu)); ol.appendChild(li); });
     t1.appendChild(ol);
-    var at = tao("p", "hc-an-toan"); at.appendChild(tao("span", null, "🛟")); at.appendChild(tao("span", null, c.anToan)); t1.appendChild(at);
+    var at = tao("p", "hc-an-toan"); at.appendChild(bt("goi-y"));
+    var atChu = tao("span"); atChu.appendChild(tao("b", null, T("An toàn: ", "Safety: "))); atChu.appendChild(document.createTextNode(dich(c.anToan, EB.anToan)));
+    at.appendChild(atChu); t1.appendChild(at);
     noi.appendChild(t1);
 
-    var t2 = the("Thử thách cho cả nhà"), ds = tao("ul", "hc-thu-thach");
+    var t2 = the(T("Thử thách cho cả nhà", "Challenges for the whole family"), null, "cup"), ds = tao("ul", "hc-thu-thach");
     b.thuThach.forEach(function (x, i) {
       var li = tao("li"), lb = tao("label"), cb = tao("input"); cb.type = "checkbox"; cb.checked = !!tt.thuThach[i];
       cb.addEventListener("change", function () {
         tt.thuThach[i] = cb.checked; luu();
         if (b.thuThach.every(function (_, k) { return tt.thuThach[k]; })) datSao("cungChoi");
       });
-      lb.appendChild(cb); lb.appendChild(tao("span", null, x)); li.appendChild(lb); ds.appendChild(li);
+      lb.appendChild(cb); lb.appendChild(tao("span", null, dich(x, (EB.thuThach || [])[i]))); li.appendChild(lb); ds.appendChild(li);
     });
     t2.appendChild(ds);
-    t2.appendChild(tao("p", "hc-nho-chu", "Cha mẹ hoặc thầy cô đánh dấu khi bé làm xong. Không cần chụp ảnh hay ghi âm."));
+    t2.appendChild(tao("p", "hc-nho-chu", T("Cha mẹ hoặc thầy cô đánh dấu khi bé làm xong. Không cần chụp ảnh hay ghi âm.", "A parent or teacher ticks each challenge when it's done. No photos or recordings needed.")));
     noi.appendChild(t2);
   }
 
@@ -600,22 +663,25 @@
   // b.videoGiangVien: đường dẫn tệp .mp4 trong kho (video/<ma-bai>.mp4) khi đã có. Chưa có thì hiện khung "Đang cập nhật".
   // Thêm video mới: hỏi CVCEC trước (quy tắc 10), mỗi tệp dưới 25 MB.
   function veHocHat(noi) {
-    var o = the("Học hát cùng giảng viên âm nhạc");
-    o.appendChild(tao("p", "hc-phu", "Thầy cô dạy nhạc hướng dẫn các bạn hát bài “" + b.ten + "” từng câu, đúng nhịp, đúng thanh điệu."));
+    var o = the(T("Học hát cùng giảng viên âm nhạc", "Sing with a music teacher"));
+    var mt = tao("p", "hc-phu", T("Thầy cô dạy nhạc hướng dẫn các bạn hát bài “", "A music teacher shows you how to sing “"));
+    mt.appendChild(chuVi("span", null, b.ten));
+    mt.appendChild(document.createTextNode(T("” từng câu, đúng nhịp, đúng thanh điệu.", "” line by line, on the beat and with the right tones.")));
+    o.appendChild(mt);
     var k = tao("div", "hc-video");
     if (b.videoGiangVien) {
       var v = tao("video");
       v.src = b.videoGiangVien; v.controls = true; v.preload = "metadata"; v.playsInline = true;
       v.setAttribute("controlslist", "nodownload"); v.setAttribute("disablepictureinpicture", "");
       v.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-      v.setAttribute("aria-label", "Video học hát bài " + b.ten);
+      v.setAttribute("aria-label", T("Video học hát bài ", "Singing lesson video: ") + b.ten);
       k.appendChild(v);
     } else {
       k.classList.add("cho");
       var im = tao("img"); im.src = HC.trau("trau-listening.png"); im.alt = ""; k.appendChild(im);
-      k.appendChild(tao("strong", null, "Video đang cập nhật"));
-      var en = tao("span", null, "Video coming soon"); en.lang = "en"; k.appendChild(en);
-      k.setAttribute("role", "img"); k.setAttribute("aria-label", "Video học hát đang cập nhật");
+      k.appendChild(tao("strong", null, T("Video đang cập nhật", "Video coming soon")));
+      var phu = tao("span", null, T("Video coming soon", "The music teacher's video will be added here.")); phu.lang = "en"; k.appendChild(phu);
+      k.setAttribute("role", "img"); k.setAttribute("aria-label", T("Video học hát đang cập nhật", "Singing lesson video coming soon"));
     }
     o.appendChild(k);
     noi.appendChild(o);
@@ -626,12 +692,14 @@
     var o = tao("section", "hc-xong-bai");
     var im = tao("img"); im.src = HC.trau("trau-cheer.png"); im.alt = ""; o.appendChild(im);
     var c = tao("div");
-    c.appendChild(tao("h3", null, "Các bạn đã thuộc bài “" + b.ten + "”!"));
-    var sao = tao("p"); for (var i = 0; i < 5; i++) sao.appendChild(tao("span", "ttv-sao")); c.appendChild(sao);
+    var h = tao("h3", null, T("Các bạn đã thuộc bài “", "You know “")); h.appendChild(chuVi("span", null, b.ten)); h.appendChild(document.createTextNode(T("”!", "” by heart!")));
+    c.appendChild(h);
+    var sao = tao("p"); sao.setAttribute("role", "img"); sao.setAttribute("aria-label", T("5 sao", "5 stars"));
+    for (var i = 0; i < 5; i++) sao.appendChild(tao("span", "ttv-sao")); c.appendChild(sao);
     var tiep = D.bai.filter(function (x) { return x.so > b.so && x.trangThai !== "du-kien"; })[0];
     var hang = tao("div", "hc-hang-nut");
-    if (tiep) { var a = tao("a", "ttv-nut", "Bài tiếp: " + tiep.ten + " →"); a.href = "bai.html#" + tiep.ma; hang.appendChild(a); }
-    var v = tao("a", tiep ? "ttv-nut-phu" : "ttv-nut", "Về danh sách bài"); v.href = "index.html"; hang.appendChild(v);
+    if (tiep) { var a = tao("a", "ttv-nut"); nhanBt(a, "tiep", T("Bài tiếp: ", "Next lesson: ") + tiep.ten, true); a.href = "bai.html#" + tiep.ma; hang.appendChild(a); }
+    var v = tao("a", tiep ? "ttv-nut-phu" : "ttv-nut", T("Về danh sách bài", "Back to the lessons")); v.href = "index.html"; hang.appendChild(v);
     c.appendChild(hang); o.appendChild(c);
     return o;
   }
@@ -641,26 +709,30 @@
   function moBuoc(i) {
     dungNhip(); buocHien = i; veNav(); noiDung.textContent = "";
     var x = BUOC[i];
-    var h = tao("h2", "hc-buoc-ten"); h.appendChild(tao("span", null, x.bieu)); h.appendChild(tao("span", null, "Bước " + (i + 1) + ": " + x.ten));
+    var h = tao("h2", "hc-buoc-ten"); h.appendChild(bt(x.bt)); h.appendChild(tao("span", null, T("Bước ", "Step ") + (i + 1) + ": " + L(x.ten)));
     noiDung.appendChild(h);
     var lt = tao("div", "hc-loi-trau"), im = tao("img"); im.src = HC.trau(x.trau); im.alt = "Trâu Con";
-    lt.appendChild(im); lt.appendChild(tao("div", "ttv-bong-thoai", x.loi)); noiDung.appendChild(lt);
+    lt.appendChild(im); lt.appendChild(tao("div", "ttv-bong-thoai", L(x.loi))); noiDung.appendChild(lt);
     VE[x.id](noiDung);
     if (i === BUOC_CUOI_CO_SAO && HC.soSao(b.ma) === 5) noiDung.appendChild(veXongBai());
     if (b.goiY && b.goiY[x.id]) {
       var gy = tao("details", "hc-goi-y"), sm = tao("summary");
-      sm.appendChild(tao("span", null, "🧭")); sm.appendChild(tao("span", null, "Gợi ý cho cha mẹ & thầy cô"));
-      gy.appendChild(sm); gy.appendChild(tao("p", null, b.goiY[x.id])); noiDung.appendChild(gy);
+      sm.appendChild(bt("la-ban")); sm.appendChild(tao("span", null, T("Gợi ý cho cha mẹ & thầy cô", "Tips for parents & teachers")));
+      var gyEn = laEn() && EB.goiY && EB.goiY[x.id];
+      var nd = tao("p", null, gyEn || b.goiY[x.id]); if (!gyEn) nd.lang = "vi";
+      gy.appendChild(sm); gy.appendChild(nd); noiDung.appendChild(gy);
     }
     var cv = tao("div", "hc-chuyen");
-    cv.appendChild(i > 0 ? nut("ttv-nut-phu", "← " + BUOC[i - 1].ten, function () { moBuoc(i - 1); go(); }) : tao("span"));
-    if (i < BUOC.length - 1) cv.appendChild(nut("ttv-nut", BUOC[i + 1].ten + " →", function () { moBuoc(i + 1); go(); }));
-    else { var a = tao("a", "ttv-nut-phu", "Về danh sách bài"); a.href = "index.html"; cv.appendChild(a); }
+    cv.appendChild(i > 0 ? nutBt("ttv-nut-phu", "lui", L(BUOC[i - 1].ten), function () { moBuoc(i - 1); go(); }) : tao("span"));
+    if (i < BUOC.length - 1) cv.appendChild(nutBt("ttv-nut", "tiep", L(BUOC[i + 1].ten), function () { moBuoc(i + 1); go(); }, true));
+    else { var a = tao("a", "ttv-nut-phu", T("Về danh sách bài", "Back to the lessons")); a.href = "index.html"; cv.appendChild(a); }
     noiDung.appendChild(cv);
   }
   function go() { nav.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
   moBuoc(buocHien);
+  // Đổi ngôn ngữ (cổng báo, hoặc bộ mẫu vừa sẵn sàng): vẽ lại đầu trang và bước đang mở
+  HC.khiDoiNgonNgu(function () { veDau(); moBuoc(buocHien); });
 })();
 </script>
 </body>

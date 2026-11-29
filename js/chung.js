@@ -122,10 +122,56 @@
   function tepCau(b, i) { return "audio/" + b.ma + "/cau-" + String(i + 1).padStart(2, "0") + ".mp3"; }
   function tepCaBai(b) { return "audio/" + b.ma + "/ca-bai.mp3"; }
 
+  /* ------------------------------------------------------------------
+     NGÔN NGỮ GIAO DIỆN VI/EN (29-11-2026): theo bộ mẫu (TTV.ngonNgu(), sự kiện "ttv-ngon-ngu";
+     trong khung thì cổng báo ngôn ngữ cho bộ mẫu). Mã trang chạy trước bộ mẫu (defer) nên lúc đầu
+     chỉ ĐỌC khoá "ttv-ngon-ngu" của bộ mẫu; không tạo khoá mới. Lời bài, từ khó, câu cần học
+     luôn giữ tiếng Việt và được bọc lang="vi".
+     ------------------------------------------------------------------ */
+  function nn() {
+    try { if (window.TTV && typeof TTV.ngonNgu === "function") return TTV.ngonNgu() === "en" ? "en" : "vi"; } catch (e) {}
+    try { return localStorage.getItem("ttv-ngon-ngu") === "en" ? "en" : "vi"; } catch (e) { return "vi"; }
+  }
+  function t(vi, en) { return nn() === "en" ? en : vi; }
+  function datLang() {
+    var n = nn(), r = document.documentElement;
+    r.lang = n; r.setAttribute("data-hc-nn", n);
+    return n;
+  }
+  // ve(n) được gọi lại mỗi khi ngôn ngữ đổi (sự kiện của bộ mẫu, hoặc khi bộ mẫu vừa sẵn sàng)
+  function khiDoiNgonNgu(ve) {
+    var da = datLang();
+    function kiem() {
+      var n = datLang();
+      if (window.TTV && TTV.ganBieuTuong) TTV.ganBieuTuong();
+      if (n !== da) { da = n; ve(n); }
+    }
+    document.addEventListener("ttv-ngon-ngu", kiem);
+    document.addEventListener("DOMContentLoaded", kiem);
+    window.addEventListener("load", kiem);
+  }
+  // Bọc nội dung tiếng Việt (lời bài, từ khó…) để trình đọc màn hình đọc đúng tiếng
+  function vi(el) { el.lang = "vi"; return el; }
+  // Biểu tượng nét đơn của bộ mẫu (thay emoji ở phần giao diện); chỉ trang trí
+  function bt(ten) {
+    var s = document.createElement("span"); s.setAttribute("data-ttv-bt", ten); s.className = "hc-bt"; s.setAttribute("aria-hidden", "true");
+    if (window.TTV && TTV.bieuTuong) { s.innerHTML = TTV.bieuTuong(ten); s.setAttribute("data-ttv-bt-xong", ""); }
+    return s;
+  }
+  // Nhãn có biểu tượng: [bt] chữ
+  function nhanBt(el, ten, chu, sau) {
+    el.textContent = "";
+    var c = document.createElement("span"); c.textContent = chu;
+    if (sau) { el.appendChild(c); el.appendChild(bt(ten)); } else { el.appendChild(bt(ten)); el.appendChild(c); }
+    return el;
+  }
+
   window.HC = {
     BUOC: BUOC, doc: doc, ghi: ghi, soSao: soSao, tao: tao, nfc: nfc, bai: bai, phan: phan,
     tron: tron, tieng: tieng, boDau: boDau, trau: trau,
     moAmThanh: moAmThanh, chayNhip: chayNhip, ting: ting,
-    phatTep: phatTep, tepCau: tepCau, tepCaBai: tepCaBai
+    phatTep: phatTep, tepCau: tepCau, tepCaBai: tepCaBai,
+    nn: nn, t: t, datLang: datLang, khiDoiNgonNgu: khiDoiNgonNgu, vi: vi, bt: bt, nhanBt: nhanBt
   };
+  datLang();   // đặt lang và data-hc-nn ngay trong <head> để không nháy chữ sai ngôn ngữ
 })();
