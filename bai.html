@@ -94,7 +94,8 @@
     var r = diemToiDa ? diem / diemToiDa : 0;
     try {
       TTV.ghiKetQua({ bai: b.ma, hoatDong: hoatDong, soTroChoi: SO_TRO_TINH_DIEM, diem: diem, diemToiDa: diemToiDa,
-        sao: r >= 0.9 ? 3 : r >= 0.6 ? 2 : r > 0 ? 1 : 0,   // 0 điểm thì 0 sao (29-11-2026, điểm phản ánh đúng kết quả) thoiGianGiay: Math.round((Date.now() - batDau) / 1000) });
+        // 0 điểm thì 0 sao (29-11-2026, điểm phản ánh đúng kết quả)
+        sao: r >= 0.9 ? 3 : r >= 0.6 ? 2 : r > 0 ? 1 : 0, thoiGianGiay: Math.round((Date.now() - batDau) / 1000) });
     } catch (e) {}
   }
 
