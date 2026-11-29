@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/hat-ca.css?v=4">
+<link rel="stylesheet" href="css/hat-ca.css?v=5">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="data/bai-hat.js"></script>
-<script src="data/bai-hat-en.js"></script>
+<script src="data/bai-hat-en.js?v=2"></script>
 <script src="js/chung.js?v=2"></script>
 </head>
 <body class="ttv-trang">
@@ -395,6 +395,8 @@
       var nhan = tao("span", "hc-nhan-tro");
       if (b.mien) { nhan.appendChild(HC.bt("ban-do")); nhan.appendChild(tao("span", null, T(b.mien, E.mien[b.mien] || b.mien))); nhan.appendChild(tao("span", "hc-cham", "·")); }
       nhan.appendChild(HC.bt("tro-choi")); nhan.appendChild(chuVi("span", null, b.troChoi));
+      var troEn = (E.troChoi || {})[b.troChoi];
+      if (troEn && T("", "en")) { var te = tao("span", "hc-tro-en", "(" + troEn + ")"); te.lang = "en"; nhan.appendChild(te); }
       a.appendChild(nhan);
       var tt = tao("span", "tt"), n = HC.soSao(b.ma);
       if (!sanSang) tt.appendChild(tao("span", "nhan-cho", T("Sắp có", "Coming soon")));
