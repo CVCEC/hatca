@@ -322,7 +322,7 @@ main.hc-bai { padding: 0 14px 32px; }
 .hc-an-toan { margin: 10px 0 0; display: flex; gap: 8px; align-items: flex-start; background: #FFF6DF; border-radius: 14px; padding: 8px 12px; }
 .hc-thu-thach { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .hc-thu-thach label { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border-radius: 18px; background: var(--ttv-nen); font-weight: 700; cursor: pointer; }
-.hc-thu-thach input { width: 28px; height: 28px; accent-color: var(--ttv-goc-dam); flex: 0 0 auto; }
+.hc-thu-thach input { width: 44px; height: 44px; margin: 0; accent-color: var(--ttv-goc-dam); flex: 0 0 auto; cursor: pointer; }  /* vùng chạm ≥ 44px (quy tắc 11) */
 
 /* Gợi ý cho cha mẹ & thầy cô */
 .hc-goi-y { border: 2px dashed var(--ttv-vien); border-radius: 18px; background: var(--ttv-the); }
@@ -379,6 +379,7 @@ main.hc-bai { padding: 0 14px 32px; }
 .hc-the-dau h3 .hc-bt, .hc-goi-y summary .hc-bt { margin-right: 6px; vertical-align: -0.2em; display: inline-flex; }
 .hc-nhan-tro { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .hc-nhan-tro .ttv-bt { width: 1.1em; height: 1.1em; }
+.hc-nhan-tro .hc-tro-en { font-weight: 600; color: var(--ttv-chu-phu); }
 .hc-cham { margin: 0 2px; }
 .hc-tro-tin li { display: inline-flex; align-items: center; gap: 6px; }
 .hc-an-toan .ttv-bt { width: 22px; height: 22px; }

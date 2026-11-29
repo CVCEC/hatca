@@ -17,6 +17,17 @@ window.HAT_CA_EN = {
     "Hát ru dân gian Nam Bộ": "Folk lullaby of Southern Vietnam"
   },
   mien: { "Bắc Bộ": "Northern Vietnam", "Trung Bộ": "Central Vietnam", "Nam Bộ": "Southern Vietnam" },
+  // Tên trò chơi dân gian (trường troChoi của bài): ở English hiện kèm chú thích tiếng Anh, tên tiếng Việt giữ nguyên (lang="vi").
+  troChoi: {
+    "Bắt ngón tay": "Catch the finger", "Chọn người": "Pick a friend", "Cưỡi ngựa que": "Stick-horse riding",
+    "Dắt tay đi chơi": "Walk hand in hand", "Gõ trống theo nhịp": "Drum to the beat", "Kéo cưa": "Saw back and forth",
+    "Làm voi đi": "Walk like an elephant", "Lộn cầu vồng": "Rainbow flip", "Mèo đuổi chuột": "Cat chases mouse",
+    "Múa cánh cò": "Stork-wing dance", "Mẹ dắt con qua cầu": "Mother leads child across the bridge",
+    "Ngắm trăng Trung thu": "Mid-Autumn moon watching", "Nói ngược, làm ngược": "Say it backwards, do it backwards",
+    "Nối vòng cây trái": "Fruit-tree circle", "Ru em búp bê": "Rock the doll to sleep", "Rồng rắn": "Dragon-snake chain",
+    "Vỗ tay đôi theo nhịp": "Partner clapping to the beat", "Đoán tay": "Guess which hand", "Đuổi bắt": "Tag",
+    "Đóng vai": "Role play", "Đếm chân": "Count the legs", "Đố tên chim": "Name that bird"
+  },
 
   bai: {
     "dung-dang-dung-de": {
