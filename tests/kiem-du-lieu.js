@@ -68,6 +68,20 @@ D.bai.forEach(function (b) {
   ["nghe", "hieu", "nho", "choi", "cungChoi"].forEach(function (k) { if (!b.goiY[k]) bao(b.ma, "goiY thiếu " + k); });
 });
 
+// Lời dịch tiếng Anh phần hướng dẫn (data/bai-hat-en.js, 29-11-2026): đủ cho mọi bài sẵn sàng, đúng số việc
+require(path.join(__dirname, "..", "data", "bai-hat-en.js"));
+var E = window.HAT_CA_EN;
+D.bai.forEach(function (b) {
+  if (b.trangThai !== "san-sang") return;
+  var e = E.bai[b.ma];
+  if (!e) { bao(b.ma, "thiếu lời dịch trong bai-hat-en.js"); return; }
+  ["nguoi", "cho", "anToan", "diBan"].forEach(function (k) { if (!e[k]) bao(b.ma, "bai-hat-en thiếu " + k); });
+  if (!e.thuThach || e.thuThach.length !== b.thuThach.length) bao(b.ma, "bai-hat-en: thuThach không đủ " + b.thuThach.length + " việc");
+  Object.keys(b.goiY || {}).forEach(function (k) { if (!(e.goiY && e.goiY[k])) bao(b.ma, "bai-hat-en thiếu goiY." + k); });
+  if (!E.nguon[b.nguon]) bao(b.ma, "bai-hat-en thiếu nguon: " + b.nguon);
+  if (b.mien && !E.mien[b.mien]) bao(b.ma, "bai-hat-en thiếu mien: " + b.mien);
+});
+
 var san = D.bai.filter(function (b) { return b.trangThai === "san-sang"; }).length;
 if (loi.length) { console.log("LỖI (" + loi.length + "):\n- " + loi.join("\n- ")); process.exit(1); }
 console.log("Dữ liệu hợp lệ: " + D.bai.length + " bài, " + san + " bài sẵn sàng.");
