@@ -6,7 +6,7 @@ Góc học tiếng Việt qua **đồng dao, vè, dân ca và hát ru** của Tr
 
 | Tệp | Nội dung |
 |---|---|
-| `index.html` | Trang chủ góc học: lời chào, Mục tiêu học tập, Học xong các bạn có thể, Tổng quan nội dung, Hướng dẫn cho cha mẹ & thầy cô, Danh sách bài |
+| `index.html` | Trang chủ góc học: tên góc, phụ đề, Danh sách bài và nút "Sổ tay hướng dẫn" (phần giới thiệu, mục tiêu, hướng dẫn đã chuyển sang Guide book của cổng, #goc-hatca, từ 30-11-2026) |
 | `bai.html#<ma-bai>` | Trang bài dùng chung cho mọi bài, 5 bước, 5 sao |
 | `data/bai-hat.js` | Dữ liệu 3 phần, 24 bài (cả 24 bài đã soạn) |
 | `js/chung.js` | Lưu sao, tiện ích, nhịp mõ – trống (Web Audio), phát tệp giọng của trường |
