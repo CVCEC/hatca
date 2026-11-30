@@ -402,3 +402,7 @@ main.hc-bai { padding: 0 14px 32px; }
 }
 /* Số thứ tự bước chơi không đè lên chữ trên điện thoại (luật cơ sở .hc-tro-buoc li đứng sau nên ghi đè padding) */
 @media (max-width: 600px) { .hc-tro-buoc li { padding-right: 48px; } }
+
+/* Trang chủ góc học (30-11-2026): đầu danh sách bài, kèm nút "Sổ tay hướng dẫn" mở Guide book của cổng */
+.hc-ds-dau { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.hc-ds-dau .hc-ds-tieu-de { margin: 0; }
