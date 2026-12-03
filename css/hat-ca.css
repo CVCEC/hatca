@@ -343,6 +343,8 @@ main.hc-bai { padding: 0 14px 32px; }
 /* Bài đang soạn */
 .hc-dang-soan { text-align: center; }
 .hc-dang-soan img { height: 120px; width: auto; }
+.hc-cho-soat .nhan-soat { display: table; margin: 6px auto 0; }
+.hc-sao-giu { color: var(--ttv-chu-phu); font-weight: 700; }
 
 /* Bước 6: Học hát cùng giảng viên âm nhạc */
 .hc-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--ttv-bo-goc); overflow: hidden; background: var(--ttv-chu); margin-top: 10px; }

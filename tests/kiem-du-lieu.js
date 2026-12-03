@@ -1,5 +1,6 @@
-/* Kiểm tra dữ liệu data/bai-hat.js: chạy `node tests/kiem-du-lieu.js` (thêm --du để bắt buộc đủ 24 bài "san-sang").
-   - Mọi bài "san-sang" có đủ các trường như bài mẫu "dung-dang-dung-de", đúng kiểu.
+/* Kiểm tra dữ liệu data/bai-hat.js: chạy `node tests/kiem-du-lieu.js` (thêm --du để bắt buộc đủ 24 bài đã soạn:
+   "san-sang" hoặc "cho-soat-loi" – bài đã soạn đủ nhưng tạm khoá chờ CVCEC soát lời, 03-12-2026).
+   - Mọi bài đã soạn ("san-sang", "cho-soat-loi") có đủ các trường như bài mẫu "dung-dang-dung-de", đúng kiểu.
    - Mọi chữ ở dạng NFC; không có emoji trong chữ (chỉ trường "hinh" và "bieu" được dùng hình).
    - dienTu khớp đúng một tiếng trong câu; vanCap không trùng thẻ; cauHoi có đáp án hợp lệ. */
 "use strict";
@@ -8,6 +9,8 @@ global.window = {};
 require(path.join(__dirname, "..", "data", "bai-hat.js"));
 var D = window.HAT_CA, loi = [];
 function bao(ma, s) { loi.push(ma + ": " + s); }
+var DA_SOAN = { "san-sang": 1, "cho-soat-loi": 1 };   // bài chờ soát lời vẫn phải đủ dữ liệu như bài sẵn sàng
+var TRANG_THAI = { "san-sang": 1, "cho-soat-loi": 1, "du-kien": 1 };
 
 var MAU = D.bai.filter(function (b) { return b.ma === "dung-dang-dung-de"; })[0];
 var TRUONG = Object.keys(MAU);
@@ -30,14 +33,21 @@ D.bai.forEach(function (b) {
   if (maDaCo[b.ma]) bao(b.ma, "trùng mã bài"); maDaCo[b.ma] = 1;
   if (soDaCo[b.so]) bao(b.ma, "trùng số bài"); soDaCo[b.so] = 1;
   if (!D.phan.some(function (p) { return p.id === b.phan; })) bao(b.ma, "phần không có");
-  if (b.trangThai !== "san-sang") { if (process.argv.indexOf("--du") >= 0) bao(b.ma, "chưa san-sang"); return; }
+  if (!TRANG_THAI[b.trangThai]) bao(b.ma, "trangThai lạ: " + b.trangThai);
+  if (!DA_SOAN[b.trangThai]) { if (process.argv.indexOf("--du") >= 0) bao(b.ma, "chưa soạn (cần san-sang hoặc cho-soat-loi)"); return; }
   duyet(b.ma, b, "");
   TRUONG.forEach(function (k) {
     if (!(k in b)) bao(b.ma, "thiếu trường " + k);
     else if (typeof b[k] !== typeof MAU[k] || Array.isArray(b[k]) !== Array.isArray(MAU[k])) bao(b.ma, "sai kiểu trường " + k);
   });
   if (b.phan === "baihat" && !b.mien) bao(b.ma, "bài dân ca thiếu mien");
-  if (b.amThanh !== false) bao(b.ma, "amThanh phải là false khi chưa có tệp");
+  // amThanh: true thì phải có đủ tệp giọng (ca-bai.mp3 và cau-NN.mp3 cho mỗi câu) trong audio/<ma>/
+  if (typeof b.amThanh !== "boolean") bao(b.ma, "amThanh phải là true/false");
+  else if (b.amThanh) {
+    var fs = require("fs"), thu = path.join(__dirname, "..", "audio", b.ma);
+    ["ca-bai.mp3"].concat(b.loi.map(function (_, i) { return "cau-" + String(i + 1).padStart(2, "0") + ".mp3"; }))
+      .forEach(function (t) { if (!fs.existsSync(path.join(thu, t))) bao(b.ma, "amThanh: true nhưng thiếu tệp audio/" + b.ma + "/" + t); });
+  }
   if (!(b.tempo && b.tempo.cham > 0 && b.tempo.vua > b.tempo.cham)) bao(b.ma, "tempo sai");
   if (b.loi.length < 4) bao(b.ma, "lời dưới 4 câu (trò Tiếp sức cần ít nhất 4)");
   ["vi", "en"].forEach(function (k) { if (!b.gioiThieu[k]) bao(b.ma, "thiếu gioiThieu." + k); });
@@ -72,7 +82,7 @@ D.bai.forEach(function (b) {
 require(path.join(__dirname, "..", "data", "bai-hat-en.js"));
 var E = window.HAT_CA_EN;
 D.bai.forEach(function (b) {
-  if (b.trangThai !== "san-sang") return;
+  if (!DA_SOAN[b.trangThai]) return;
   var e = E.bai[b.ma];
   if (!e) { bao(b.ma, "thiếu lời dịch trong bai-hat-en.js"); return; }
   ["nguoi", "cho", "anToan", "diBan"].forEach(function (k) { if (!e[k]) bao(b.ma, "bai-hat-en thiếu " + k); });
@@ -83,5 +93,6 @@ D.bai.forEach(function (b) {
 });
 
 var san = D.bai.filter(function (b) { return b.trangThai === "san-sang"; }).length;
+var choSoat = D.bai.filter(function (b) { return b.trangThai === "cho-soat-loi"; }).length;
 if (loi.length) { console.log("LỖI (" + loi.length + "):\n- " + loi.join("\n- ")); process.exit(1); }
-console.log("Dữ liệu hợp lệ: " + D.bai.length + " bài, " + san + " bài sẵn sàng.");
+console.log("Dữ liệu hợp lệ: " + D.bai.length + " bài, " + san + " bài sẵn sàng, " + choSoat + " bài chờ soát lời.");

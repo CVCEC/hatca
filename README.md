@@ -8,7 +8,8 @@ Góc học tiếng Việt qua **đồng dao, vè, dân ca và hát ru** của Tr
 |---|---|
 | `index.html` | Trang chủ góc học: tên góc, phụ đề, Danh sách bài và nút "Sổ tay hướng dẫn" (phần giới thiệu, mục tiêu, hướng dẫn đã chuyển sang Guide book của cổng, #goc-hatca, từ 30-11-2026) |
 | `bai.html#<ma-bai>` | Trang bài dùng chung cho mọi bài, 5 bước, 5 sao |
-| `data/bai-hat.js` | Dữ liệu 3 phần, 24 bài (cả 24 bài đã soạn) |
+| `data/bai-hat.js` | Dữ liệu 3 phần, 24 bài (cả 24 bài đã soạn; 11 bài mở cho học, 13 bài tạm khoá chờ soát lời) |
+| `SOAT-LOI.md` | Danh sách bài chờ soát lời (trangThai `cho-soat-loi`): lời hiện tại, chỗ ngờ, dị bản cần đối chiếu, cách mở lại |
 | `js/chung.js` | Lưu sao, tiện ích, nhịp mõ – trống (Web Audio), phát tệp giọng của trường |
 | `css/hat-ca.css` | Giao diện riêng của góc, chỉ dùng biến `--ttv-*` |
 | `AM-THANH.md` | Danh sách tệp giọng đọc, giọng hát cần thu (sinh bằng `node tools/tao-am-thanh.js`) |
@@ -85,7 +86,10 @@ Nếu CVCEC có lời bản phổ biến đã đối chiếu của các bài cũ
 
 ## Lời bài cần CVCEC soát
 
-Lời soạn theo trí nhớ về bản phổ biến, không tra được nguồn bên ngoài lúc soạn. Những chỗ dưới đây chưa chắc, nên soát trước khi thu âm:
+Lời soạn theo trí nhớ về bản phổ biến, không tra được nguồn bên ngoài lúc soạn. Những chỗ dưới đây chưa chắc, nên soát trước khi thu âm.
+
+**Từ 03-12-2026 (CVCEC duyệt theo bình duyệt chuyên môn), 13 bài dưới đây tạm khoá** với `trangThai: "cho-soat-loi"` trong `data/bai-hat.js`: bài vẫn hiện trong danh sách với nhãn "Đang soát lời" / "Lyrics under review", nhưng không mở bước tính sao và không ghi kết quả; trang bài chỉ hiện thẻ "Bài này sắp mở". Sao đã lưu ở `hatca:<ma-bai>` vẫn giữ. Chi tiết từng bài, dị bản cần đối chiếu nguồn in và cách mở lại (đổi `trangThai` về `"san-sang"`): xem `SOAT-LOI.md`. Còn 11 bài mở cho học.
+
 - **Chi chi chành chành**: “Chấp chế đi tìm” (có nơi “Bắt dế”, “Cấp kế”); có nơi đọc thêm “Đóng sập cửa vào”.
 - **Rồng rắn lên mây**: “Có cây lúc lắc”, “Có nhà điểm binh” (dị bản “núc nắc”, “hiển binh”); lời hỏi đáp “xin khúc đầu, khúc giữa, khúc đuôi” chỉ tả chung.
 - **Thả đỉa ba ba**: câu cuối “Nhà ấy phải chịu” hay “Nhà nấy phải chịu”.

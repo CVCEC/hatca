@@ -1,5 +1,5 @@
 /* Sinh lại AM-THANH.md từ data/bai-hat.js: `node tools/tao-am-thanh.js`.
-   Danh sách tệp cần thu cho mọi bài "san-sang": ca-bai.mp3 và cau-NN.mp3 theo thứ tự trong `loi`. */
+   Danh sách tệp cần thu cho mọi bài đã soạn ("san-sang" và "cho-soat-loi": bài chờ soát lời vẫn giữ trong danh sách, soát lời trước khi thu bản người thật): ca-bai.mp3 và cau-NN.mp3 theo thứ tự trong `loi`. */
 "use strict";
 var fs = require("fs"), path = require("path");
 global.window = {};
@@ -20,7 +20,7 @@ ra.push("# Âm thanh của góc \"Hát cùng Trâu Con\"", "",
   "- Lời đánh dấu “cần soát” trong README (mục Lời bài cần CVCEC soát) nên được soát trước khi thu.", "");
 var tong = 0;
 D.phan.forEach(function (p) {
-  var ds = D.bai.filter(function (b) { return b.phan === p.id && b.trangThai === "san-sang"; });
+  var ds = D.bai.filter(function (b) { return b.phan === p.id && b.trangThai !== "du-kien"; });
   if (!ds.length) return;
   ra.push("## Phần " + p.so + " – " + p.ten, "");
   ds.forEach(function (b) {
@@ -31,6 +31,6 @@ D.phan.forEach(function (p) {
     ra.push("");
   });
 });
-ra.splice(5, 0, "Tổng cộng: **" + tong + " tệp** cho " + D.bai.filter(function (b) { return b.trangThai === "san-sang"; }).length + " bài.", "");
+ra.splice(5, 0, "Tổng cộng: **" + tong + " tệp** cho " + D.bai.filter(function (b) { return b.trangThai !== "du-kien"; }).length + " bài.", "");
 fs.writeFileSync(path.join(__dirname, "..", "AM-THANH.md"), ra.join("\n"));
 console.log("Đã ghi AM-THANH.md: " + tong + " tệp.");

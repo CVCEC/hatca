@@ -12,6 +12,13 @@
      ly-cay-bong  → "Ru em" (hát ru Huế)        (không đối chiếu được lời bản phổ biến của "Lý cây bông")
      ly-con-sao   → "Cái ngủ mày ngủ cho lâu"   (lời "Lý con sáo" chỉ chắc 2 câu ca dao, không đủ cho bài học)
 
+   trangThai (03-12-2026, CVCEC duyệt theo bình duyệt chuyên môn):
+     "san-sang"     → bài mở cho học, có 5 bước tính sao và ghi kết quả.
+     "cho-soat-loi" → lời còn chỗ ngờ (soạn theo trí nhớ, chưa đối chiếu nguồn in). Bài vẫn hiện trong danh sách
+                      với nhãn "Đang soát lời", nhưng tạm khoá: không mở bước tính sao, không gọi TTV.ghiKetQua;
+                      sao đã lưu ở hatca:<ma> vẫn giữ. Danh sách chỗ ngờ: SOAT-LOI.md. Soát xong thì đổi về "san-sang".
+     "du-kien"      → bài chưa soạn ("Sắp có").
+
    amThanh: false → nút Nghe đọc tạm bằng giọng máy qua bộ mẫu (TTV.phat, quy tắc 7).
    amThanh: true  → phát tệp audio/<ma>/ (giọng AI Kore của robot giong-ai/, hoặc bản thu người thật đặt đè lên);
    trang ghi rõ "giọng AI" dưới bài (bai.html). Xem AM-THANH.md. */
@@ -112,7 +119,7 @@ window.HAT_CA = {
 
     /* ================= PHẦN 1 – ĐỒNG DAO ================= */
     {
-      ma: "chi-chi-chanh-chanh", so: 2, phan: "dongdao", trangThai: "san-sang",
+      ma: "chi-chi-chanh-chanh", so: 2, phan: "dongdao", trangThai: "cho-soat-loi",
       ten: "Chi chi chành chành",
       en: "Catch the finger",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -403,7 +410,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "rong-ran-len-may", so: 6, phan: "dongdao", trangThai: "san-sang",
+      ma: "rong-ran-len-may", so: 6, phan: "dongdao", trangThai: "cho-soat-loi",
       ten: "Rồng rắn lên mây",
       en: "The dragon-snake",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -475,7 +482,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "tha-dia-ba-ba", so: 7, phan: "dongdao", trangThai: "san-sang",
+      ma: "tha-dia-ba-ba", so: 7, phan: "dongdao", trangThai: "cho-soat-loi",
       ten: "Thả đỉa ba ba",
       en: "Catch me in the river",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -624,7 +631,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "xia-ca-me", so: 9, phan: "dongdao", trangThai: "san-sang",
+      ma: "xia-ca-me", so: 9, phan: "dongdao", trangThai: "cho-soat-loi",
       ten: "Xỉa cá mè",
       en: "Who is “it”?",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -840,7 +847,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ong-giang-ong-giang", so: 12, phan: "dongdao", trangThai: "san-sang",
+      ma: "ong-giang-ong-giang", so: 12, phan: "dongdao", trangThai: "cho-soat-loi",
       ten: "Ông giẳng ông giăng",
       en: "Mister Moon",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -913,7 +920,7 @@ window.HAT_CA = {
 
     /* ================= PHẦN 2 – VÈ ================= */
     {
-      ma: "ve-chim", so: 13, phan: "ve", trangThai: "san-sang",
+      ma: "ve-chim", so: 13, phan: "ve", trangThai: "cho-soat-loi",
       ten: "Vè chim",
       en: "The bird rhyme",
       nguon: "Vè dân gian Việt Nam",
@@ -1138,7 +1145,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ve-loai-vat", so: 16, phan: "ve", trangThai: "san-sang",
+      ma: "ve-loai-vat", so: 16, phan: "ve", trangThai: "cho-soat-loi",
       ten: "Bao giờ cho đến tháng ba",
       en: "The topsy-turvy rhyme",
       nguon: "Vè nói ngược, dân gian Việt Nam",
@@ -1290,7 +1297,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ly-cay-bong", so: 18, phan: "baihat", trangThai: "san-sang",
+      ma: "ly-cay-bong", so: 18, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Ru em (hát ru xứ Huế)",
       en: "A Huế lullaby",
       mien: "Trung Bộ",
@@ -1361,7 +1368,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "trong-com", so: 19, phan: "baihat", trangThai: "san-sang",
+      ma: "trong-com", so: 19, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Trống cơm",
       en: "The rice drum",
       mien: "Bắc Bộ",
@@ -1434,7 +1441,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "co-la", so: 20, phan: "baihat", trangThai: "san-sang",
+      ma: "co-la", so: 20, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Cò lả",
       en: "The flying stork",
       mien: "Bắc Bộ",
@@ -1506,7 +1513,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ly-con-sao", so: 21, phan: "baihat", trangThai: "san-sang",
+      ma: "ly-con-sao", so: 21, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Cái ngủ mày ngủ cho lâu",
       en: "Sleep, stay a long while",
       mien: "Bắc Bộ",
@@ -1577,7 +1584,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ly-ngua-o", so: 22, phan: "baihat", trangThai: "san-sang",
+      ma: "ly-ngua-o", so: 22, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Lý ngựa ô",
       en: "The black horse",
       mien: "Nam Bộ",
@@ -1655,7 +1662,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ru-con", so: 23, phan: "baihat", trangThai: "san-sang",
+      ma: "ru-con", so: 23, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Ru con",
       en: "A northern lullaby",
       mien: "Bắc Bộ",
