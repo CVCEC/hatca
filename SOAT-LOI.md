@@ -52,10 +52,13 @@ Ghi chú: các "dị bản" dưới đây cũng là ghi theo trí nhớ, **chưa
 - Chỗ ngờ: câu "Thím khách trước nhà"; tên tiếng Anh của "liếu điếu" trong phần giải thích.
 - Cần đối chiếu: bản trong sách Tiếng Việt lớp 2 (bản quen thuộc nhất); bài đủ còn các câu về cô tu hú và bác cú mèo. Tên loài chim tiếng Anh nên đối chiếu tài liệu chim Việt Nam.
 
-### Bài 16 · `ve-loai-vat` · Bao giờ cho đến tháng ba (vè nói ngược; thay "Vè loài vật")
-- Lời hiện tại: Bao giờ cho đến tháng ba / Ếch cắn cổ rắn tha ra ngoài đồng / Hùm nằm cho lợn liếm lông / Một chục quả hồng nuốt lão tám mươi / Nắm xôi nuốt trẻ lên mười / Con gà, be rượu nuốt người lao đao / Lươn nằm cho trúm bò vào / Một đàn cào cào đuổi bắt cá rô / Thóc giống cắn chuột trong bồ / Một trăm lá mạ đổ xô nhổ người
-- Chỗ ngờ: "Thóc giống cắn chuột" hay "đuổi chuột"; câu "Con gà, be rượu nuốt người lao đao" có nhắc rượu, cần CVCEC xem có hợp với người học nhỏ không (có thể bỏ câu này khi soát, nhớ sửa các trường dựa vào lời).
-- Dị bản hay gặp (cần đối chiếu): "Thóc giống đuổi chuột trong bồ"; "Con gà be rượu…" (không dấu phẩy); vài chữ khác nhau giữa các bản.
+### Bài 16 · `ve-loai-vat` · Con kiến mà leo cành đa (đồng dao; thay bài cũ từ 03-12-2026)
+- Lý do thay: bài cũ “Bao giờ cho đến tháng ba” (vè nói ngược) có câu “Con gà, be rượu nuốt người lao đao” nhắc tới rượu; CVCEC quyết thay bằng bài hợp trẻ em. Giữ mã `ve-loai-vat` và khoá `hatca:ve-loai-vat` (sao cũ còn nguyên).
+- Lời hiện tại: Con kiến mà leo cành đa / Leo phải cành cụt, leo ra leo vào / Con kiến mà leo cành đào / Leo phải cành cụt, leo vào leo ra
+- Chỗ cần đối chiếu: lời viết theo trí nhớ. Kiểm thứ tự hai cặp câu (cành đa trước hay cành đào trước); câu 2 là “leo ra leo vào” và câu 4 là “leo vào leo ra” hay ngược lại; có bản in nào thêm các cặp câu khác cùng khuôn không.
+- Nguồn gợi ý: các tuyển tập đồng dao, ca dao Việt Nam đã xuất bản; sách, tranh truyện đồng dao cho trẻ mầm non, tiểu học (bài thường được dạy ở mầm non).
+- Âm thanh: `amThanh: false`. Thư mục `audio/ve-loai-vat/` vẫn còn 11 tệp giọng của bài cũ (chưa xoá); `giong-ai/can-doc.tsv` đã đổi theo lời mới. Soát xong lời thì xoá tệp cũ để robot giọng AI tạo lại 5 tệp mới (cau-01…04, ca-bai), rồi mới bật `amThanh: true`.
+- Phần Cùng chơi “Kiến leo cành” là hoạt động soạn theo bài, không phải trò chơi dân gian cố định.
 
 ### Bài 18 · `ly-cay-bong` · Ru em – hát ru xứ Huế (thay "Lý cây bông")
 - Lời hiện tại (4 câu đầu): Ru em em ngủ cho muồi / Để mẹ đi chợ mua vôi ăn trầu / Mua vôi chợ Quán chợ Cầu / Mua cau Nam Phổ mua trầu chợ Dinh
