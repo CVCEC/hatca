@@ -20,7 +20,7 @@ window.HAT_CA_EN = {
   // Tên trò chơi dân gian (trường troChoi của bài): ở English hiện kèm chú thích tiếng Anh, tên tiếng Việt giữ nguyên (lang="vi").
   troChoi: {
     "Bắt ngón tay": "Catch the finger", "Chọn người": "Pick a friend", "Cưỡi ngựa que": "Stick-horse riding",
-    "Dắt tay đi chơi": "Walk hand in hand", "Gõ trống theo nhịp": "Drum to the beat", "Kéo cưa": "Saw back and forth",
+    "Dắt tay đi chơi": "Walk hand in hand", "Gõ trống theo nhịp": "Drum to the beat", "Kéo cưa": "Saw back and forth", "Kiến leo cành": "Ant climbs the branch",
     "Làm voi đi": "Walk like an elephant", "Lộn cầu vồng": "Rainbow flip", "Mèo đuổi chuột": "Cat chases mouse",
     "Múa cánh cò": "Stork-wing dance", "Mẹ dắt con qua cầu": "Mother leads child across the bridge",
     "Ngắm trăng Trung thu": "Mid-Autumn moon watching", "Nói ngược, làm ngược": "Say it backwards, do it backwards",
@@ -241,17 +241,17 @@ window.HAT_CA_EN = {
       }
     },
     "ve-loai-vat": {
-      nguoi: "2 or more players",
-      cho: "At home or in class, in an open space",
-      anToan: "Act out the animals in an open space – no pouncing, no real biting.",
-      thuThach: ["Say the first 4 lines by heart for your grandparents or parents", "Put 3 lines of the rhyme the right way round, as in real life", "Make up your own topsy-turvy line about a family pet and say it for the family"],
-      diBan: "Common version; other versions say “Thóc giống đuổi chuột trong bồ”, “Con gà be rượu nuốt người lao đao”… each place changes a few words.",
+      nguoi: "1 or more players; more fun in pairs",
+      cho: "Sitting, anywhere",
+      anToan: "Walk your fingers very gently – no pinching or scratching your partner's arm.",
+      thuThach: ["Say the whole chant by heart for your grandparents or parents", "Play Kiến leo cành with someone at home from the start to the end of the chant", "Find an ant in the garden or a park and say in Vietnamese: “Con kiến đang leo” (the ant is climbing)"],
+      diBan: "Common version; some places say the peach-branch lines first, or swap “leo ra leo vào” and “leo vào leo ra”. Some places add more pairs of lines in the same pattern.",
       goiY: {
-        nghe: "Lục bát verse: a 6-syllable line, then an 8-syllable line. 10 lines long: listen 2–3 times before memorising; you can learn 4 lines a day.",
-        hieu: "The key is the “upside-down” idea: ask “In real life, who catches whom?”. Many words name countryside things (trúm, bồ, mạ); show pictures if you can. “Con gà, be rượu nuốt người lao đao” describes a person eating and drinking until dizzy; for young children, just say “someone ate too much”.",
-        nho: "Each line has a “who does what to whom” pair turned around. Remember the animal pairs (ếch – rắn, hùm – lợn, lươn – trúm) and you remember the lines.",
-        choi: "Lục bát rhymes link the lines: “ba” rhymes with “ra”, “đồng” with “lông”. Let the learner find more rhyme pairs in the rhyme.",
-        cungChoi: "This game practises “Con A cắn con B”, then flips it to “Con B cắn con A”. Great for a Vietnamese class."
+        nghe: "Lục bát verse: a 6-syllable line, then an 8-syllable line. Only 4 repeating lines – great for beginners; chant slowly so “ra vào” and “vào ra” are clear.",
+        hieu: "Show pictures of a banyan tree, peach blossoms and an ant. The word “mà” in “Con kiến mà leo” only fills the rhythm; no need to explain it in depth.",
+        nho: "Memory trick: lines 1 and 3 differ only in the tree (đa – đào); lines 2 and 4 only swap “ra vào” to “vào ra”.",
+        choi: "Lục bát rhymes: “đa” rhymes with “ra”, “đào” with “vào”. Ask: which words rhyme with “leo”? (mèo, kéo, trèo…).",
+        cungChoi: "An activity made for this chant (not a fixed traditional game); it practises rhythm and direction words “ra, vào, lên” (out, in, up)."
       }
     },
     "bac-kim-thang": {

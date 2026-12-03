@@ -8,9 +8,17 @@
    Bài thay thế (giữ nguyên mã bài để không đổi nhãn lộ trình và khoá lưu hatca:<ma>):
      ve-ca        → "Con mèo mà trèo cây cau"   (không đối chiếu được bản dân gian phổ biến của "Vè cá")
      ve-trai-cay  → "Lúa ngô là cô đậu nành"    (bản "Vè trái cây" hay gặp trên mạng là sáng tác mới, có tác giả)
-     ve-loai-vat  → "Bao giờ cho đến tháng ba"  (vè nói ngược về loài vật)
+     ve-loai-vat  → "Con kiến mà leo cành đa"   (03-12-2026 thay "Bao giờ cho đến tháng ba": bài cũ có câu nhắc rượu, CVCEC quyết thay;
+                                                 tệp giọng cũ trong audio/ve-loai-vat/ không còn khớp lời, cần tạo lại)
      ly-cay-bong  → "Ru em" (hát ru Huế)        (không đối chiếu được lời bản phổ biến của "Lý cây bông")
      ly-con-sao   → "Cái ngủ mày ngủ cho lâu"   (lời "Lý con sáo" chỉ chắc 2 câu ca dao, không đủ cho bài học)
+
+   trangThai (03-12-2026, CVCEC duyệt theo bình duyệt chuyên môn):
+     "san-sang"     → bài mở cho học, có 5 bước tính sao và ghi kết quả.
+     "cho-soat-loi" → lời còn chỗ ngờ (soạn theo trí nhớ, chưa đối chiếu nguồn in). Bài vẫn hiện trong danh sách
+                      với nhãn "Đang soát lời", nhưng tạm khoá: không mở bước tính sao, không gọi TTV.ghiKetQua;
+                      sao đã lưu ở hatca:<ma> vẫn giữ. Danh sách chỗ ngờ: SOAT-LOI.md. Soát xong thì đổi về "san-sang".
+     "du-kien"      → bài chưa soạn ("Sắp có").
 
    amThanh: false → nút Nghe đọc tạm bằng giọng máy qua bộ mẫu (TTV.phat, quy tắc 7).
    amThanh: true  → phát tệp audio/<ma>/ (giọng AI Kore của robot giong-ai/, hoặc bản thu người thật đặt đè lên);
@@ -21,8 +29,8 @@ window.HAT_CA = {
       moTa: "Vừa đọc vừa chơi: dắt tay, kéo cưa, bắt ngón tay…",
       moTaEn: "Chant while you play: walking hand in hand, sawing, catching fingers…" },
     { id: "ve", so: 2, ten: "Vè", en: "Folk list-rhymes", bieu: "🐦",
-      moTa: "Vè và đồng dao kể chuyện: tên chim, mèo và chuột, cây trái, chuyện nói ngược… đọc vui, nhớ nhanh",
-      moTaEn: "Rhymes that tell and list: birds, the cat and the mouse, crops, a topsy-turvy world… fun to say, quick to remember" },
+      moTa: "Vè và đồng dao kể chuyện: tên chim, mèo và chuột, cây trái, chú kiến leo cành… đọc vui, nhớ nhanh",
+      moTaEn: "Rhymes that tell and list: birds, the cat and the mouse, crops, an ant climbing branches… fun to say, quick to remember" },
     { id: "baihat", so: 3, ten: "Dân ca & hát ru", en: "Folk songs & lullabies", bieu: "🎶",
       moTa: "Làn điệu dân ca ba miền và lời ru của bà, của mẹ",
       moTaEn: "Folk songs from the three regions and the lullabies of grandmothers and mothers" }
@@ -112,7 +120,7 @@ window.HAT_CA = {
 
     /* ================= PHẦN 1 – ĐỒNG DAO ================= */
     {
-      ma: "chi-chi-chanh-chanh", so: 2, phan: "dongdao", trangThai: "san-sang",
+      ma: "chi-chi-chanh-chanh", so: 2, phan: "dongdao", trangThai: "cho-soat-loi",
       ten: "Chi chi chành chành",
       en: "Catch the finger",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -403,7 +411,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "rong-ran-len-may", so: 6, phan: "dongdao", trangThai: "san-sang",
+      ma: "rong-ran-len-may", so: 6, phan: "dongdao", trangThai: "cho-soat-loi",
       ten: "Rồng rắn lên mây",
       en: "The dragon-snake",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -475,7 +483,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "tha-dia-ba-ba", so: 7, phan: "dongdao", trangThai: "san-sang",
+      ma: "tha-dia-ba-ba", so: 7, phan: "dongdao", trangThai: "cho-soat-loi",
       ten: "Thả đỉa ba ba",
       en: "Catch me in the river",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -624,7 +632,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "xia-ca-me", so: 9, phan: "dongdao", trangThai: "san-sang",
+      ma: "xia-ca-me", so: 9, phan: "dongdao", trangThai: "cho-soat-loi",
       ten: "Xỉa cá mè",
       en: "Who is “it”?",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -840,7 +848,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ong-giang-ong-giang", so: 12, phan: "dongdao", trangThai: "san-sang",
+      ma: "ong-giang-ong-giang", so: 12, phan: "dongdao", trangThai: "cho-soat-loi",
       ten: "Ông giẳng ông giăng",
       en: "Mister Moon",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -913,7 +921,7 @@ window.HAT_CA = {
 
     /* ================= PHẦN 2 – VÈ ================= */
     {
-      ma: "ve-chim", so: 13, phan: "ve", trangThai: "san-sang",
+      ma: "ve-chim", so: 13, phan: "ve", trangThai: "cho-soat-loi",
       ten: "Vè chim",
       en: "The bird rhyme",
       nguon: "Vè dân gian Việt Nam",
@@ -1138,79 +1146,71 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ve-loai-vat", so: 16, phan: "ve", trangThai: "san-sang",
-      ten: "Bao giờ cho đến tháng ba",
-      en: "The topsy-turvy rhyme",
-      nguon: "Vè nói ngược, dân gian Việt Nam",
-      diBan: "Bản phổ biến; có dị bản: “Thóc giống đuổi chuột trong bồ”, “Con gà be rượu nuốt người lao đao”… mỗi nơi đọc khác vài chữ.",
-      troChoi: "Nói ngược, làm ngược",
+      ma: "ve-loai-vat", so: 16, phan: "ve", trangThai: "cho-soat-loi",
+      ten: "Con kiến mà leo cành đa",
+      en: "The ant climbs the banyan branch",
+      nguon: "Đồng dao, ca dao dân gian Việt Nam",
+      diBan: "Bản phổ biến; có nơi đọc cặp câu cành đào trước, cặp câu cành đa sau, hoặc đổi chỗ “leo ra leo vào” và “leo vào leo ra”. Có nơi đọc thêm các cặp câu khác cùng khuôn.",
+      troChoi: "Kiến leo cành",
       tempo: { cham: 72, vua: 96 },
-      amThanh: true,
+      amThanh: false,
       loi: [
-        "Bao giờ cho đến tháng ba",
-        "Ếch cắn cổ rắn tha ra ngoài đồng",
-        "Hùm nằm cho lợn liếm lông",
-        "Một chục quả hồng nuốt lão tám mươi",
-        "Nắm xôi nuốt trẻ lên mười",
-        "Con gà, be rượu nuốt người lao đao",
-        "Lươn nằm cho trúm bò vào",
-        "Một đàn cào cào đuổi bắt cá rô",
-        "Thóc giống cắn chuột trong bồ",
-        "Một trăm lá mạ đổ xô nhổ người"
+        "Con kiến mà leo cành đa",
+        "Leo phải cành cụt, leo ra leo vào",
+        "Con kiến mà leo cành đào",
+        "Leo phải cành cụt, leo vào leo ra"
       ],
       gioiThieu: {
-        vi: "Đây là bài vè nói ngược: mọi chuyện trong bài đều ngược đời để gây cười. Con ếch nhỏ lại cắn cổ con rắn, con hùm (con hổ) nằm yên cho lợn liếm lông, quả hồng nuốt ông lão, nắm xôi nuốt em bé, đàn cào cào đuổi bắt cá rô, thóc giống cắn chuột, lá mạ nhổ người… Các bạn đọc và tìm xem ngoài đời thật thì thế nào nhé: rắn bắt ếch, người ăn hồng, người nhổ mạ!",
-        en: "A topsy-turvy rhyme: everything happens the wrong way round to make people laugh. The little frog bites the snake's neck, the tiger lies still while the pig licks its fur, persimmons swallow an old man, a ball of sticky rice swallows a child, grasshoppers chase a fish, seed rice bites a rat, rice seedlings pull up a person… Read it and work out what really happens: snakes catch frogs, people eat persimmons, people pull up seedlings!"
+        vi: "Bài đồng dao kể chuyện một chú kiến nhỏ đi leo cây. Kiến leo lên cành đa, gặp cành cụt thì không leo tiếp được, đành leo ra rồi lại leo vào. Sang cành đào cũng vậy: leo vào rồi lại leo ra. Bài ngắn, câu lặp lại và đảo chữ “ra – vào”, “vào – ra” nên đọc rất vui, nhớ rất nhanh.",
+        en: "A folk chant about a little ant climbing a tree. The ant climbs a banyan branch, reaches a broken-off branch and cannot go on, so it climbs out and back in again. On the peach branch it is the same: in and out again. The lines repeat and swap “ra – vào” (out – in) and “vào – ra” (in – out), so it is fun to say and quick to remember."
       },
       tuKho: [
-        { tu: "nói ngược", hinh: "🔄", nghia: "nói trái với sự thật để đùa cho vui", en: "to say things the wrong way round, as a joke" },
-        { tu: "hùm", hinh: "🐯", nghia: "con hổ", en: "tiger" },
-        { tu: "lươn", hinh: "🐍", nghia: "con vật dài như rắn, sống trong bùn ở ruộng", en: "a rice-field eel" },
-        { tu: "trúm", hinh: "🪤", nghia: "ống tre dùng để bắt lươn", en: "a bamboo trap for catching eels" },
-        { tu: "cào cào", hinh: "🦗", nghia: "con vật nhỏ, chân dài, nhảy giỏi, sống ở bãi cỏ", en: "grasshopper" },
-        { tu: "thóc giống", hinh: "🌾", nghia: "hạt thóc tốt để dành gieo vụ sau", en: "seed rice saved for planting" },
-        { tu: "bồ", hinh: "🧺", nghia: "đồ đan bằng tre, to, để đựng thóc", en: "a big woven bamboo bin for rice" },
-        { tu: "lá mạ", hinh: "🌱", nghia: "cây lúa non, được nhổ lên đem đi cấy", en: "rice seedlings" }
+        { tu: "con kiến", hinh: "🐜", nghia: "con vật rất nhỏ, sống thành đàn, chăm chỉ tha mồi", en: "ant" },
+        { tu: "leo", hinh: "🧗", nghia: "bám vào cây, vào tường mà đi lên", en: "to climb" },
+        { tu: "cây đa", hinh: "🌳", nghia: "cây to, nhiều rễ, hay mọc ở đầu làng, sân đình", en: "banyan tree" },
+        { tu: "cây đào", hinh: "🌸", nghia: "cây có hoa màu hồng, nở vào dịp Tết ở miền Bắc", en: "peach tree (blossoms at Tết in the North)" },
+        { tu: "cành cụt", hinh: "🪵", nghia: "cành bị gãy ngọn, ngắn, không đi tiếp được", en: "a broken-off, dead-end branch" },
+        { tu: "ra – vào", hinh: "↔️", nghia: "đi ra rồi lại đi vào", en: "out and in, back and forth" }
       ],
       cauHoi: [
-        { hoi: "Trong bài, con gì cắn cổ con rắn?", en: "In the rhyme, who bites the snake's neck?",
-          chon: [{ chu: "Con ếch", hinh: "🐸" }, { chu: "Con mèo", hinh: "🐱" }, { chu: "Con gà", hinh: "🐔" }], dung: 0 },
-        { hoi: "Ngoài đời thật, ai bắt ai?", en: "In real life, who catches whom?",
-          chon: [{ chu: "Rắn bắt ếch", hinh: "🐍" }, { chu: "Ếch bắt rắn", hinh: "🐸" }, { chu: "Ếch bắt hổ", hinh: "🐯" }], dung: 0 },
-        { hoi: "“Hùm” là con gì?", en: "What animal is “hùm”?",
-          chon: [{ chu: "Con hổ", hinh: "🐯" }, { chu: "Con lợn", hinh: "🐷" }, { chu: "Con chó", hinh: "🐶" }], dung: 0 },
-        { hoi: "Đàn cào cào đuổi bắt con gì?", en: "What do the grasshoppers chase?",
-          chon: [{ chu: "Cá rô", hinh: "🐟" }, { chu: "Con chuột", hinh: "🐭" }, { chu: "Con lươn", hinh: "🐍" }], dung: 0 },
-        { hoi: "Vì sao bài này buồn cười?", en: "Why is this rhyme funny?",
-          chon: [{ chu: "Vì mọi chuyện đều ngược", hinh: "🔄" }, { chu: "Vì có nhiều bánh kẹo", hinh: "🍬" }, { chu: "Vì bài rất dài", hinh: "📜" }], dung: 0 }
+        { hoi: "Con gì leo cành đa?", en: "Who climbs the banyan branch?",
+          chon: [{ chu: "Con kiến", hinh: "🐜" }, { chu: "Con mèo", hinh: "🐱" }, { chu: "Con chim", hinh: "🐦" }], dung: 0 },
+        { hoi: "Kiến leo những cành cây nào?", en: "Which branches does the ant climb?",
+          chon: [{ chu: "Cành đa và cành đào", hinh: "🌳" }, { chu: "Cành tre và cành mít", hinh: "🎋" }, { chu: "Cành cau và cành dừa", hinh: "🌴" }], dung: 0 },
+        { hoi: "Vì sao kiến phải leo ra leo vào?", en: "Why does the ant climb out and back in?",
+          chon: [{ chu: "Vì gặp cành cụt", hinh: "🪵" }, { chu: "Vì kiến buồn ngủ", hinh: "😴" }, { chu: "Vì trời mưa", hinh: "🌧️" }], dung: 0 },
+        { hoi: "“Cành cụt” là cành thế nào?", en: "What is a “cành cụt”?",
+          chon: [{ chu: "Cành gãy ngọn, ngắn", hinh: "🪵" }, { chu: "Cành rất dài", hinh: "📏" }, { chu: "Cành nhiều hoa", hinh: "💐" }], dung: 0 },
+        { hoi: "Câu 2 và câu 4 khác nhau ở đâu?", en: "How are line 2 and line 4 different?",
+          chon: [{ chu: "“ra vào” đổi thành “vào ra”", hinh: "🔄" }, { chu: "Câu 4 có con mèo", hinh: "🐱" }, { chu: "Câu 4 có cành tre", hinh: "🎋" }], dung: 0 }
       ],
-      dienTu: [[1, "rắn"], [2, "lông"], [3, "hồng"], [6, "trúm"], [7, "rô"], [8, "chuột"], [9, "người"]],
-      nhieu: ["mèo", "voi", "gạo", "trâu", "dưa"],
-      vanCap: [["ba", "ra"], ["đồng", "lông"], ["mươi", "mười"], ["đao", "vào"], ["rô", "bồ"], ["hồng", "sông"]],
+      dienTu: [[0, "kiến"], [0, "đa"], [1, "cụt"], [2, "đào"], [3, "vào"], [3, "ra"]],
+      nhieu: ["chim", "mít", "tre", "bay", "xuống"],
+      vanCap: [["đa", "ra"], ["đào", "vào"], ["kiến", "biển"], ["cành", "xanh"], ["leo", "mèo"]],
       cungChoi: {
-        ten: "Nói ngược, làm ngược",
-        nguoi: "Từ 2 bạn trở lên",
-        cho: "Trong nhà hoặc lớp học, chỗ rộng",
+        ten: "Kiến leo cành",
+        nguoi: "Từ 1 bạn trở lên, chơi đôi vui hơn",
+        cho: "Ngồi ở bất cứ đâu",
         buoc: [
-          { hinh: "🐸", chu: "Một bạn đọc một câu vè, các bạn khác làm động tác con vật trong câu: ếch nhảy, rắn trườn, hổ vồ, cào cào nhảy…" },
-          { hinh: "🔄", chu: "Sau mỗi câu, cả nhóm “nói xuôi” lại cho đúng: “Rắn bắt ếch!”, “Người ăn hồng!”" },
-          { hinh: "😄", chu: "Lượt sau, mỗi bạn tự nghĩ một câu nói ngược thật vui, ví dụ “Con chuột đuổi con mèo”." },
-          { hinh: "🏆", chu: "Bạn làm động tác giống nhất được đọc câu tiếp theo." }
+          { hinh: "💪", chu: "Một bạn giơ cánh tay làm “cành cây”, xoè các ngón tay làm “cành con”." },
+          { hinh: "🐜", chu: "Bạn kia dùng hai ngón tay làm “con kiến”, vừa đọc vừa bò nhẹ theo nhịp, mỗi tiếng một bước, từ cổ tay lên." },
+          { hinh: "🪵", chu: "Đến “cành cụt” thì kiến dừng ở đầu một ngón tay; đọc “leo ra leo vào” thì kiến bò ra rồi bò vào." },
+          { hinh: "🔄", chu: "Hết bài thì đổi vai: bạn làm cành cây sẽ làm con kiến." }
         ],
-        en: "One child says a line; the others act out the animals in it: the frog hops, the snake slithers, the tiger pounces, grasshoppers jump… After each line, everyone says it “the right way round”: “Rắn bắt ếch!” (the snake catches the frog), “Người ăn hồng!” (people eat persimmons). Then each child makes up a funny topsy-turvy line, such as “Con chuột đuổi con mèo”. The best actor reads the next line.",
-        anToan: "Làm động tác con vật ở chỗ rộng, không vồ, không cắn thật vào bạn."
+        en: "One child holds up an arm as the “tree branch”, fingers spread as small branches. The other uses two fingers as the “ant” and walks gently up from the wrist in time with the chant, one step per syllable. At “cành cụt” (dead-end branch) the ant stops at a fingertip; on “leo ra leo vào” it walks out and back in. At the end, swap roles. This is an activity made for this chant, not a traditional folk game.",
+        anToan: "Bò ngón tay thật nhẹ, không cấu, không véo vào tay bạn."
       },
       thuThach: [
-        "Đọc thuộc 4 câu đầu cho ông bà hoặc cha mẹ nghe",
-        "Nói xuôi lại 3 câu trong bài cho đúng với đời thật",
-        "Tự đặt một câu nói ngược về con vật nhà mình và đọc cho cả nhà nghe"
+        "Đọc thuộc cả bài cho ông bà hoặc cha mẹ nghe",
+        "Chơi Kiến leo cành với một người trong nhà từ đầu đến cuối bài",
+        "Ra vườn hoặc công viên, tìm một chú kiến và nói tiếng Việt: “Con kiến đang leo”"
       ],
       goiY: {
-        nghe: "Thể lục bát: câu 6 tiếng, câu 8 tiếng. Bài dài 10 câu, nghe 2–3 lần trước khi học thuộc; có thể học 4 câu mỗi ngày.",
-        hieu: "Trọng tâm là hiểu cái “ngược”: hỏi bé “Ngoài đời, ai bắt ai?”. Nhiều từ chỉ đồ vật ở làng quê (trúm, bồ, mạ); cho bé xem tranh nếu có. Câu “Con gà, be rượu nuốt người lao đao” nói người ăn uống no say đến chóng mặt; với bé nhỏ, chỉ cần nói “người ăn no quá”.",
-        nho: "Mỗi câu có một cặp “ai làm gì ai” bị đảo ngược. Nhớ cặp con vật (ếch – rắn, hùm – lợn, lươn – trúm) là nhớ câu.",
-        choi: "Vần lục bát nối câu: “ba” vần với “ra”, “đồng” vần với “lông”. Cho bé tìm thêm cặp vần trong bài.",
-        cungChoi: "Trò này luyện câu “Con A cắn con B” rồi đảo thành “Con B cắn con A”. Rất hợp lớp học tiếng Việt."
+        nghe: "Thể lục bát: câu 6 tiếng, câu 8 tiếng. Bài chỉ 4 câu và lặp lại, rất hợp người mới học; đọc chậm để nghe rõ “ra vào” và “vào ra”.",
+        hieu: "Cho xem tranh cây đa, hoa đào và một con kiến. Cụm “mà” trong “Con kiến mà leo” chỉ để đọc cho đủ nhịp, không cần giải thích sâu.",
+        nho: "Mẹo nhớ: câu 1 và câu 3 chỉ khác tên cây (đa – đào); câu 2 và câu 4 chỉ đảo “ra vào” thành “vào ra”.",
+        choi: "Vần lục bát: “đa” vần với “ra”, “đào” vần với “vào”. Hỏi người học: tiếng nào vần với “leo”? (mèo, kéo, trèo…).",
+        cungChoi: "Đây là hoạt động theo bài (không phải trò chơi dân gian cố định), luyện nhịp và từ chỉ hướng “ra, vào, lên”."
       }
     },
 
@@ -1290,7 +1290,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ly-cay-bong", so: 18, phan: "baihat", trangThai: "san-sang",
+      ma: "ly-cay-bong", so: 18, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Ru em (hát ru xứ Huế)",
       en: "A Huế lullaby",
       mien: "Trung Bộ",
@@ -1361,7 +1361,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "trong-com", so: 19, phan: "baihat", trangThai: "san-sang",
+      ma: "trong-com", so: 19, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Trống cơm",
       en: "The rice drum",
       mien: "Bắc Bộ",
@@ -1434,7 +1434,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "co-la", so: 20, phan: "baihat", trangThai: "san-sang",
+      ma: "co-la", so: 20, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Cò lả",
       en: "The flying stork",
       mien: "Bắc Bộ",
@@ -1506,7 +1506,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ly-con-sao", so: 21, phan: "baihat", trangThai: "san-sang",
+      ma: "ly-con-sao", so: 21, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Cái ngủ mày ngủ cho lâu",
       en: "Sleep, stay a long while",
       mien: "Bắc Bộ",
@@ -1577,7 +1577,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ly-ngua-o", so: 22, phan: "baihat", trangThai: "san-sang",
+      ma: "ly-ngua-o", so: 22, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Lý ngựa ô",
       en: "The black horse",
       mien: "Nam Bộ",
@@ -1655,7 +1655,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ru-con", so: 23, phan: "baihat", trangThai: "san-sang",
+      ma: "ru-con", so: 23, phan: "baihat", trangThai: "cho-soat-loi",
       ten: "Ru con",
       en: "A northern lullaby",
       mien: "Bắc Bộ",

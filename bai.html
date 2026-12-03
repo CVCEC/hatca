@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/hat-ca.css?v=6">
+<link rel="stylesheet" href="css/hat-ca.css?v=7">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
-<script src="data/bai-hat.js"></script>
-<script src="data/bai-hat-en.js"></script>
+<script src="data/bai-hat.js?v=3"></script>
+<script src="data/bai-hat-en.js?v=3"></script>
 <script src="js/chung.js?v=2"></script>
 </head>
 <body class="ttv-trang">
@@ -48,7 +48,7 @@
   /* ---------- Chọn bài theo #ma-bai ---------- */
   var ma = decodeURIComponent(location.hash.slice(1));
   var b = HC.bai(ma);
-  if (!b) { b = D.bai.filter(function (x) { return x.trangThai !== "du-kien"; })[0]; history.replaceState(null, "", "#" + b.ma); }
+  if (!b) { b = D.bai.filter(function (x) { return x.trangThai === "san-sang"; })[0]; history.replaceState(null, "", "#" + b.ma); }
   window.addEventListener("hashchange", function () { location.reload(); });
   var p = HC.phan(b.phan);
   var EB = E.bai[b.ma] || {};   // lời dịch phần hướng dẫn của bài (data/bai-hat-en.js)
@@ -71,17 +71,32 @@
   // Học thử (khách chưa đăng nhập): cổng báo chế độ học, bộ mẫu tự mời đăng nhập nếu không phải bài thử
   document.addEventListener("ttv-che-do", function () { if (window.TTV && TTV.choPhepBai) TTV.choPhepBai(b.ma); });
 
-  /* ---------- Bài đang soạn ---------- */
-  if (b.trangThai === "du-kien") {
+  /* ---------- Bài đang soạn / bài chờ soát lời ----------
+     "cho-soat-loi" (03-12-2026, CVCEC duyệt): lời còn chỗ ngờ, chưa đối chiếu nguồn in (SOAT-LOI.md).
+     Tạm khoá: chỉ hiện thẻ "Sắp mở", không vẽ bước tính sao, không gọi TTV.ghiKetQua, không ghi localStorage.
+     Sao đã lưu ở hatca:<ma> vẫn còn nguyên và hiện lại khi bài mở. */
+  if (b.trangThai !== "san-sang") {
+    var choSoat = b.trangThai === "cho-soat-loi";
     var veDangSoan = function () {
       nav.hidden = true; noiDung.textContent = "";
-      var o = tao("section", "ttv-the hc-dang-soan");
+      var o = tao("section", "ttv-the hc-dang-soan" + (choSoat ? " hc-cho-soat" : ""));
       var im = tao("img"); im.src = HC.trau("trau-peeking.png"); im.alt = ""; o.appendChild(im);
-      o.appendChild(tao("h2", "ttv-tieu-de", T("Bài này đang được soạn", "This lesson is being prepared")));
-      var ps = tao("p", null, T("Mình đang chuẩn bị bài “", "I'm getting “"));
-      ps.appendChild(chuVi("span", null, b.ten));
-      ps.appendChild(document.createTextNode(T("” cho các bạn. Các bạn học bài khác trước nhé!", "” ready for you. Try another lesson first!")));
-      o.appendChild(ps);
+      if (choSoat) {
+        o.appendChild(tao("span", "nhan-cho nhan-soat", T("Đang soát lời", "Lyrics under review")));
+        o.appendChild(tao("h2", "ttv-tieu-de", T("Bài này sắp mở", "This lesson opens soon")));
+        var pc = tao("p", null, T("Thầy cô đang soát lại lời bài “", "Our teachers are checking the lyrics of “"));
+        pc.appendChild(chuVi("span", null, b.ten));
+        pc.appendChild(document.createTextNode(T("” cho thật đúng. Các bạn học bài khác trước nhé!", "” to make sure they are right. Try another lesson first!")));
+        o.appendChild(pc);
+        var n = HC.soSao(b.ma);
+        if (n) o.appendChild(tao("p", "hc-sao-giu", T("Sao của các bạn ở bài này vẫn được giữ: ", "Your stars for this lesson are kept: ") + n + "/5"));
+      } else {
+        o.appendChild(tao("h2", "ttv-tieu-de", T("Bài này đang được soạn", "This lesson is being prepared")));
+        var ps = tao("p", null, T("Mình đang chuẩn bị bài “", "I'm getting “"));
+        ps.appendChild(chuVi("span", null, b.ten));
+        ps.appendChild(document.createTextNode(T("” cho các bạn. Các bạn học bài khác trước nhé!", "” ready for you. Try another lesson first!")));
+        o.appendChild(ps);
+      }
       var ve = tao("a", "ttv-nut", T("Về danh sách bài", "Back to the lessons")); ve.href = "index.html"; o.appendChild(ve);
       noiDung.appendChild(o);
     };
@@ -696,7 +711,7 @@
     c.appendChild(h);
     var sao = tao("p"); sao.setAttribute("role", "img"); sao.setAttribute("aria-label", T("5 sao", "5 stars"));
     for (var i = 0; i < 5; i++) sao.appendChild(tao("span", "ttv-sao")); c.appendChild(sao);
-    var tiep = D.bai.filter(function (x) { return x.so > b.so && x.trangThai !== "du-kien"; })[0];
+    var tiep = D.bai.filter(function (x) { return x.so > b.so && x.trangThai === "san-sang"; })[0];
     var hang = tao("div", "hc-hang-nut");
     if (tiep) { var a = tao("a", "ttv-nut"); nhanBt(a, "tiep", T("Bài tiếp: ", "Next lesson: ") + tiep.ten, true); a.href = "bai.html#" + tiep.ma; hang.appendChild(a); }
     var v = tao("a", tiep ? "ttv-nut-phu" : "ttv-nut", T("Về danh sách bài", "Back to the lessons")); v.href = "index.html"; hang.appendChild(v);

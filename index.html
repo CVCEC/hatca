@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/hat-ca.css?v=6">
+<link rel="stylesheet" href="css/hat-ca.css?v=7">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
-<script src="data/bai-hat.js"></script>
-<script src="data/bai-hat-en.js?v=2"></script>
+<script src="data/bai-hat.js?v=3"></script>
+<script src="data/bai-hat-en.js?v=3"></script>
 <script src="js/chung.js?v=2"></script>
 </head>
 <body class="ttv-trang">
@@ -75,9 +75,9 @@
       nutPhan.appendChild(b);
     });
 
-    // Đang học dở: nút "Bắt đầu" dẫn tới bài sẵn sàng đầu tiên chưa đủ 5 sao
+    // Đang học dở: nút "Bắt đầu" dẫn tới bài sẵn sàng đầu tiên chưa đủ 5 sao (bỏ qua bài chờ soát lời)
     var nutBD = document.getElementById("nut-bat-dau");
-    var san = D.bai.filter(function (b) { return b.trangThai !== "du-kien"; });
+    var san = D.bai.filter(function (b) { return b.trangThai === "san-sang"; });
     var tiep = san.filter(function (b) { return HC.soSao(b.ma) < 5; })[0];
     var coHoc = san.some(function (b) { return HC.soSao(b.ma) > 0; });
     if (coHoc && tiep) { nutBD.href = "bai.html#" + tiep.ma; nutBD.textContent = T("Học tiếp Bài ", "Continue Lesson ") + tiep.so; }
@@ -113,7 +113,8 @@
 
     var ol = tao("ol", "hc-ds-bai");
     baiCua(p).forEach(function (b) {
-      var li = tao("li"), sanSang = b.trangThai !== "du-kien";
+      // "cho-soat-loi" (03-12-2026): lời chưa soát, bài hiện trong danh sách nhưng tạm khoá như bài "Sắp có"
+      var li = tao("li"), sanSang = b.trangThai === "san-sang", choSoat = b.trangThai === "cho-soat-loi";
       var khoaThu = thu && sanSang && b.ma !== BAI_THU;
       var a = tao(sanSang ? "a" : "div", "hc-the-bai" + (sanSang ? "" : " cho"));
       if (sanSang) {
@@ -130,14 +131,18 @@
       if (troEn && T("", "en")) { var te = tao("span", "hc-tro-en", "(" + troEn + ")"); te.lang = "en"; nhan.appendChild(te); }
       a.appendChild(nhan);
       var tt = tao("span", "tt"), n = HC.soSao(b.ma);
-      if (!sanSang) tt.appendChild(tao("span", "nhan-cho", T("Sắp có", "Coming soon")));
+      if (choSoat) {
+        tt.appendChild(tao("span", "nhan-cho nhan-soat", T("Đang soát lời", "Lyrics under review")));
+        if (n) { var sg = tao("span", "hc-sao-nho", "★★★★★".slice(0, n)); sg.setAttribute("role", "img"); sg.setAttribute("aria-label", n + T(" sao đã có", " stars kept")); tt.appendChild(sg); }
+      }
+      else if (!sanSang) tt.appendChild(tao("span", "nhan-cho", T("Sắp có", "Coming soon")));
       else if (khoaThu) HC.nhanBt(tt, "khoa", T("Đăng nhập để học", "Sign in to learn"));
       else {
         if (thu && b.ma === BAI_THU) tt.appendChild(tao("span", "nhan-thu", T("Học thử", "Free trial")));
         var sao = tao("span", "hc-sao-nho", "★★★★★".slice(0, n)); sao.setAttribute("aria-hidden", "true"); tt.appendChild(sao);
         tt.appendChild(tao("span", null, n === 5 ? T("Đã thuộc bài", "Learnt by heart") : n ? n + T("/5 sao", "/5 stars") : T("Bắt đầu học", "Start learning")));
       }
-      if (n === 5) a.classList.add("xong");
+      if (n === 5 && sanSang) a.classList.add("xong");
       a.appendChild(tt); li.appendChild(a); ol.appendChild(li);
     });
     khoi.appendChild(ol); ds.appendChild(khoi);

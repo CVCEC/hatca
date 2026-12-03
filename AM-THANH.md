@@ -3,7 +3,7 @@
 Từ 25-11-2026 cả 24 bài đã có tệp giọng AI **Kore** (giọng chuẩn của Trâu Con ở mọi góc, Google Gemini, miền Bắc) do robot `giong-ai/` tạo; các bài đặt `amThanh: true`. Trang ghi rõ “giọng AI” dưới mỗi bài. Nút 🔊 đi qua bộ mẫu (`TTV.phat({ tep, chu })`, quy tắc 7); tệp lỗi thì bộ mẫu tự đọc bằng giọng máy. Trang không gọi speechSynthesis trực tiếp.
 Thay bằng bản thu người thật: chép tệp đúng tên dưới đây vào `audio/<ma-bai>/` (đè tệp AI). Robot không ghi đè tệp đã có. Phần 3 (dân ca, hát ru) vẫn cần bản hát của thầy cô.
 
-Tổng cộng: **187 tệp** cho 24 bài.
+Tổng cộng: **181 tệp** cho 24 bài.
 
 Tệp này sinh từ dữ liệu bằng `node tools/tao-am-thanh.js`; sửa lời bài thì chạy lại.
 
@@ -222,21 +222,15 @@ Tệp này sinh từ dữ liệu bằng `node tools/tao-am-thanh.js`; sửa lờ
 | cau-05.mp3 | Dưa hấu là cậu lúa ngô |
 | cau-06.mp3 | Lúa ngô là cô đậu nành |
 
-### Bài 16 – Bao giờ cho đến tháng ba (`audio/ve-loai-vat/`): 11 tệp
+### Bài 16 – Con kiến mà leo cành đa (`audio/ve-loai-vat/`): 5 tệp
 
 | Tệp | Lời |
 |---|---|
 | ca-bai.mp3 | Cả bài |
-| cau-01.mp3 | Bao giờ cho đến tháng ba |
-| cau-02.mp3 | Ếch cắn cổ rắn tha ra ngoài đồng |
-| cau-03.mp3 | Hùm nằm cho lợn liếm lông |
-| cau-04.mp3 | Một chục quả hồng nuốt lão tám mươi |
-| cau-05.mp3 | Nắm xôi nuốt trẻ lên mười |
-| cau-06.mp3 | Con gà, be rượu nuốt người lao đao |
-| cau-07.mp3 | Lươn nằm cho trúm bò vào |
-| cau-08.mp3 | Một đàn cào cào đuổi bắt cá rô |
-| cau-09.mp3 | Thóc giống cắn chuột trong bồ |
-| cau-10.mp3 | Một trăm lá mạ đổ xô nhổ người |
+| cau-01.mp3 | Con kiến mà leo cành đa |
+| cau-02.mp3 | Leo phải cành cụt, leo ra leo vào |
+| cau-03.mp3 | Con kiến mà leo cành đào |
+| cau-04.mp3 | Leo phải cành cụt, leo vào leo ra |
 
 ## Phần 3 – Dân ca & hát ru
 

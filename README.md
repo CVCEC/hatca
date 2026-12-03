@@ -8,7 +8,8 @@ Góc học tiếng Việt qua **đồng dao, vè, dân ca và hát ru** của Tr
 |---|---|
 | `index.html` | Trang chủ góc học: tên góc, phụ đề, Danh sách bài và nút "Sổ tay hướng dẫn" (phần giới thiệu, mục tiêu, hướng dẫn đã chuyển sang Guide book của cổng, #goc-hatca, từ 30-11-2026) |
 | `bai.html#<ma-bai>` | Trang bài dùng chung cho mọi bài, 5 bước, 5 sao |
-| `data/bai-hat.js` | Dữ liệu 3 phần, 24 bài (cả 24 bài đã soạn) |
+| `data/bai-hat.js` | Dữ liệu 3 phần, 24 bài (cả 24 bài đã soạn; 11 bài mở cho học, 13 bài tạm khoá chờ soát lời) |
+| `SOAT-LOI.md` | Danh sách bài chờ soát lời (trangThai `cho-soat-loi`): lời hiện tại, chỗ ngờ, dị bản cần đối chiếu, cách mở lại |
 | `js/chung.js` | Lưu sao, tiện ích, nhịp mõ – trống (Web Audio), phát tệp giọng của trường |
 | `css/hat-ca.css` | Giao diện riêng của góc, chỉ dùng biến `--ttv-*` |
 | `AM-THANH.md` | Danh sách tệp giọng đọc, giọng hát cần thu (sinh bằng `node tools/tao-am-thanh.js`) |
@@ -64,7 +65,7 @@ Sao: 3 khi đạt từ 90%, 2 khi từ 60%, còn lại 1. Thẻ từ, Che dần 
 | 13 | ve-chim | Vè chim | 16 câu đầu |
 | 14 | ve-ca | Con mèo mà trèo cây cau | **thay** “Vè cá” |
 | 15 | ve-trai-cay | Lúa ngô là cô đậu nành | **thay** “Vè trái cây” |
-| 16 | ve-loai-vat | Bao giờ cho đến tháng ba | **thay** “Vè loài vật” (vè nói ngược) |
+| 16 | ve-loai-vat | Con kiến mà leo cành đa | **thay** “Vè loài vật”; 03-12-2026 thay tiếp bản “Bao giờ cho đến tháng ba” (có câu nhắc rượu) |
 | 17 | bac-kim-thang | Bắc kim thang | Nam Bộ |
 | 18 | ly-cay-bong | Ru em (hát ru xứ Huế) | **thay** “Lý cây bông”; Trung Bộ |
 | 19 | trong-com | Trống cơm | Bắc Bộ, lời chính |
@@ -77,7 +78,7 @@ Sao: 3 khi đạt từ 90%, 2 khi từ 60%, còn lại 1. Thẻ từ, Che dần 
 **Vì sao thay bài.** Mã bài giữ nguyên, vì nhãn bậc trong lộ trình (mau-chung `v1/ttv-lo-trinh.js`) và khoá lưu `hatca:<ma-bai>` đi theo mã. Khi soạn không tra được nguồn bên ngoài; bài nào không chắc lời bản phổ biến thì không tự soạn lời mà thay bằng bài dân gian cùng loại:
 - *Vè cá*: không đối chiếu được một bản dân gian phổ biến, đáng tin.
 - *Vè trái cây*: bản hay gặp trên mạng ghi là sáng tác mới, có tác giả (còn bản quyền).
-- *Vè loài vật*: không có một bài vè cố định mang tên này; dùng vè nói ngược “Bao giờ cho đến tháng ba”, cũng kể chuyện loài vật.
+- *Vè loài vật*: không có một bài vè cố định mang tên này; trước dùng vè nói ngược “Bao giờ cho đến tháng ba”. **03-12-2026 CVCEC quyết thay** vì bài có câu “Con gà, be rượu nuốt người lao đao” nhắc tới rượu, không hợp trẻ em. Bài 16 nay là đồng dao “Con kiến mà leo cành đa” (con vật, thiên nhiên, lời ngắn và ít dị bản). Tệp giọng cũ trong `audio/ve-loai-vat/` (11 tệp của bài cũ) không còn khớp lời: chưa xoá, `amThanh: false`, cần tạo lại (xem SOAT-LOI.md).
 - *Lý cây bông*: không chắc lời bản phổ biến (nhiều tiếng đệm và dị bản).
 - *Lý con sáo*: chỉ chắc 2 câu ca dao gốc, không đủ cho bài học.
 
@@ -85,14 +86,17 @@ Nếu CVCEC có lời bản phổ biến đã đối chiếu của các bài cũ
 
 ## Lời bài cần CVCEC soát
 
-Lời soạn theo trí nhớ về bản phổ biến, không tra được nguồn bên ngoài lúc soạn. Những chỗ dưới đây chưa chắc, nên soát trước khi thu âm:
+Lời soạn theo trí nhớ về bản phổ biến, không tra được nguồn bên ngoài lúc soạn. Những chỗ dưới đây chưa chắc, nên soát trước khi thu âm.
+
+**Từ 03-12-2026 (CVCEC duyệt theo bình duyệt chuyên môn), 13 bài dưới đây tạm khoá** với `trangThai: "cho-soat-loi"` trong `data/bai-hat.js`: bài vẫn hiện trong danh sách với nhãn "Đang soát lời" / "Lyrics under review", nhưng không mở bước tính sao và không ghi kết quả; trang bài chỉ hiện thẻ "Bài này sắp mở". Sao đã lưu ở `hatca:<ma-bai>` vẫn giữ. Chi tiết từng bài, dị bản cần đối chiếu nguồn in và cách mở lại (đổi `trangThai` về `"san-sang"`): xem `SOAT-LOI.md`. Còn 11 bài mở cho học.
+
 - **Chi chi chành chành**: “Chấp chế đi tìm” (có nơi “Bắt dế”, “Cấp kế”); có nơi đọc thêm “Đóng sập cửa vào”.
 - **Rồng rắn lên mây**: “Có cây lúc lắc”, “Có nhà điểm binh” (dị bản “núc nắc”, “hiển binh”); lời hỏi đáp “xin khúc đầu, khúc giữa, khúc đuôi” chỉ tả chung.
 - **Thả đỉa ba ba**: câu cuối “Nhà ấy phải chịu” hay “Nhà nấy phải chịu”.
 - **Xỉa cá mè**: phần sau “Chân nào đen” không chắc nên dừng ở 5 câu.
 - **Ông giẳng ông giăng**: lấy 6 câu đầu; nghĩa của “nệp” (giải là “một dãy, một chồng bánh”) cần soát.
 - **Vè chim**: “Thím khách trước nhà”, và tên tiếng Anh của liếu điếu.
-- **Bao giờ cho đến tháng ba**: “Thóc giống cắn chuột” hay “đuổi chuột”; câu “Con gà, be rượu nuốt người lao đao” có nhắc rượu, xem có hợp với bé nhỏ không.
+- **Con kiến mà leo cành đa** (Bài 16, thay bài cũ từ 03-12-2026): lời mới cũng soạn theo trí nhớ; cần đối chiếu thứ tự hai cặp câu (cành đa / cành đào) và “leo ra leo vào” / “leo vào leo ra”.
 - **Trống cơm**: câu 4–6 và tiếng đệm (ố mấy / ấy mấy).
 - **Cò lả**: “Bay qua cửa phủ, bay về Đồng Đăng” và hai câu cuối “Dặn rằng, ơ người ơi / Người có nhớ ta chăng?” là phần chưa chắc nhất.
 - **Ru em (Huế)**: chọn “ngủ cho muồi” (dị bản “théc cho muồi”).
