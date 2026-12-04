@@ -111,6 +111,85 @@
     };
   }
 
+  /* ------------------------------------------------------------------
+     NHẠC NỀN TRANG CHỦ (04-12-2026): giai điệu ngũ cung (Sol – La – Si – Rê – Mi) do trường tự soạn,
+     tạo bằng Web Audio ngay trong trình duyệt – không phải giọng đọc, không dùng tệp hay nhạc có bản quyền.
+     Mặc định tắt; chỉ bật khi người học chạm nút (AudioContext tạo sau cú chạm). Không lưu lựa chọn.
+     ------------------------------------------------------------------ */
+  // [nốt MIDI, số phách]; 0 = nghỉ. 8 ô nhịp 4/4, lặp lại.
+  var GIAI_DIEU = [
+    [67, .5], [69, .5], [71, 1], [74, 1], [71, 1],
+    [69, .5], [67, .5], [69, 1], [71, 2],
+    [74, .5], [76, .5], [74, 1], [71, 1], [69, 1],
+    [67, 1], [69, 1], [67, 2],
+    [71, .5], [71, .5], [74, 1], [76, 1], [74, 1],
+    [71, .5], [69, .5], [71, 1], [74, 2],
+    [76, .5], [74, .5], [71, 1], [69, 1], [71, 1],
+    [69, 1], [71, .5], [69, .5], [67, 2]
+  ];
+  var BE = [43, 50, 43, 50, 45, 50, 43, 38];   // nốt trầm mỗi ô nhịp (phách 1 và 3)
+  var nhac = { tong: null, hen: null, t: 0, i: 0, o: 0, bat: false, goi: null };
+  function tanSo(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function notGay(t, m, dai, dich) {             // tiếng gảy kiểu đàn: tắt dần
+    var o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o2.type = "sine"; o.frequency.value = tanSo(m); o2.frequency.value = tanSo(m) * 2;
+    var g2 = ctx.createGain(); g2.gain.value = 0.25;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(dai, 0.9) + 0.25);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dich);
+    o.start(t); o2.start(t); o.stop(t + dai + 0.3); o2.stop(t + dai + 0.3);
+  }
+  function notTram(t, m, dich) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = tanSo(m);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.28, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+    o.connect(g); g.connect(dich); o.start(t); o.stop(t + 0.75);
+  }
+  function goPhach(t, dich) {                    // tiếng phách nhẹ ở phách 2 và 4
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(1100, t + 0.04);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.08, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    o.connect(g); g.connect(dich); o.start(t); o.stop(t + 0.08);
+  }
+  function lenLich() {
+    if (!nhac.bat) return;
+    var phach = 60 / 116, toi = ctx.currentTime + 0.5;
+    while (nhac.t < toi) {
+      var n = GIAI_DIEU[nhac.i];
+      if (n[0]) notGay(nhac.t, n[0], n[1] * phach, nhac.tong);
+      // đệm theo phách: nhac.o là phách đã qua trong vòng lặp (32 phách)
+      var dau = nhac.o, cuoi = nhac.o + n[1];
+      for (var p = Math.ceil(dau); p < cuoi; p++) {
+        var tp = nhac.t + (p - dau) * phach, trongO = p % 4;
+        if (trongO === 0 || trongO === 2) notTram(tp, BE[Math.floor(p / 4) % 8] + (trongO === 2 ? 7 : 0), nhac.tong);
+        else goPhach(tp, nhac.tong);
+      }
+      nhac.t += n[1] * phach; nhac.o = cuoi;
+      nhac.i++; if (nhac.i >= GIAI_DIEU.length) { nhac.i = 0; nhac.o = 0; }
+    }
+  }
+  function batNhac() {
+    if (nhac.bat) return true;
+    if (!moAmThanh()) return false;
+    nhac.tong = ctx.createGain();
+    nhac.tong.gain.setValueAtTime(0.0001, ctx.currentTime);
+    nhac.tong.gain.exponentialRampToValueAtTime(0.55, ctx.currentTime + 0.4);
+    nhac.tong.connect(ctx.destination);
+    nhac.t = ctx.currentTime + 0.12; nhac.i = 0; nhac.o = 0; nhac.bat = true;
+    lenLich(); nhac.hen = setInterval(lenLich, 120);
+    if (nhac.goi) nhac.goi(true);
+    return true;
+  }
+  function tatNhac() {
+    if (!nhac.bat) return;
+    nhac.bat = false; clearInterval(nhac.hen); nhac.hen = null;
+    var g = nhac.tong; nhac.tong = null;
+    try { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05); } catch (e) {}
+    setTimeout(function () { try { g.disconnect(); } catch (e) {} }, 400);
+    if (nhac.goi) nhac.goi(false);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) tatNhac(); });
+
   /* Giọng đọc của trường: tệp trong audio/<ma>/. Chỉ dùng khi bài có amThanh: true. */
   var dangPhat = null;
   function phatTep(url) {
@@ -170,6 +249,8 @@
     BUOC: BUOC, doc: doc, ghi: ghi, soSao: soSao, tao: tao, nfc: nfc, bai: bai, phan: phan,
     tron: tron, tieng: tieng, boDau: boDau, trau: trau,
     moAmThanh: moAmThanh, chayNhip: chayNhip, ting: ting,
+    nhacNen: { bat: batNhac, tat: tatNhac, dangBat: function () { return nhac.bat; }, khiDoi: function (f) { nhac.goi = f; },
+      ngu: function () { return ctx ? ctx.state : "chua-tao"; } },
     phatTep: phatTep, tepCau: tepCau, tepCaBai: tepCaBai,
     nn: nn, t: t, datLang: datLang, khiDoiNgonNgu: khiDoiNgonNgu, vi: vi, bt: bt, nhanBt: nhanBt
   };

@@ -8,26 +8,83 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/hat-ca.css?v=7">
+<link rel="stylesheet" href="css/hat-ca.css?v=8">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="data/bai-hat.js?v=3"></script>
 <script src="data/bai-hat-en.js?v=3"></script>
-<script src="js/chung.js?v=2"></script>
+<script src="js/chung.js?v=3"></script>
 </head>
 <body class="ttv-trang">
 
-<!-- 1. Banner -->
-<header class="ttv-canh hc-dau">
-  <div class="hc-dau-trong">
-    <img src="https://mau.cvcec.org/assets/trau-listening.png" alt="Trâu Con đang lắng nghe" id="anh-dau">
-    <div class="hc-dau-chu">
-      <span class="hc-nhan"><span data-gd="vi">Đồng dao · Vè · Dân ca · Hát ru</span><span data-gd="en">Chants · Rhymes · Folk songs · Lullabies</span></span>
-      <h1 class="ttv-tieu-de"><span data-gd="vi">Hát cùng Trâu Con</span><span data-gd="en">Sing with Trâu Con</span></h1>
-      <p class="hc-phu"><span data-gd="vi">Vỗ tay theo nhịp, đọc cho thuộc, chơi cho nhớ</span><span data-gd="en">Clap to the beat, learn by heart, play to remember</span></p>
-      <div class="hc-nut-hang">
-        <a class="ttv-nut" id="nut-bat-dau" href="bai.html#dung-dang-dung-de">Bắt đầu Bài 1</a>
-        <a class="ttv-nut-phu" href="#ds-bai"><span data-gd="vi">Chọn bài học</span><span data-gd="en">Choose a lesson</span></a>
-      </div>
+<!-- 1. Banner: Trâu Con hát trên sân khấu làng (04-12-2026). Sân khấu vẽ bằng SVG phẳng; Trâu Con là ảnh chính thức của bộ mẫu (không vẽ lại). -->
+<header class="hc-sk">
+  <div class="hc-sk-canh" aria-hidden="true">
+    <!-- Phông làng quê -->
+    <svg class="hc-sk-phong" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <rect width="1000" height="400" style="fill:var(--ttv-troi)"/>
+      <circle cx="820" cy="96" r="44" style="fill:var(--ttv-mat-troi)"/>
+      <g style="fill:var(--ttv-may)">
+        <rect x="150" y="70" width="130" height="34" rx="17"/><circle cx="195" cy="70" r="24"/><circle cx="232" cy="78" r="17"/>
+        <rect x="640" y="150" width="96" height="26" rx="13"/><circle cx="672" cy="150" r="17"/>
+      </g>
+      <path d="M0 300 Q160 220 330 280 T660 270 T1000 260 V400 H0Z" style="fill:var(--ttv-lua-sang)"/>
+      <!-- luỹ tre -->
+      <g style="fill:var(--ttv-lua-dam)">
+        <path d="M60 300 q-6-60 8-110 q10 50 6 110z"/><path d="M84 302 q4-74 26-122 q2 64-12 122z"/><path d="M40 304 q-16-48-8-96 q16 44 18 96z"/>
+        <path d="M900 296 q-6-64 10-118 q8 56 4 118z"/><path d="M926 298 q6-70 28-112 q-2 60-14 112z"/><path d="M878 300 q-14-46-6-90 q14 40 16 90z"/>
+      </g>
+      <!-- mái đình nhỏ -->
+      <g transform="translate(150 246)">
+        <rect x="14" y="26" width="72" height="38" style="fill:var(--ttv-kem-rom)"/>
+        <path d="M-8 30 L14 6 H86 L108 30Z" style="fill:var(--ttv-chinh-dam)"/><path d="M-8 30 Q-14 22 -4 18 M108 30 Q114 22 104 18" style="fill:none;stroke:var(--ttv-chinh-dam);stroke-width:4;stroke-linecap:round"/>
+        <rect x="42" y="38" width="16" height="26" style="fill:var(--ttv-chinh-dam)"/>
+      </g>
+      <path d="M0 340 Q250 300 500 330 T1000 320 V400 H0Z" style="fill:var(--ttv-lua)"/>
+    </svg>
+    <!-- Đèn chiếu -->
+    <svg class="hc-sk-den" viewBox="0 0 1000 400" preserveAspectRatio="none" focusable="false">
+      <polygon points="300,0 340,0 560,400 400,400" style="fill:var(--ttv-mat-troi)" opacity=".38"/>
+      <polygon points="660,0 700,0 600,400 440,400" style="fill:var(--ttv-mat-troi)" opacity=".38"/>
+    </svg>
+    <!-- Nốt nhạc bay -->
+    <svg class="hc-sk-not n1" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" style="fill:none;stroke:var(--ttv-goc-dam);stroke-width:2.4;stroke-linecap:round"/><circle cx="6.5" cy="18" r="2.8" style="fill:var(--ttv-goc-dam)"/><circle cx="16.5" cy="16" r="2.8" style="fill:var(--ttv-goc-dam)"/></svg>
+    <svg class="hc-sk-not n2" viewBox="0 0 24 24"><path d="M10 18V5l6 3" style="fill:none;stroke:var(--ttv-chinh);stroke-width:2.4;stroke-linecap:round"/><circle cx="7.5" cy="18" r="3" style="fill:var(--ttv-chinh)"/></svg>
+    <svg class="hc-sk-not n3" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" style="fill:none;stroke:var(--ttv-chu);stroke-width:2.4;stroke-linecap:round"/><circle cx="6.5" cy="18" r="2.8" style="fill:var(--ttv-chu)"/><circle cx="16.5" cy="16" r="2.8" style="fill:var(--ttv-chu)"/></svg>
+    <svg class="hc-sk-not n4" viewBox="0 0 24 24"><path d="M10 18V5l6 3" style="fill:none;stroke:var(--ttv-goc);stroke-width:2.4;stroke-linecap:round"/><circle cx="7.5" cy="18" r="3" style="fill:var(--ttv-goc)"/></svg>
+    <!-- Sàn gỗ -->
+    <div class="hc-sk-san"></div>
+    <!-- Rèm hai bên -->
+    <svg class="hc-sk-rem trai" viewBox="0 0 120 400" preserveAspectRatio="none" focusable="false">
+      <path d="M0 0 H120 C104 120 96 250 70 330 C88 360 76 384 60 400 H0Z" style="fill:var(--ttv-chinh)"/>
+      <path d="M30 0 C40 130 44 260 30 400" style="fill:none;stroke:var(--ttv-chinh-dam);stroke-width:7;opacity:.55"/>
+      <path d="M70 0 C76 120 74 230 58 330" style="fill:none;stroke:var(--ttv-chinh-dam);stroke-width:6;opacity:.45"/>
+      <path d="M58 318 Q76 326 82 342" style="fill:none;stroke:var(--ttv-sao);stroke-width:8;stroke-linecap:round"/>
+    </svg>
+    <svg class="hc-sk-rem phai" viewBox="0 0 120 400" preserveAspectRatio="none" focusable="false">
+      <path d="M0 0 H120 C104 120 96 250 70 330 C88 360 76 384 60 400 H0Z" style="fill:var(--ttv-chinh)"/>
+      <path d="M30 0 C40 130 44 260 30 400" style="fill:none;stroke:var(--ttv-chinh-dam);stroke-width:7;opacity:.55"/>
+      <path d="M70 0 C76 120 74 230 58 330" style="fill:none;stroke:var(--ttv-chinh-dam);stroke-width:6;opacity:.45"/>
+      <path d="M58 318 Q76 326 82 342" style="fill:none;stroke:var(--ttv-sao);stroke-width:8;stroke-linecap:round"/>
+    </svg>
+    <!-- Diềm rèm trên + hai đèn -->
+    <svg class="hc-sk-diem" viewBox="0 0 1000 60" preserveAspectRatio="none" focusable="false">
+      <path d="M0 0 H1000 V34 Q975 58 950 34 Q925 58 900 34 Q875 58 850 34 Q825 58 800 34 Q775 58 750 34 Q725 58 700 34 Q675 58 650 34 Q625 58 600 34 Q575 58 550 34 Q525 58 500 34 Q475 58 450 34 Q425 58 400 34 Q375 58 350 34 Q325 58 300 34 Q275 58 250 34 Q225 58 200 34 Q175 58 150 34 Q125 58 100 34 Q75 58 50 34 Q25 58 0 34Z" style="fill:var(--ttv-goc-dam)"/>
+      <path d="M0 30 H1000" style="stroke:var(--ttv-sao);stroke-width:4"/>
+    </svg>
+  </div>
+
+  <div class="hc-sk-trong">
+    <span class="hc-nhan"><span data-gd="vi">Đồng dao · Vè · Dân ca · Hát ru</span><span data-gd="en">Chants · Rhymes · Folk songs · Lullabies</span></span>
+    <h1 class="ttv-tieu-de"><span data-gd="vi">Hát cùng Trâu Con</span><span data-gd="en">Sing with Trâu Con</span></h1>
+    <p class="hc-phu"><span data-gd="vi">Vỗ tay theo nhịp, đọc cho thuộc, chơi cho nhớ</span><span data-gd="en">Clap to the beat, learn by heart, play to remember</span></p>
+    <div class="hc-sk-tram">
+      <span class="hc-sk-vet" aria-hidden="true"></span>
+      <img src="https://mau.cvcec.org/assets/trau-listening.png" alt="Trâu Con đang hát trên sân khấu" id="anh-dau" width="407" height="400">
+    </div>
+    <div class="hc-nut-hang">
+      <a class="ttv-nut" id="nut-bat-dau" href="bai.html#dung-dang-dung-de">Bắt đầu Bài 1</a>
+      <button type="button" class="ttv-nut-phu hc-nut-nhac" id="nut-nhac" aria-pressed="false"><span data-ttv-bt="nhac" class="hc-bt" aria-hidden="true"></span><span id="nut-nhac-chu">Nhạc vui</span></button>
+      <a class="ttv-nut-phu" href="#ds-bai"><span data-gd="vi">Chọn bài học</span><span data-gd="en">Choose a lesson</span></a>
     </div>
   </div>
 </header>
@@ -40,8 +97,8 @@
     <h2 class="hc-ds-tieu-de" id="ds-bai"><span data-gd="vi">Danh sách bài học</span><span data-gd="en">Lessons</span></h2>
     <a class="ttv-nut-phu ttv-nut-nho" href="https://vietclass.cvcec.org/guide-book/#goc-hatca" data-ttv-so-tay="hatca"><span data-gd="vi">Sổ tay hướng dẫn</span><span data-gd="en">Guide book</span></a>
   </section>
-  <div class="hc-chon-phan" id="chon-phan" role="group" aria-label="Chọn phần"></div>
-  <div id="ds-phan"></div>
+  <nav class="hc-di-khu" id="di-khu" aria-label="Bốn khu"></nav>
+  <div id="ds-khu" class="hc-ds-khu"></div>
 
   <p class="hc-nguon" data-gd="vi"><b>Nguồn.</b> Lời bài trong góc học là văn học dân gian Việt Nam: đồng dao, vè, dân ca và hát ru. Mỗi bài có nhiều dị bản; góc học chọn bản phổ biến và ghi chú dị bản trong bài. Giọng đọc, giọng hát dùng bản thu của trường; khi chưa có bản thu thì tạm dùng giọng đọc của máy.</p>
   <p class="hc-nguon" data-gd="en"><b>Sources.</b> All lyrics in this corner are Vietnamese folk literature: chants, list-rhymes, folk songs and lullabies. Each piece has many versions; this corner uses the most common one and notes other versions in the lesson. Reading and singing voices use the school's recordings; until a recording is ready, the device's voice is used.</p>
@@ -55,25 +112,109 @@
   "use strict";
   var D = window.HAT_CA, E = window.HAT_CA_EN || { mien: {}, bai: {} }, tao = HC.tao, T = HC.t;
 
-  function baiCua(p) { return D.bai.filter(function (b) { return b.phan === p.id; }); }
-  function khoang(ds) { return T("Bài ", "Lessons ") + ds[0].so + "–" + ds[ds.length - 1].so; }
-  function tenPhan(p) { return T("Phần ", "Part ") + p.so; }
+  /* BỐN KHU (04-12-2026): Đồng dao · Vè · Dân ca · Hát ru. Chỉ là cách xếp trên trang chủ; dữ liệu bài,
+     mã bài (ma) và 3 phần trong data/bai-hat.js giữ nguyên. Phần "Dân ca & hát ru" tách theo danh sách bài ru dưới đây. */
+  var BAI_RU = ["ly-cay-bong", "ly-con-sao", "ru-con", "vi-dau"];
+  var KHU = [
+    { id: "dong-dao", phan: "dongdao", ten: "Đồng dao", en: "Children's chants", hinh: "dongDao",
+      moTa: "Vừa đọc vừa chơi: dắt tay, kéo cưa, bắt ngón tay…", moTaEn: "Chant while you play: walking hand in hand, sawing, catching fingers…" },
+    { id: "ve", phan: "ve", ten: "Vè", en: "Folk list-rhymes", hinh: "ve" },
+    { id: "dan-ca", phan: "baihat", ten: "Dân ca", en: "Folk songs", hinh: "danCa", loc: function (b) { return BAI_RU.indexOf(b.ma) < 0; },
+      moTa: "Làn điệu dân ca ba miền", moTaEn: "Folk songs from the three regions" },
+    { id: "hat-ru", phan: "baihat", ten: "Hát ru", en: "Lullabies", hinh: "hatRu", loc: function (b) { return BAI_RU.indexOf(b.ma) >= 0; },
+      moTa: "Lời ru của bà, của mẹ", moTaEn: "The lullabies of grandmothers and mothers" }
+  ];
+  KHU.forEach(function (k) { var p = HC.phan(k.phan); if (!k.moTa) { k.moTa = p.moTa; k.moTaEn = p.moTaEn; } });
+  function baiKhu(k) { return D.bai.filter(function (b) { return b.phan === k.phan && (!k.loc || k.loc(b)); }); }
+  // "Bài 1–12" khi liền nhau, "Bài 17, 19, 20, 22" khi không liền
+  function soBai(bs) {
+    var lien = bs.every(function (b, i) { return !i || b.so === bs[i - 1].so + 1; });
+    return T("Bài ", "Lessons ") + (lien ? bs[0].so + "–" + bs[bs.length - 1].so : bs.map(function (b) { return b.so; }).join(", "));
+  }
   function chuVi(the, lop, chu) { return HC.vi(tao(the, lop, chu)); }
+
+  /* Minh hoạ SVG phẳng của từng khu (màu lấy từ biến --ttv-*); chỉ trang trí. */
+  function f(v) { return 'style="fill:var(' + v + ')"'; }
+  function n(v, w) { return 'style="fill:none;stroke:var(' + v + ');stroke-width:' + w + ';stroke-linecap:round;stroke-linejoin:round"'; }
+  var HINH = {
+    // Trẻ nắm tay chơi vòng tròn
+    dongDao: function () {
+      var mau = ["--ttv-chinh", "--ttv-goc-dam", "--ttv-lua-dam", "--ttv-chu"], s = "";
+      s += '<ellipse cx="60" cy="70" rx="44" ry="10" ' + f("--ttv-lua-sang") + '/>';
+      s += '<path d="M26 48 Q60 30 94 48" ' + n("--ttv-chu-phu", 3) + '/><path d="M26 52 Q60 70 94 52" ' + n("--ttv-chu-phu", 3) + '/>';
+      [[26, 46], [60, 30], [94, 46], [60, 60]].forEach(function (p, i) {
+        s += '<path d="M' + (p[0] - 9) + ' ' + (p[1] + 24) + ' L' + p[0] + ' ' + (p[1] + 4) + ' L' + (p[0] + 9) + ' ' + (p[1] + 24) + 'Z" ' + f(mau[i]) + '/>';
+        s += '<circle cx="' + p[0] + '" cy="' + (p[1] - 4) + '" r="7" ' + f("--ttv-kem-rom") + '/>';
+        s += '<path d="M' + (p[0] - 7) + ' ' + (p[1] - 6) + ' Q' + p[0] + ' ' + (p[1] - 15) + ' ' + (p[0] + 7) + ' ' + (p[1] - 6) + '" ' + f("--ttv-chu") + '/>';
+      });
+      return s;
+    },
+    // Cái mõ gỗ và dùi
+    ve: function () {
+      return '<ellipse cx="56" cy="74" rx="40" ry="7" ' + f("--ttv-vien") + '/>' +
+        '<path d="M20 56 C20 30 48 22 64 26 C88 30 96 46 94 58 C92 70 74 74 56 74 C34 74 20 70 20 56Z" ' + f("--ttv-chinh-dam") + '/>' +
+        '<path d="M30 54 C40 50 64 50 82 54" ' + n("--ttv-kem-rom", 4) + '/>' +
+        '<circle cx="34" cy="40" r="4" ' + f("--ttv-sao") + '/>' +
+        '<path d="M70 14 L98 40" ' + n("--ttv-chu", 5) + '/><circle cx="68" cy="12" r="6" ' + f("--ttv-chu") + '/>' +
+        '<path d="M100 18 q8 6 4 16 M108 10 q12 10 6 26" ' + n("--ttv-goc-dam", 3) + '/>';
+    },
+    // Nón lá và con đò trên sông
+    danCa: function () {
+      return '<rect x="6" y="58" width="108" height="26" rx="13" ' + f("--ttv-troi") + '/>' +
+        '<path d="M14 66 q8-5 16 0 t16 0 M70 74 q8-5 16 0 t16 0" ' + n("--ttv-may", 3) + '/>' +
+        '<path d="M22 58 Q60 74 98 58 L90 52 H30Z" ' + f("--ttv-chinh-dam") + '/>' +
+        '<path d="M64 52 V18 L86 46Z" ' + f("--ttv-may") + '/><path d="M64 52 V16" ' + n("--ttv-chu", 3) + '/>' +
+        '<path d="M28 50 L44 24 L60 50Z" ' + f("--ttv-sao") + '/><path d="M33 42 H55 M38 34 H50" ' + n("--ttv-kem-rom", 2) + '/>';
+    },
+    // Cánh võng dưới trăng
+    hatRu: function () {
+      return '<circle cx="96" cy="18" r="11" ' + f("--ttv-mat-troi") + '/><circle cx="101" cy="14" r="9" ' + f("--ttv-troi") + '/>' +
+        '<path d="M22 12 l2 4 4 1-4 1-2 4-2-4-4-1 4-1z M54 8 l1.5 3 3 1-3 1-1.5 3-1.5-3-3-1 3-1z" ' + f("--ttv-sao") + '/>' +
+        '<path d="M14 26 V82 M106 30 V82" ' + n("--ttv-chu-phu", 5) + '/>' +
+        '<path d="M14 34 L30 52 M106 38 L90 52" ' + n("--ttv-chu-phu", 2) + '/>' +
+        '<path d="M28 50 Q60 82 92 50 Q60 70 28 50Z" ' + f("--ttv-goc") + '/>' +
+        '<path d="M34 54 Q60 74 86 54" ' + n("--ttv-goc-dam", 2) + '/>';
+    }
+  };
+  function svgHinh(ten, lop) { return '<svg class="' + lop + '" viewBox="0 0 120 90" aria-hidden="true" focusable="false">' + HINH[ten]() + '</svg>'; }
+
+  /* NÚT NHẠC NỀN: giai điệu ngũ cung tự soạn (HC.nhacNen, Web Audio). Mặc định tắt, chỉ bật sau khi chạm. */
+  var nutNhac = document.getElementById("nut-nhac");
+  function veNutNhac() {
+    var bat = HC.nhacNen.dangBat();
+    nutNhac.setAttribute("aria-pressed", String(bat));
+    document.getElementById("nut-nhac-chu").textContent = bat ? T("Tắt nhạc", "Music off") : T("Nhạc vui", "Play music");
+    document.documentElement.classList.toggle("hc-dang-nhac", bat);
+  }
+  nutNhac.addEventListener("click", function () {
+    if (HC.nhacNen.dangBat()) HC.nhacNen.tat(); else HC.nhacNen.bat();
+  });
+  HC.nhacNen.khiDoi(veNutNhac);
+
+  /* Nút nghe nhanh câu đầu: tệp giọng của trường (amThanh: true), chưa có tệp thì TTV.phat tạm đọc bằng giọng máy. */
+  function ngheCauDau(b, nut) {
+    HC.nhacNen.tat();
+    var T2 = window.TTV, ph = T2 && (typeof T2.phat === "function" ? T2.phat : (T2.giong && T2.giong.phat));
+    var tep = b.amThanh ? HC.tepCau(b, 0) : null, kq = null;
+    document.querySelectorAll(".hc-nghe.dang").forEach(function (x) { x.classList.remove("dang"); });
+    nut.classList.add("dang");
+    if (ph) { try { kq = ph({ tep: tep, chu: b.loi[0] }); } catch (e) {} }
+    else if (tep) { var a = HC.phatTep(tep); kq = new Promise(function (x) { a.onended = a.onerror = x; }); }
+    var het = function () { nut.classList.remove("dang"); };
+    if (kq && kq.then) kq.then(het, het); else setTimeout(het, 2500);
+  }
+
+  // Chế độ học do cổng báo: "thu" (khách học thử Bài 1), "hoc" (đã đăng nhập), null (chưa biết)
+  function cheDo() { return (window.TTV && TTV.cheDoHoc) ? TTV.cheDoHoc() : null; }
+  function duongDangNhap() { return (window.TTV && TTV.duongDangNhap) ? TTV.duongDangNhap(false) : "https://vietclass.cvcec.org/dang-nhap/?ve=%2F%23hatca"; }
+  var BAI_THU = "dung-dang-dung-de";
 
   // Phần chữ cố định viết sẵn trong HTML (data-gd="vi" / "en"); phần dưới đây vẽ bằng mã, vẽ lại khi đổi ngôn ngữ
   function veChung() {
     document.title = T("Hát cùng Trâu Con – Trường Tiếng Việt Của Em", "Sing with Trâu Con – Trường Tiếng Việt Của Em");
-    document.getElementById("anh-dau").alt = T("Trâu Con đang lắng nghe", "Trâu Con listening");
-    document.getElementById("chon-phan").setAttribute("aria-label", T("Chọn phần", "Choose a part"));
-
-    // Nút chọn phần
-    nutPhan.textContent = "";
-    D.phan.forEach(function (p) {
-      var b = tao("button"); b.type = "button"; b.dataset.phan = p.id;
-      b.appendChild(tao("b", null, p.bieu + " " + T(p.ten, p.en))); b.appendChild(tao("small", null, tenPhan(p) + " · " + khoang(baiCua(p))));
-      b.addEventListener("click", function () { phanHien = p.id; veDanhSach(); });
-      nutPhan.appendChild(b);
-    });
+    document.getElementById("anh-dau").alt = T("Trâu Con đang hát trên sân khấu", "Trâu Con singing on stage");
+    nutNhac.setAttribute("title", T("Nhạc nền vui do trường tự soạn", "A cheerful tune composed by the school"));
+    veNutNhac();
 
     // Đang học dở: nút "Bắt đầu" dẫn tới bài sẵn sàng đầu tiên chưa đủ 5 sao (bỏ qua bài chờ soát lời)
     var nutBD = document.getElementById("nut-bat-dau");
@@ -85,73 +226,98 @@
     veDanhSach();
   }
 
-  // Chế độ học do cổng báo: "thu" (khách học thử Bài 1), "hoc" (đã đăng nhập), null (chưa biết)
-  function cheDo() { return (window.TTV && TTV.cheDoHoc) ? TTV.cheDoHoc() : null; }
-  function duongDangNhap() { return (window.TTV && TTV.duongDangNhap) ? TTV.duongDangNhap(false) : "https://vietclass.cvcec.org/dang-nhap/?ve=%2F%23hatca"; }
-  var BAI_THU = "dung-dang-dung-de";
-
-  var phanHien = "dongdao";
-  var nutPhan = document.getElementById("chon-phan");
-
   function veDanhSach() {
-    var thu = cheDo() === "thu", en = HC.nn() === "en";
-    nutPhan.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.phan === phanHien)); });
-    var p = HC.phan(phanHien), ds = document.getElementById("ds-phan"); ds.textContent = "";
-    var khoi = tao("section", "hc-phan"); khoi.setAttribute("aria-label", T(p.ten, p.en));
-    var dau = tao("div", "hc-phan-dau");
-    dau.appendChild(tao("span", "bieu", p.bieu));
-    var chu = tao("div");
-    chu.appendChild(tao("p", "nho", tenPhan(p) + " · " + khoang(baiCua(p))));
-    if (en) {
-      chu.appendChild(tao("h3", null, p.en));
-      var mt = tao("p", "en"); mt.appendChild(chuVi("span", null, p.ten)); mt.appendChild(document.createTextNode(" – " + p.moTaEn)); chu.appendChild(mt);
-    } else {
-      chu.appendChild(tao("h3", null, p.ten));
-      var e1 = tao("p", "en", p.en + " – " + p.moTaEn); e1.lang = "en"; chu.appendChild(e1);
-    }
-    dau.appendChild(chu); khoi.appendChild(dau);
-
-    var ol = tao("ol", "hc-ds-bai");
-    baiCua(p).forEach(function (b) {
-      // "cho-soat-loi" (03-12-2026): lời chưa soát, bài hiện trong danh sách nhưng tạm khoá như bài "Sắp có"
-      var li = tao("li"), sanSang = b.trangThai === "san-sang", choSoat = b.trangThai === "cho-soat-loi";
-      var khoaThu = thu && sanSang && b.ma !== BAI_THU;
-      var a = tao(sanSang ? "a" : "div", "hc-the-bai" + (sanSang ? "" : " cho"));
-      if (sanSang) {
-        if (khoaThu) { a.href = duongDangNhap(); a.target = "_top"; } else a.href = "bai.html#" + b.ma;
-      } else a.setAttribute("aria-disabled", "true");
-      var d = tao("span", "dau"); d.appendChild(tao("span", "so", String(b.so)));
-      var ten = tao("span", "ten-khoi"); ten.appendChild(chuVi("span", "ten", b.ten));
-      var e = tao("span", "en", b.en); e.lang = "en"; ten.appendChild(e);
-      d.appendChild(ten); a.appendChild(d);
-      var nhan = tao("span", "hc-nhan-tro");
-      if (b.mien) { nhan.appendChild(HC.bt("ban-do")); nhan.appendChild(tao("span", null, T(b.mien, E.mien[b.mien] || b.mien))); nhan.appendChild(tao("span", "hc-cham", "·")); }
-      nhan.appendChild(HC.bt("tro-choi")); nhan.appendChild(chuVi("span", null, b.troChoi));
-      var troEn = (E.troChoi || {})[b.troChoi];
-      if (troEn && T("", "en")) { var te = tao("span", "hc-tro-en", "(" + troEn + ")"); te.lang = "en"; nhan.appendChild(te); }
-      a.appendChild(nhan);
-      var tt = tao("span", "tt"), n = HC.soSao(b.ma);
-      if (choSoat) {
-        tt.appendChild(tao("span", "nhan-cho nhan-soat", T("Đang soát lời", "Lyrics under review")));
-        if (n) { var sg = tao("span", "hc-sao-nho", "★★★★★".slice(0, n)); sg.setAttribute("role", "img"); sg.setAttribute("aria-label", n + T(" sao đã có", " stars kept")); tt.appendChild(sg); }
-      }
-      else if (!sanSang) tt.appendChild(tao("span", "nhan-cho", T("Sắp có", "Coming soon")));
-      else if (khoaThu) HC.nhanBt(tt, "khoa", T("Đăng nhập để học", "Sign in to learn"));
-      else {
-        if (thu && b.ma === BAI_THU) tt.appendChild(tao("span", "nhan-thu", T("Học thử", "Free trial")));
-        var sao = tao("span", "hc-sao-nho", "★★★★★".slice(0, n)); sao.setAttribute("aria-hidden", "true"); tt.appendChild(sao);
-        tt.appendChild(tao("span", null, n === 5 ? T("Đã thuộc bài", "Learnt by heart") : n ? n + T("/5 sao", "/5 stars") : T("Bắt đầu học", "Start learning")));
-      }
-      if (n === 5 && sanSang) a.classList.add("xong");
-      a.appendChild(tt); li.appendChild(a); ol.appendChild(li);
+    var thu = cheDo() === "thu";
+    // Lối tắt tới 4 khu
+    var di = document.getElementById("di-khu"); di.textContent = "";
+    di.setAttribute("aria-label", T("Bốn khu bài học", "Four lesson areas"));
+    KHU.forEach(function (k) {
+      var a = tao("a", "hc-di k-" + k.id); a.href = "#" + k.id;
+      a.insertAdjacentHTML("beforeend", svgHinh(k.hinh, "hc-di-hinh"));
+      a.appendChild(tao("span", null, T(k.ten, k.en)));
+      di.appendChild(a);
     });
-    khoi.appendChild(ol); ds.appendChild(khoi);
+
+    var ds = document.getElementById("ds-khu"); ds.textContent = "";
+    KHU.forEach(function (k) {
+      var bs = baiKhu(k), mo = bs.filter(function (b) { return b.trangThai === "san-sang"; }).length;
+      var khoi = tao("section", "hc-khu k-" + k.id); khoi.id = k.id; khoi.setAttribute("aria-labelledby", "td-" + k.id);
+      var dau = tao("div", "hc-khu-dau");
+      dau.insertAdjacentHTML("beforeend", svgHinh(k.hinh, "hc-khu-hinh"));
+      var chu = tao("div", "hc-khu-chu");
+      chu.appendChild(tao("p", "nho", soBai(bs) + " · " + mo + T(" bài mở", " open") + (bs.length - mo ? " · " + (bs.length - mo) + T(" đang soát lời", " under review") : "")));
+      var h = tao("h3"); h.id = "td-" + k.id;
+      if (HC.nn() === "en") { h.textContent = k.en + " "; var hv = chuVi("span", "hv", "(" + k.ten + ")"); h.appendChild(hv); }
+      else { h.textContent = k.ten; var he = tao("span", "hv", k.en); he.lang = "en"; h.appendChild(document.createTextNode(" ")); h.appendChild(he); }
+      chu.appendChild(h);
+      chu.appendChild(tao("p", "mo-ta", T(k.moTa, k.moTaEn)));
+      dau.appendChild(chu); khoi.appendChild(dau);
+
+      var ol = tao("ol", "hc-o-ds");
+      bs.forEach(function (b) { ol.appendChild(oBai(b, k, thu)); });
+      khoi.appendChild(ol); ds.appendChild(khoi);
+    });
+  }
+
+  // Một ô bài: phần hình (dải màu của khu + minh hoạ), tên, trò chơi, sao. Nút nghe là anh em của thẻ <a> (không lồng nút trong liên kết).
+  function oBai(b, k, thu) {
+    // "cho-soat-loi" (03-12-2026): lời chưa soát, bài hiện trong danh sách nhưng tạm khoá như bài "Sắp có"
+    var li = tao("li", "hc-o"), sanSang = b.trangThai === "san-sang", choSoat = b.trangThai === "cho-soat-loi";
+    var khoaThu = thu && sanSang && b.ma !== BAI_THU;
+    var a = tao(sanSang ? "a" : "div", "hc-the-bai" + (sanSang ? "" : " cho"));
+    if (sanSang) {
+      if (khoaThu) { a.href = duongDangNhap(); a.target = "_top"; } else a.href = "bai.html#" + b.ma;
+    } else a.setAttribute("aria-disabled", "true");
+    var hinh = tao("span", "hc-o-hinh"); hinh.setAttribute("aria-hidden", "true");
+    hinh.appendChild(tao("span", "so", String(b.so)));
+    hinh.insertAdjacentHTML("beforeend", svgHinh(k.hinh, "hc-o-svg"));
+    if (!sanSang) hinh.appendChild(HC.bt("khoa"));
+    a.appendChild(hinh);
+    var than = tao("span", "hc-o-than");
+    var ten = tao("span", "ten-khoi");
+    var nhanSo = tao("span", "an-han", T("Bài ", "Lesson ") + b.so + ": "); ten.appendChild(nhanSo);
+    ten.appendChild(chuVi("span", "ten", b.ten));
+    var e = tao("span", "en", b.en); e.lang = "en"; ten.appendChild(e);
+    than.appendChild(ten);
+    var nhan = tao("span", "hc-nhan-tro");
+    if (b.mien) { nhan.appendChild(HC.bt("ban-do")); nhan.appendChild(tao("span", null, T(b.mien, E.mien[b.mien] || b.mien))); nhan.appendChild(tao("span", "hc-cham", "·")); }
+    nhan.appendChild(HC.bt("tro-choi")); nhan.appendChild(chuVi("span", null, b.troChoi));
+    var troEn = (E.troChoi || {})[b.troChoi];
+    if (troEn && T("", "en")) { var te = tao("span", "hc-tro-en", "(" + troEn + ")"); te.lang = "en"; nhan.appendChild(te); }
+    than.appendChild(nhan);
+    var tt = tao("span", "tt"), n = HC.soSao(b.ma);
+    if (choSoat) {
+      tt.appendChild(tao("span", "nhan-cho nhan-soat", T("Đang soát lời", "Lyrics under review")));
+      if (n) { var sg = tao("span", "hc-sao-nho", "★★★★★".slice(0, n)); sg.setAttribute("role", "img"); sg.setAttribute("aria-label", n + T(" sao đã có", " stars kept")); tt.appendChild(sg); }
+    }
+    else if (!sanSang) tt.appendChild(tao("span", "nhan-cho", T("Sắp có", "Coming soon")));
+    else if (khoaThu) HC.nhanBt(tt, "khoa", T("Đăng nhập để học", "Sign in to learn"));
+    else {
+      if (thu && b.ma === BAI_THU) tt.appendChild(tao("span", "nhan-thu", T("Học thử", "Free trial")));
+      var sao = tao("span", "hc-sao-nho", "★★★★★".slice(0, n)); sao.setAttribute("aria-hidden", "true"); tt.appendChild(sao);
+      tt.appendChild(tao("span", null, n === 5 ? T("Đã thuộc bài", "Learnt by heart") : n ? n + T("/5 sao", "/5 stars") : T("Bắt đầu học", "Start learning")));
+    }
+    than.appendChild(tt); a.appendChild(than);
+    if (n === 5 && sanSang) a.classList.add("xong");
+    li.appendChild(a);
+    // Nghe nhanh câu đầu: chỉ với bài đã mở (bài chờ soát lời chưa phát lời)
+    if (sanSang) {
+      var nut = tao("button", "hc-nghe"); nut.type = "button";
+      nut.setAttribute("aria-label", T("Nghe câu đầu Bài ", "Hear the first line of Lesson ") + b.so);
+      nut.title = T("Nghe câu đầu", "Hear the first line");
+      nut.appendChild(HC.bt("loa"));
+      nut.addEventListener("click", function () { ngheCauDau(b, nut); });
+      li.appendChild(nut);
+    }
+    return li;
   }
   document.addEventListener("ttv-che-do", veDanhSach);
 
-  if (location.hash === "#ve") phanHien = "ve"; else if (location.hash === "#dan-ca") phanHien = "baihat";
   veChung();
   HC.khiDoiNgonNgu(veChung);
+  // Đường dẫn cũ: #ve, #dan-ca (trước là Phần 3), #hat-ru, #dong-dao → cuộn tới khu
+  var dich = location.hash && document.getElementById(location.hash.slice(1));
+  if (dich && dich.classList.contains("hc-khu")) setTimeout(function () { dich.scrollIntoView(); }, 0);
 })();
 </script>
 </body>
