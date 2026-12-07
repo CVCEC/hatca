@@ -147,6 +147,8 @@ a.hc-the-bai:hover, a.hc-the-bai:focus-visible { border-color: var(--ttv-goc); }
 /* ================= TRANG BÀI ================= */
 .hc-dau-bai { padding: 14px 16px 110px; }
 .hc-dau-bai-trong { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+/* Nút "?" mở gợi ý của bài trong Sổ tay hướng dẫn (07-12-2026) */
+.hc-hoi { min-width: 48px; min-height: 48px; padding: 0; justify-content: center; font-weight: 800; font-size: 1.2rem; flex: 0 0 auto; }
 .hc-dau-bai-trong > img { height: 110px; width: auto; flex: 0 0 auto; margin-left: auto; }
 .hc-dau-bai h1 { font-size: clamp(1.7rem, 4.6vw, 2.4rem); margin: 6px 0 0; text-shadow: 0 0 6px var(--ttv-troi), 0 0 3px var(--ttv-troi); }
 .hc-dau-bai .hc-phu { margin: 0; font-weight: 700; color: var(--ttv-chu-phu); text-shadow: 0 0 6px var(--ttv-troi); }
@@ -324,11 +326,6 @@ main.hc-bai { padding: 0 14px 32px; }
 .hc-thu-thach label { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border-radius: 18px; background: var(--ttv-nen); font-weight: 700; cursor: pointer; }
 .hc-thu-thach input { width: 44px; height: 44px; margin: 0; accent-color: var(--ttv-goc-dam); flex: 0 0 auto; cursor: pointer; }  /* vùng chạm ≥ 44px (quy tắc 11) */
 
-/* Gợi ý cho cha mẹ & thầy cô */
-.hc-goi-y { border: 2px dashed var(--ttv-vien); border-radius: 18px; background: var(--ttv-the); }
-.hc-goi-y summary { list-style: none; min-height: 52px; display: flex; align-items: center; gap: 8px; padding: 6px 14px; font-weight: 800; cursor: pointer; color: var(--ttv-goc-dam); }
-.hc-goi-y summary::-webkit-details-marker { display: none; }
-.hc-goi-y p { margin: 0; padding: 0 16px 14px; line-height: 1.6; }
 
 /* Chuyển bước */
 .hc-chuyen { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -378,7 +375,7 @@ main.hc-bai { padding: 0 14px 32px; }
 .hc-hd-chon .bieu .ttv-bt { width: 28px; height: 28px; color: var(--ttv-goc-dam); }
 .hc-hd-chon .xong .ttv-bt { width: 22px; height: 22px; color: var(--ttv-dung); }
 .hc-hd-chon .xong { margin-left: auto; }
-.hc-the-dau h3 .hc-bt, .hc-goi-y summary .hc-bt { margin-right: 6px; vertical-align: -0.2em; display: inline-flex; }
+.hc-the-dau h3 .hc-bt { margin-right: 6px; vertical-align: -0.2em; display: inline-flex; }
 .hc-nhan-tro { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .hc-nhan-tro .ttv-bt { width: 1.1em; height: 1.1em; }
 .hc-nhan-tro .hc-tro-en { font-weight: 600; color: var(--ttv-chu-phu); }

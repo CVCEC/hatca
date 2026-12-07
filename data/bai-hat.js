@@ -9,7 +9,7 @@
      ve-ca        → "Con mèo mà trèo cây cau"   (không đối chiếu được bản dân gian phổ biến của "Vè cá")
      ve-trai-cay  → "Lúa ngô là cô đậu nành"    (bản "Vè trái cây" hay gặp trên mạng là sáng tác mới, có tác giả)
      ve-loai-vat  → "Con kiến mà leo cành đa"   (03-12-2026 thay "Bao giờ cho đến tháng ba": bài cũ có câu nhắc rượu, CVCEC quyết thay;
-                                                 tệp giọng cũ trong audio/ve-loai-vat/ không còn khớp lời, cần tạo lại)
+                                                 tệp giọng cũ đã xoá 07-12-2026, robot giong-ai/ tạo lại theo lời mới; tới khi đủ tệp thì amThanh: false)
      ly-cay-bong  → "Ru em" (hát ru Huế)        (không đối chiếu được lời bản phổ biến của "Lý cây bông")
      ly-con-sao   → "Cái ngủ mày ngủ cho lâu"   (lời "Lý con sáo" chỉ chắc 2 câu ca dao, không đủ cho bài học)
 
@@ -18,11 +18,16 @@
      "cho-soat-loi" → lời còn chỗ ngờ (soạn theo trí nhớ, chưa đối chiếu nguồn in). Bài vẫn hiện trong danh sách
                       với nhãn "Đang soát lời", nhưng tạm khoá: không mở bước tính sao, không gọi TTV.ghiKetQua;
                       sao đã lưu ở hatca:<ma> vẫn giữ. Danh sách chỗ ngờ: SOAT-LOI.md. Soát xong thì đổi về "san-sang".
+                      07-12-2026: CVCEC duyệt lời 13 bài chờ soát, cả 24/24 bài "san-sang".
      "du-kien"      → bài chưa soạn ("Sắp có").
 
    amThanh: false → nút Nghe đọc tạm bằng giọng máy qua bộ mẫu (TTV.phat, quy tắc 7).
    amThanh: true  → phát tệp audio/<ma>/ (giọng AI Kore của robot giong-ai/, hoặc bản thu người thật đặt đè lên);
-   trang ghi rõ "giọng AI" dưới bài (bai.html). Xem AM-THANH.md. */
+   trang ghi rõ "giọng AI" dưới bài (bai.html). Xem AM-THANH.md.
+
+   goiY (gợi ý cho cha mẹ & thầy cô theo bước; bản dịch ở data/bai-hat-en.js): từ 07-12-2026 (CVCEC) không hiện trong bài nữa,
+   mà hiện ở Sổ tay hướng dẫn của cổng, thẻ #goc-hatca, mục #goc-hatca-bai-<ma>. Sửa goiY thì chạy ở kho cổng:
+   node tools/tao-goi-y-goc.js (sinh lại chung/goi-y-goc.js). */
 window.HAT_CA = {
   phan: [
     { id: "dongdao", so: 1, ten: "Đồng dao", en: "Children's chants", bieu: "👫",
@@ -120,7 +125,7 @@ window.HAT_CA = {
 
     /* ================= PHẦN 1 – ĐỒNG DAO ================= */
     {
-      ma: "chi-chi-chanh-chanh", so: 2, phan: "dongdao", trangThai: "cho-soat-loi",
+      ma: "chi-chi-chanh-chanh", so: 2, phan: "dongdao", trangThai: "san-sang",
       ten: "Chi chi chành chành",
       en: "Catch the finger",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -411,7 +416,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "rong-ran-len-may", so: 6, phan: "dongdao", trangThai: "cho-soat-loi",
+      ma: "rong-ran-len-may", so: 6, phan: "dongdao", trangThai: "san-sang",
       ten: "Rồng rắn lên mây",
       en: "The dragon-snake",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -483,7 +488,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "tha-dia-ba-ba", so: 7, phan: "dongdao", trangThai: "cho-soat-loi",
+      ma: "tha-dia-ba-ba", so: 7, phan: "dongdao", trangThai: "san-sang",
       ten: "Thả đỉa ba ba",
       en: "Catch me in the river",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -632,7 +637,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "xia-ca-me", so: 9, phan: "dongdao", trangThai: "cho-soat-loi",
+      ma: "xia-ca-me", so: 9, phan: "dongdao", trangThai: "san-sang",
       ten: "Xỉa cá mè",
       en: "Who is “it”?",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -848,7 +853,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ong-giang-ong-giang", so: 12, phan: "dongdao", trangThai: "cho-soat-loi",
+      ma: "ong-giang-ong-giang", so: 12, phan: "dongdao", trangThai: "san-sang",
       ten: "Ông giẳng ông giăng",
       en: "Mister Moon",
       nguon: "Đồng dao dân gian Việt Nam",
@@ -921,7 +926,7 @@ window.HAT_CA = {
 
     /* ================= PHẦN 2 – VÈ ================= */
     {
-      ma: "ve-chim", so: 13, phan: "ve", trangThai: "cho-soat-loi",
+      ma: "ve-chim", so: 13, phan: "ve", trangThai: "san-sang",
       ten: "Vè chim",
       en: "The bird rhyme",
       nguon: "Vè dân gian Việt Nam",
@@ -1146,7 +1151,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ve-loai-vat", so: 16, phan: "ve", trangThai: "cho-soat-loi",
+      ma: "ve-loai-vat", so: 16, phan: "ve", trangThai: "san-sang",
       ten: "Con kiến mà leo cành đa",
       en: "The ant climbs the banyan branch",
       nguon: "Đồng dao, ca dao dân gian Việt Nam",
@@ -1290,7 +1295,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ly-cay-bong", so: 18, phan: "baihat", trangThai: "cho-soat-loi",
+      ma: "ly-cay-bong", so: 18, phan: "baihat", trangThai: "san-sang",
       ten: "Ru em (hát ru xứ Huế)",
       en: "A Huế lullaby",
       mien: "Trung Bộ",
@@ -1361,7 +1366,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "trong-com", so: 19, phan: "baihat", trangThai: "cho-soat-loi",
+      ma: "trong-com", so: 19, phan: "baihat", trangThai: "san-sang",
       ten: "Trống cơm",
       en: "The rice drum",
       mien: "Bắc Bộ",
@@ -1434,7 +1439,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "co-la", so: 20, phan: "baihat", trangThai: "cho-soat-loi",
+      ma: "co-la", so: 20, phan: "baihat", trangThai: "san-sang",
       ten: "Cò lả",
       en: "The flying stork",
       mien: "Bắc Bộ",
@@ -1506,7 +1511,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ly-con-sao", so: 21, phan: "baihat", trangThai: "cho-soat-loi",
+      ma: "ly-con-sao", so: 21, phan: "baihat", trangThai: "san-sang",
       ten: "Cái ngủ mày ngủ cho lâu",
       en: "Sleep, stay a long while",
       mien: "Bắc Bộ",
@@ -1577,7 +1582,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ly-ngua-o", so: 22, phan: "baihat", trangThai: "cho-soat-loi",
+      ma: "ly-ngua-o", so: 22, phan: "baihat", trangThai: "san-sang",
       ten: "Lý ngựa ô",
       en: "The black horse",
       mien: "Nam Bộ",
@@ -1655,7 +1660,7 @@ window.HAT_CA = {
     },
 
     {
-      ma: "ru-con", so: 23, phan: "baihat", trangThai: "cho-soat-loi",
+      ma: "ru-con", so: 23, phan: "baihat", trangThai: "san-sang",
       ten: "Ru con",
       en: "A northern lullaby",
       mien: "Bắc Bộ",

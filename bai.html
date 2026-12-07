@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/hat-ca.css?v=8">
+<link rel="stylesheet" href="css/hat-ca.css?v=9">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
-<script src="data/bai-hat.js?v=4"></script>
-<script src="data/bai-hat-en.js?v=3"></script>
+<script src="data/bai-hat.js?v=5"></script>
+<script src="data/bai-hat-en.js?v=4"></script>
 <script src="js/chung.js?v=3"></script>
 </head>
 <body class="ttv-trang">
@@ -18,6 +18,7 @@
 <header class="ttv-canh hc-dau-bai">
   <div class="hc-dau-bai-trong">
     <a class="ttv-nut-phu hc-ve" id="nut-ve" href="index.html">Các bài</a>
+    <a class="ttv-nut-phu hc-hoi" id="nut-so-tay" href="https://vietclass.cvcec.org/guide-book/#goc-hatca" data-ttv-huong-dan="goc-hatca" title="Sổ tay hướng dẫn" aria-label="Sổ tay hướng dẫn">?</a>
     <div class="hc-ten-bai">
       <span class="hc-nhan" id="nhan-bai"></span>
       <h1 class="ttv-tieu-de" id="ten-bai" lang="vi"></h1>
@@ -64,6 +65,12 @@
     document.getElementById("ten-bai").textContent = b.ten;
     document.getElementById("en-bai").textContent = b.en;
     nhanBt(document.getElementById("nut-ve"), "lui", T("Các bài", "Lessons"));
+    // Nút "?" (07-12-2026, CVCEC): gợi ý cho cha mẹ & thầy cô của bài nằm ở Sổ tay hướng dẫn của cổng,
+    // mục gấp/mở #goc-hatca-bai-<ma> trong thẻ #goc-hatca (TTV.moHuongDan qua data-ttv-huong-dan; cùng tab).
+    var st = document.getElementById("nut-so-tay"), the = "goc-hatca-bai-" + b.ma;
+    if (!/^[a-z0-9-]{1,40}$/.test(the)) the = "goc-hatca";
+    st.href = "https://vietclass.cvcec.org/guide-book/#" + the; st.setAttribute("data-ttv-huong-dan", the);
+    st.title = T("Sổ tay hướng dẫn – gợi ý cho cha mẹ & thầy cô", "Guide book – tips for parents & teachers"); st.setAttribute("aria-label", st.title);
     nav.setAttribute("aria-label", T("Các bước của bài", "Lesson steps"));
   }
   veDau();
@@ -730,13 +737,7 @@
     lt.appendChild(im); lt.appendChild(tao("div", "ttv-bong-thoai", L(x.loi))); noiDung.appendChild(lt);
     VE[x.id](noiDung);
     if (i === BUOC_CUOI_CO_SAO && HC.soSao(b.ma) === 5) noiDung.appendChild(veXongBai());
-    if (b.goiY && b.goiY[x.id]) {
-      var gy = tao("details", "hc-goi-y"), sm = tao("summary");
-      sm.appendChild(bt("la-ban")); sm.appendChild(tao("span", null, T("Gợi ý cho cha mẹ & thầy cô", "Tips for parents & teachers")));
-      var gyEn = laEn() && EB.goiY && EB.goiY[x.id];
-      var nd = tao("p", null, gyEn || b.goiY[x.id]); if (!gyEn) nd.lang = "vi";
-      gy.appendChild(sm); gy.appendChild(nd); noiDung.appendChild(gy);
-    }
+    // Gợi ý cho cha mẹ & thầy cô (b.goiY): từ 07-12-2026 không hiện trong bài; xem ở Sổ tay của cổng (#goc-hatca), nút "?" ở đầu trang.
     var cv = tao("div", "hc-chuyen");
     cv.appendChild(i > 0 ? nutBt("ttv-nut-phu", "lui", L(BUOC[i - 1].ten), function () { moBuoc(i - 1); go(); }) : tao("span"));
     if (i < BUOC.length - 1) cv.appendChild(nutBt("ttv-nut", "tiep", L(BUOC[i + 1].ten), function () { moBuoc(i + 1); go(); }, true));

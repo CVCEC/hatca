@@ -1,6 +1,7 @@
 /* Lời dịch tiếng Anh cho phần HƯỚNG DẪN của từng bài (29-11-2026), dùng khi người học chọn English.
    Không thay dữ liệu bài: lời bài, từ khó, câu cần học vẫn ở data/bai-hat.js và luôn giữ tiếng Việt.
    Theo mã bài: cungChoi (nguoi, cho, anToan), thuThach (cùng thứ tự với bài), diBan, goiY (theo bước).
+   goiY (07-12-2026): không hiện trong bài nữa; cổng sinh chung/goi-y-goc.js từ đây (node tools/tao-goi-y-goc.js) cho Sổ tay #goc-hatca.
    Từ tiếng Việt trong ngoặc kép là chữ của bài, giữ nguyên. Sửa câu tiếng Việt ở data/bai-hat.js thì sửa câu dịch ở đây. */
 window.HAT_CA_EN = {
   nguon: {
