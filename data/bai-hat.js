@@ -223,7 +223,7 @@ window.HAT_CA = {
         { tu: "thợ", hinh: "👷", nghia: "người làm một nghề bằng tay, như thợ mộc, thợ may", en: "a craftsman, a worker" },
         { tu: "khoẻ", hinh: "💪", nghia: "có nhiều sức, mạnh", en: "strong" },
         { tu: "cơm vua", hinh: "👑", nghia: "bữa cơm ngon trong cung vua; ý là được thưởng", en: "a meal at the king's palace – a reward" },
-        { tu: "thua", hinh: "🏳️", nghia: "không thắng được bạn", en: "to lose" },
+        { tu: "thua", hinh: "😔", nghia: "không thắng được bạn", en: "to lose" },
         { tu: "bú tí mẹ", hinh: "🍼", nghia: "em bé uống sữa mẹ; ý trêu vui là còn bé như em bé", en: "a baby drinking mother's milk – a playful tease" }
       ],
       cauHoi: [
