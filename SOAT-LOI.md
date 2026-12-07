@@ -1,4 +1,6 @@
-# Soát lời – các bài tạm khoá (trangThai "cho-soat-loi")
+# Soát lời – trạng thái "cho-soat-loi"
+
+**07-12-2026: CVCEC đã soát lời 13 bài chờ soát** (chị Trang, CVCEC: “13 bài hát ca đã soát lời”). Cả 13 bài đổi `trangThai` về `"san-sang"`; **24/24 bài đã mở cho học**, hiện không bài nào `"cho-soat-loi"`. Lời bài và mã bài giữ nguyên như danh sách dưới đây. Cơ chế khoá vẫn giữ trong mã (`index.html`, `bai.html`, `tests/kiem-du-lieu.js`) để dùng khi cần.
 
 Từ 03-12-2026 (CVCEC duyệt theo bình duyệt chuyên môn): lời các bài trong góc được soạn **theo trí nhớ** về bản phổ biến, lúc soạn không tra được nguồn bên ngoài. Bài nào còn chỗ ngờ trong lời thì **không mở cho học như bài đã sẵn sàng** cho tới khi CVCEC soát xong.
 
@@ -9,16 +11,18 @@ Từ 03-12-2026 (CVCEC duyệt theo bình duyệt chuyên môn): lời các bài
 - Sao đã lưu từ trước ở `hatca:<ma-bai>` **vẫn giữ nguyên** (trang chủ và thẻ "Sắp mở" hiện số sao đã có); bài mở lại thì sao hiện như cũ.
 - Mã bài (`ma`), lời, dữ liệu bài và tệp giọng trong `audio/<ma-bai>/` không đổi.
 
-## Cách mở lại một bài khi đã soát xong
+## Cách mở lại một bài khi đã soát xong (đã làm cho 13 bài ngày 07-12-2026)
 
 1. Đối chiếu lời với nguồn in (gợi ý ở cuối tệp); sửa `loi` trong `data/bai-hat.js` nếu cần. Sửa lời thì sửa luôn các trường dựa vào lời: `dienTu`, `nhieu`, `vanCap`, `tuKho`, `cauHoi`, `diBan`; câu dịch ở `data/bai-hat-en.js`.
 2. Đổi `trangThai: "cho-soat-loi"` của bài đó thành `trangThai: "san-sang"`.
 3. Nếu lời đổi: chạy `node tools/tao-am-thanh.js` và tạo lại tệp giọng của các câu đã đổi (robot `giong-ai/`), hoặc tạm đặt `amThanh: false` cho bài đó.
 4. Chạy `node tests/kiem-du-lieu.js --du`.
 5. Nâng `?v=` của `data/bai-hat.js` trong `index.html` và `bai.html`.
-6. Xoá bài khỏi danh sách dưới đây và khỏi mục "Lời bài cần CVCEC soát" của README.
+6. Ghi bài vào danh sách đã duyệt dưới đây và cập nhật mục "Lời bài cần CVCEC soát" của README.
 
-## Danh sách 13 bài chờ soát
+## 13 bài CVCEC đã duyệt lời (07-12-2026, từng chờ soát từ 03-12-2026)
+
+Các mục dưới đây giữ làm hồ sơ: lời được duyệt là “Lời hiện tại”; “chỗ ngờ” và “dị bản” là ghi chú lúc soát.
 
 Ghi chú: các "dị bản" dưới đây cũng là ghi theo trí nhớ, **chưa đối chiếu**. CVCEC cần đối chiếu nguồn in, ví dụ các tuyển tập đồng dao, vè, ca dao, dân ca đã xuất bản (Viện Văn học, Nhà xuất bản Giáo dục, Nhà xuất bản Văn hoá dân tộc…), sách Tiếng Việt tiểu học, tuyển tập dân ca ba miền có ký âm. Không coi bản nào ở đây là đúng khi chưa có nguồn.
 
@@ -57,7 +61,7 @@ Ghi chú: các "dị bản" dưới đây cũng là ghi theo trí nhớ, **chưa
 - Lời hiện tại: Con kiến mà leo cành đa / Leo phải cành cụt, leo ra leo vào / Con kiến mà leo cành đào / Leo phải cành cụt, leo vào leo ra
 - Chỗ cần đối chiếu: lời viết theo trí nhớ. Kiểm thứ tự hai cặp câu (cành đa trước hay cành đào trước); câu 2 là “leo ra leo vào” và câu 4 là “leo vào leo ra” hay ngược lại; có bản in nào thêm các cặp câu khác cùng khuôn không.
 - Nguồn gợi ý: các tuyển tập đồng dao, ca dao Việt Nam đã xuất bản; sách, tranh truyện đồng dao cho trẻ mầm non, tiểu học (bài thường được dạy ở mầm non).
-- Âm thanh: `amThanh: false`. Thư mục `audio/ve-loai-vat/` vẫn còn 11 tệp giọng của bài cũ (chưa xoá); `giong-ai/can-doc.tsv` đã đổi theo lời mới. Soát xong lời thì xoá tệp cũ để robot giọng AI tạo lại 5 tệp mới (cau-01…04, ca-bai), rồi mới bật `amThanh: true`.
+- Âm thanh: `amThanh: false` (nút Nghe tạm đọc lời bằng giọng máy qua `TTV.phat`, không phát tệp cũ). Ngày 07-12-2026 đã xoá 11 tệp giọng của bài cũ trong `audio/ve-loai-vat/` (và các dòng của chúng trong `giong-ai/kiem-tra.tsv`); `giong-ai/can-doc.tsv` và `AM-THANH.md` đã theo lời mới (5 tệp: cau-01…04, ca-bai). Lần chạy sau của robot giọng AI sẽ tạo 5 tệp này và `tools/gan_giong.py` tự bật `amThanh: true` khi đủ tệp.
 - Phần Cùng chơi “Kiến leo cành” là hoạt động soạn theo bài, không phải trò chơi dân gian cố định.
 
 ### Bài 18 · `ly-cay-bong` · Ru em – hát ru xứ Huế (thay "Lý cây bông")
@@ -90,8 +94,8 @@ Ghi chú: các "dị bản" dưới đây cũng là ghi theo trí nhớ, **chưa
 - Chỗ ngờ: "Ông ơi ông vớt tôi nao" hay "vào".
 - Dị bản hay gặp (cần đối chiếu): "Ông ơi ông vớt tôi vào"; khi ru có thêm "à ơi", "ạ ời".
 
-## 11 bài vẫn mở cho học ("san-sang")
+## 11 bài mở từ trước (không qua đợt khoá)
 
 dung-dang-dung-de, keo-cua-lua-xe, nu-na-nu-nong, tap-tam-vong, lon-cau-vong, con-voi-con-voi, ba-cong-di-cho, ve-ca, ve-trai-cay, bac-kim-thang, vi-dau.
 
-Các bài này README không ghi chỗ ngờ cụ thể, nhưng lời cũng soạn theo trí nhớ; CVCEC nên đối chiếu nguồn in khi có điều kiện (nếu thấy chỗ ngờ thì chuyển bài sang "cho-soat-loi" và thêm vào danh sách trên).
+Cùng 13 bài trên, cả 24 bài đều `"san-sang"`. Nếu sau này thấy chỗ ngờ ở bài nào thì chuyển bài đó sang "cho-soat-loi" và ghi vào tệp này.

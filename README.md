@@ -8,8 +8,8 @@ Góc học tiếng Việt qua **đồng dao, vè, dân ca và hát ru** của Tr
 |---|---|
 | `index.html` | Trang chủ góc học: tên góc, phụ đề, Danh sách bài và nút "Sổ tay hướng dẫn" (phần giới thiệu, mục tiêu, hướng dẫn đã chuyển sang Guide book của cổng, #goc-hatca, từ 30-11-2026) |
 | `bai.html#<ma-bai>` | Trang bài dùng chung cho mọi bài, 5 bước, 5 sao |
-| `data/bai-hat.js` | Dữ liệu 3 phần, 24 bài (cả 24 bài đã soạn; 11 bài mở cho học, 13 bài tạm khoá chờ soát lời) |
-| `SOAT-LOI.md` | Danh sách bài chờ soát lời (trangThai `cho-soat-loi`): lời hiện tại, chỗ ngờ, dị bản cần đối chiếu, cách mở lại |
+| `data/bai-hat.js` | Dữ liệu 3 phần, 24 bài (cả 24 bài đã soạn và mở cho học; CVCEC duyệt lời 13 bài chờ soát ngày 07-12-2026) |
+| `SOAT-LOI.md` | Trạng thái soát lời (trangThai `cho-soat-loi`, hiện không còn bài nào): 13 bài CVCEC đã duyệt lời 07-12-2026, chỗ từng ngờ, cách khoá / mở lại một bài |
 | `js/chung.js` | Lưu sao, tiện ích, nhịp mõ – trống (Web Audio), phát tệp giọng của trường |
 | `css/hat-ca.css` | Giao diện riêng của góc, chỉ dùng biến `--ttv-*` |
 | `AM-THANH.md` | Danh sách tệp giọng đọc, giọng hát cần thu (sinh bằng `node tools/tao-am-thanh.js`) |
@@ -78,7 +78,7 @@ Sao: 3 khi đạt từ 90%, 2 khi từ 60%, còn lại 1. Thẻ từ, Che dần 
 **Vì sao thay bài.** Mã bài giữ nguyên, vì nhãn bậc trong lộ trình (mau-chung `v1/ttv-lo-trinh.js`) và khoá lưu `hatca:<ma-bai>` đi theo mã. Khi soạn không tra được nguồn bên ngoài; bài nào không chắc lời bản phổ biến thì không tự soạn lời mà thay bằng bài dân gian cùng loại:
 - *Vè cá*: không đối chiếu được một bản dân gian phổ biến, đáng tin.
 - *Vè trái cây*: bản hay gặp trên mạng ghi là sáng tác mới, có tác giả (còn bản quyền).
-- *Vè loài vật*: không có một bài vè cố định mang tên này; trước dùng vè nói ngược “Bao giờ cho đến tháng ba”. **03-12-2026 CVCEC quyết thay** vì bài có câu “Con gà, be rượu nuốt người lao đao” nhắc tới rượu, không hợp trẻ em. Bài 16 nay là đồng dao “Con kiến mà leo cành đa” (con vật, thiên nhiên, lời ngắn và ít dị bản). Tệp giọng cũ trong `audio/ve-loai-vat/` (11 tệp của bài cũ) không còn khớp lời: chưa xoá, `amThanh: false`, cần tạo lại (xem SOAT-LOI.md).
+- *Vè loài vật*: không có một bài vè cố định mang tên này; trước dùng vè nói ngược “Bao giờ cho đến tháng ba”. **03-12-2026 CVCEC quyết thay** vì bài có câu “Con gà, be rượu nuốt người lao đao” nhắc tới rượu, không hợp trẻ em. Bài 16 nay là đồng dao “Con kiến mà leo cành đa” (con vật, thiên nhiên, lời ngắn và ít dị bản). Tệp giọng cũ trong `audio/ve-loai-vat/` (11 tệp của bài cũ, không khớp lời) đã xoá ngày 07-12-2026 sau khi CVCEC duyệt lời mới; `amThanh: false` (nút Nghe tạm đọc bằng giọng máy qua `TTV.phat`) cho tới khi robot `giong-ai/` tạo xong 5 tệp mới và tự bật `amThanh: true`.
 - *Lý cây bông*: không chắc lời bản phổ biến (nhiều tiếng đệm và dị bản).
 - *Lý con sáo*: chỉ chắc 2 câu ca dao gốc, không đủ cho bài học.
 
@@ -86,9 +86,9 @@ Nếu CVCEC có lời bản phổ biến đã đối chiếu của các bài cũ
 
 ## Lời bài cần CVCEC soát
 
-Lời soạn theo trí nhớ về bản phổ biến, không tra được nguồn bên ngoài lúc soạn. Những chỗ dưới đây chưa chắc, nên soát trước khi thu âm.
+**07-12-2026: CVCEC đã soát và duyệt lời 13 bài** từng tạm khoá với `trangThai: "cho-soat-loi"` (từ 03-12-2026). Cả **24/24 bài đã mở** (`"san-sang"`), lời giữ như dưới đây, mã bài không đổi. Sao đã lưu ở `hatca:<ma-bai>` vẫn còn nguyên. Cơ chế khoá "cho-soat-loi" vẫn giữ trong mã để dùng khi cần (xem `SOAT-LOI.md`).
 
-**Từ 03-12-2026 (CVCEC duyệt theo bình duyệt chuyên môn), 13 bài dưới đây tạm khoá** với `trangThai: "cho-soat-loi"` trong `data/bai-hat.js`: bài vẫn hiện trong danh sách với nhãn "Đang soát lời" / "Lyrics under review", nhưng không mở bước tính sao và không ghi kết quả; trang bài chỉ hiện thẻ "Bài này sắp mở". Sao đã lưu ở `hatca:<ma-bai>` vẫn giữ. Chi tiết từng bài, dị bản cần đối chiếu nguồn in và cách mở lại (đổi `trangThai` về `"san-sang"`): xem `SOAT-LOI.md`. Còn 11 bài mở cho học.
+Những chỗ từng ngờ (lời soạn theo trí nhớ về bản phổ biến), nay CVCEC đã duyệt giữ nguyên:
 
 - **Chi chi chành chành**: “Chấp chế đi tìm” (có nơi “Bắt dế”, “Cấp kế”); có nơi đọc thêm “Đóng sập cửa vào”.
 - **Rồng rắn lên mây**: “Có cây lúc lắc”, “Có nhà điểm binh” (dị bản “núc nắc”, “hiển binh”); lời hỏi đáp “xin khúc đầu, khúc giữa, khúc đuôi” chỉ tả chung.
@@ -96,13 +96,15 @@ Lời soạn theo trí nhớ về bản phổ biến, không tra được nguồ
 - **Xỉa cá mè**: phần sau “Chân nào đen” không chắc nên dừng ở 5 câu.
 - **Ông giẳng ông giăng**: lấy 6 câu đầu; nghĩa của “nệp” (giải là “một dãy, một chồng bánh”) cần soát.
 - **Vè chim**: “Thím khách trước nhà”, và tên tiếng Anh của liếu điếu.
-- **Con kiến mà leo cành đa** (Bài 16, thay bài cũ từ 03-12-2026): lời mới cũng soạn theo trí nhớ; cần đối chiếu thứ tự hai cặp câu (cành đa / cành đào) và “leo ra leo vào” / “leo vào leo ra”.
+- **Con kiến mà leo cành đa** (Bài 16, thay bài cũ từ 03-12-2026): thứ tự hai cặp câu (cành đa / cành đào) và “leo ra leo vào” / “leo vào leo ra”. Giọng AI đang chờ robot tạo lại theo lời mới.
 - **Trống cơm**: câu 4–6 và tiếng đệm (ố mấy / ấy mấy).
 - **Cò lả**: “Bay qua cửa phủ, bay về Đồng Đăng” và hai câu cuối “Dặn rằng, ơ người ơi / Người có nhớ ta chăng?” là phần chưa chắc nhất.
 - **Ru em (Huế)**: chọn “ngủ cho muồi” (dị bản “théc cho muồi”).
 - **Cái ngủ mày ngủ cho lâu**: “Cầm cổ lôi về” (dị bản “Túm cổ”), “con trắm con trê”.
 - **Lý ngựa ô**: thứ tự các câu và chữ “Búp sen lá dặm” (chưa chắc là “dặm” hay chữ khác).
 - **Ru con**: “Ông ơi ông vớt tôi nao” (dị bản “vào”).
+
+Gợi ý cho cha mẹ & thầy cô (trường `goiY` theo bước, bản dịch ở `data/bai-hat-en.js`): từ 07-12-2026 (CVCEC) **không còn nút trong bài**. Nội dung hiện ở Sổ tay hướng dẫn của cổng, thẻ `#goc-hatca`, mỗi bài một mục gấp/mở `#goc-hatca-bai-<ma-bai>`; trong bài chỉ còn nút "?" ở đầu trang mở đúng mục đó (cùng tab, `data-ttv-huong-dan`). `goiY` vẫn là nguồn ở kho này. **Cập nhật:** sửa `goiY` (và câu dịch), rồi ở kho cổng chạy `node tools/tao-goi-y-goc.js ../nguphap ../hatca` để sinh lại `chung/goi-y-goc.js`, nâng `?v=` của tệp đó trong `guide-book/index.html`.
 
 Phần Cùng chơi: Bài 1–10, 14 (Mèo đuổi chuột), 17 (vỗ tay đôi), 22 (cưỡi ngựa que) là trò chơi dân gian; các bài còn lại không có trò riêng đi kèm nên dùng hoạt động theo bài (đóng vai, đọc đối đáp, nối vòng, gõ trống, múa, ru búp bê) và ghi rõ như vậy trong gợi ý.
 
