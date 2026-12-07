@@ -1,68 +1,64 @@
-Lô 5 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-Lô 5 câu có 3 câu lệch nhiều – có thể cắt sai, chia đôi để đọc lại
-Lô 2 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-0.12  Con cò cò bay lả lả bay la  |  Còn có có bấy la la bấy la
-0.75  Bay qua cửa phủ, bay về Đồng Đăng  |  bay qua cưa phú, bay về đồng đăng.
-1.00  Tình tính tang, tang tính tình  |  Tình tính tang tang tính tình
-0.80  Dặn rằng, ơ người ơi  |  Dặn dặng ơ người ơi
-0.60  Người có nhớ ta chăng?  |  Người cố nhớ ta chẳng
-0.69  Con cò cò bay lả lả bay la
-Bay qua cửa phủ, bay về Đồng Đăng
-Tình tính tang, tang tính tình
-Dặn rằng, ơ người ơi
-Người có nhớ ta chăng?  |  Con co co bay la la bay la Bay qua cửa phú bay về đồng đăng Tính tính tang tang tinh tình Dặng dặng ơ người ơi Người có nhớ ta chẳng
-Lô 4 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-Lô 4 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-0.83  Cái ngủ mày ngủ cho lâu  |  Cái ngủ mầy ngủ cho lâu
-0.88  Mẹ mày đi cấy đồng sâu chưa về  |  Mẹ mày đi cây đồng sâu chưa về.
-0.50  Bắt được con trắm con trê  |  Mất được con trầm con chê.
-0.75  Cầm cổ lôi về cho cái ngủ ăn  |  cầm cổ lui về cho cái ngủ anh.
-0.71  Cái ngủ mày ngủ cho lâu
-Mẹ mày đi cấy đồng sâu chưa về
-Bắt được con trắm con trê
-Cầm cổ lôi về cho cái ngủ ăn  |  Cái ngô, mày ngô cho lâu Mẹ mày đi cây đông sâu chưa về Bắt được con chấm con chê Cầm cổ lôi về cho cái ngụ anh.
-1.00  Khớp con ngựa ngựa ô  |  Khớp con ngựa ngựa ô.
-0.75  Ngựa ô anh khớp  |  Ngửa ô anh khớp.
-0.75  Khớp cái kiệu vàng  |  Khớp cái kiểu vàng.
-0.75  Anh tra khớp bạc  |  Anh cha khớp bạc
-0.75  Lục lạc đồng đen  |  Lục lạc đông đen
-0.75  Búp sen lá dặm  |  Búp sen lá rậm
-0.50  Dây cương nhuộm thắm  |  dây cương nhụm thâm
-0.60  Cán roi anh bịt vàng  |  Càng rơi anh bịt vàng.
-0.67  Anh đưa nàng  |  Anh đưa năng
-1.00  Anh đưa nàng về dinh  |  Anh đưa nàng về dinh.
-0.66  Khớp con ngựa ngựa ô
-Ngựa ô anh khớp
-Khớp cái kiệu vàng
-Anh tra khớp bạc
-Lục lạc đồng đen
-Búp sen lá dặm
-Dây cương nhuộm thắm
-Cán roi anh bịt vàng
-Anh đưa nàng
-Anh đưa nàng về dinh  |  Khớp con ngựa, ngựa ô anh khớp, khớp cay kiểu vang, anh cha khớp bạc, lục lạc đỏng đèn, bốc xèn la rằm, dây cương nhuộm thấm, can dòi anh bịt vàng, anh đưa nàng, anh đưa nàng về dinh.
-Lô 6 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-Lô 6 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-Lô 3 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-0.83  Con cò mà đi ăn đêm  |  Con có mà đi ăn đêm
-0.62  Đậu phải cành mềm lộn cổ xuống ao  |  Đậu phải canh mềm, lỗn cổ xuống áo.
-0.67  Ông ơi ông vớt tôi nao  |  Ông ơi, ông vỡt tôi nào
-Lô 3 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-0.62  Tôi có lòng nào ông hãy xáo măng  |  Tối có lòng nào, ông hãy sao mong?
-0.50  Có xáo thì xáo nước trong  |  Có sao thì sao nước trông
-0.75  Đừng xáo nước đục đau lòng cò con  |  Đừng sao nước đục, đau lòng cỏ con.
-Lô 1 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-0.67  Con cò mà đi ăn đêm
-Đậu phải cành mềm lộn cổ xuống ao
-Ông ơi ông vớt tôi nao
-Tôi có lòng nào ông hãy xáo măng
-Có xáo thì xáo nước trong
-Đừng xáo nước đục đau lòng cò con  |  Còn cờ mà đi ăn đen Đâu phải canh mềm lộn cổ xuống ao Ông ơi, ông vỡ tuổi nào Tôi có lòng nào ông hãy sao măng Có sau thì sau nước trong Đừng sau nước đục đau lòng cầu câu
-0.67  Ví dầu cầu ván đóng đinh  |  Ví dầu cầu dạng đông đinh
-0.38  Cầu tre lắt lẻo gập ghềnh khó đi  |  Cầu tre lắc lèo gặp gần khô đi.
-0.83  Khó đi mẹ dắt con đi  |  Khô đi! Mẹ dắt con đi!
-1.00  Con thi trường học, mẹ thi trường đời  |  Con thi trường học, mẹ thi trường đời.
-0.79  Ví dầu cầu ván đóng đinh
-Cầu tre lắt lẻo gập ghềnh khó đi
-Khó đi mẹ dắt con đi
-Con thi trường học, mẹ thi trường đời  |  Vì dầu cầu gian đóng đinh, cầu tre lắc léo gập gình khó đi, khó đi mẹ vắt con đi, con thi trường học mẹ thi trường đời.
+Lô 4 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 4 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
