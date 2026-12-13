@@ -1,64 +1,187 @@
-Lô 4 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 4 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 2 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 2 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 2 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 2 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Hát cùng Trâu Con (Bài 1–24): 181 câu · cần tạo 181 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
+Nạp VieNeu 3.8.7: 13.3 giây; backend=onnx
+  pnnbao-ump/VieNeu-TTS-v3-Turbo: bản đang có trên Hugging Face b5daee790bf7f94da74232259b4d8388dd2b80a7 · ghim b5daee790bf7f94da74232259b4d8388dd2b80a7
+  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano: bản đang có trên Hugging Face 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68 · ghim 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68
+  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX: bản đang có trên Hugging Face ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae · ghim ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae
+1/181 Ngọc Huyền 1.04s -18dB | Dung dăng dung dẻ
+2/181 Ngọc Huyền 1.05s -18dB | Dắt trẻ đi chơi
+3/181 Ngọc Huyền 1.01s -18dB | Đến cửa nhà trời
+4/181 Ngọc Huyền 0.92s -19dB | Lạy cậu lạy mợ
+5/181 Ngọc Huyền 1.05s -18dB | Cho cháu về quê
+6/181 Ngọc Huyền 0.89s -19dB | Cho dê đi học
+7/181 Ngọc Huyền 0.98s -19dB | Cho cóc ở nhà
+8/181 Ngọc Huyền 0.89s -18dB | Cho gà bới bếp
+9/181 Ngọc Huyền 1.04s -18dB | Xì xà xì xụp
+10/181 Ngọc Huyền 1.01s -18dB | Ngồi thụp xuống đây
+11/181 Ngọc Huyền 9.81s -18dB | Dung dăng dung dẻ, Dắt trẻ đi chơi, Đến cửa nhà trời, Lạy cậu lạy mợ, Cho cháu về quê, Cho
+12/181 Ngọc Huyền 1.07s -18dB | Chi chi chành chành
+13/181 Ngọc Huyền 0.94s -18dB | Cái đanh thổi lửa
+14/181 Ngọc Huyền 1.01s -18dB | Con ngựa chết trương
+15/181 Ngọc Huyền 1.00s -19dB | Ba vương ngũ đế
+16/181 Ngọc Huyền 1.03s -18dB | Chấp chế đi tìm
+17/181 Ngọc Huyền 0.79s -19dB | Ù à ù ập
+18/181 Ngọc Huyền 5.77s -18dB | Chi chi chành chành, Cái đanh thổi lửa, Con ngựa chết trương, Ba vương ngũ đế, Chấp chế đi
+19/181 Ngọc Huyền 0.96s -19dB | Kéo cưa lừa xẻ
+20/181 Ngọc Huyền 0.99s -18dB | Ông thợ nào khoẻ
+21/181 Ngọc Huyền 1.00s -18dB | Về ăn cơm vua
+22/181 Ngọc Huyền 1.00s -18dB | Ông thợ nào thua
+23/181 Ngọc Huyền 0.92s -18dB | Về bú tí mẹ
+24/181 Ngọc Huyền 4.47s -18dB | Kéo cưa lừa xẻ, Ông thợ nào khoẻ, Về ăn cơm vua, Ông thợ nào thua, Về bú tí mẹ
+25/181 Ngọc Huyền 0.99s -18dB | Nu na nu nống
+26/181 Ngọc Huyền 0.95s -19dB | Cái cống nằm trong
+27/181 Ngọc Huyền 0.92s -19dB | Cái ong nằm ngoài
+28/181 Ngọc Huyền 0.93s -19dB | Củ khoai chấm mật
+29/181 Ngọc Huyền 0.95s -19dB | Phật ngồi phật khóc
+30/181 Ngọc Huyền 1.03s -18dB | Con cóc nhảy ra
+31/181 Ngọc Huyền 0.92s -18dB | Con gà ú ụ
+32/181 Ngọc Huyền 1.02s -18dB | Nhà mụ thổi xôi
+33/181 Ngọc Huyền 1.00s -18dB | Nhà tôi nấu chè
+34/181 Ngọc Huyền 0.98s -19dB | Tay xoè chân rụt
+35/181 Ngọc Huyền 9.41s -18dB | Nu na nu nống, Cái cống nằm trong, Cái ong nằm ngoài, Củ khoai chấm mật, Phật ngồi phật kh
+36/181 Ngọc Huyền 0.79s -19dB | Tập tầm vông
+37/181 Ngọc Huyền 1.02s -19dB | Tay không tay có
+38/181 Ngọc Huyền 0.85s -19dB | Tập tầm vó
+39/181 Ngọc Huyền 0.93s -18dB | Tay có tay không
+40/181 Ngọc Huyền 0.83s -18dB | Tay nào có
+41/181 Ngọc Huyền 0.80s -18dB | Tay nào không?
+42/181 Ngọc Huyền 5.03s -18dB | Tập tầm vông, Tay không tay có, Tập tầm vó, Tay có tay không, Tay nào có, Tay nào không?
+43/181 Ngọc Huyền 1.02s -18dB | Rồng rắn lên mây
+44/181 Ngọc Huyền 0.85s -19dB | Có cây lúc lắc
+45/181 Ngọc Huyền 0.96s -18dB | Có nhà điểm binh
+46/181 Ngọc Huyền 0.95s -18dB | Hỏi thăm thầy thuốc
+47/181 Ngọc Huyền 0.99s -18dB | Có nhà hay không?
+48/181 Ngọc Huyền 4.91s -18dB | Rồng rắn lên mây, Có cây lúc lắc, Có nhà điểm binh, Hỏi thăm thầy thuốc, Có nhà hay không?
+49/181 Ngọc Huyền 0.93s -19dB | Thả đỉa ba ba
+50/181 Ngọc Huyền 0.98s -19dB | Chớ bắt đàn bà
+51/181 Ngọc Huyền 0.97s -19dB | Phải tội đàn ông
+52/181 Ngọc Huyền 0.99s -18dB | Cơm trắng như bông
+53/181 Ngọc Huyền 0.99s -19dB | Gạo tiền như nước
+54/181 Ngọc Huyền 1.02s -18dB | Đổ mắm đổ muối
+55/181 Ngọc Huyền 1.03s -18dB | Đổ chuối hạt tiêu
+56/181 Ngọc Huyền 0.99s -18dB | Đổ niêu nước chè
+57/181 Ngọc Huyền 0.99s -19dB | Đổ phải nhà nào
+58/181 Ngọc Huyền 0.98s -19dB | Nhà ấy phải chịu
+59/181 Ngọc Huyền 9.53s -18dB | Thả đỉa ba ba, Chớ bắt đàn bà, Phải tội đàn ông, Cơm trắng như bông, Gạo tiền như nước, Đổ
+60/181 Ngọc Huyền 0.84s -18dB | Lộn cầu vồng
+61/181 Ngọc Huyền 0.99s -19dB | Nước trong nước chảy
+62/181 Ngọc Huyền 0.88s -19dB | Có cô mười bảy
+63/181 Ngọc Huyền 1.02s -19dB | Có chị mười ba
+64/181 Ngọc Huyền 0.87s -19dB | Hai chị em ta
+65/181 Ngọc Huyền 0.98s -19dB | Ra lộn cầu vồng
+66/181 Ngọc Huyền 5.47s -18dB | Lộn cầu vồng, Nước trong nước chảy, Có cô mười bảy, Có chị mười ba, Hai chị em ta, Ra lộn 
+67/181 Ngọc Huyền 0.81s -19dB | Xỉa cá mè
+68/181 Ngọc Huyền 0.79s -19dB | Đè cá chép
+69/181 Ngọc Huyền 0.78s -19dB | Chân nào đẹp
+70/181 Ngọc Huyền 0.77s -19dB | Đi buôn men
+71/181 Ngọc Huyền 0.80s -19dB | Chân nào đen
+72/181 Ngọc Huyền 3.83s -18dB | Xỉa cá mè, Đè cá chép, Chân nào đẹp, Đi buôn men, Chân nào đen
+73/181 Ngọc Huyền 1.06s -18dB | Con vỏi con voi
+74/181 Ngọc Huyền 0.90s -18dB | Cái vòi đi trước
+75/181 Ngọc Huyền 1.18s -18dB | Hai chân trước đi trước
+76/181 Ngọc Huyền 1.13s -19dB | Hai chân sau đi sau
+77/181 Ngọc Huyền 1.47s -18dB | Còn cái đuôi thì đi sau rốt
+78/181 Ngọc Huyền 0.93s -18dB | Tôi xin kể nốt
+79/181 Ngọc Huyền 0.99s -18dB | Cái chuyện con voi
+80/181 Ngọc Huyền 7.91s -18dB | Con vỏi con voi, Cái vòi đi trước, Hai chân trước đi trước, Hai chân sau đi sau, Còn cái đ
+81/181 Ngọc Huyền 1.29s -18dB | Bà còng đi chợ trời mưa
+82/181 Ngọc Huyền 1.59s -18dB | Cái tôm cái tép đi đưa bà còng
+83/181 Ngọc Huyền 1.31s -18dB | Đưa bà đến quãng đường cong
+84/181 Ngọc Huyền 1.68s -18dB | Đưa bà vào tận ngõ trong nhà bà
+85/181 Ngọc Huyền 1.38s -18dB | Tiền bà trong túi rơi ra
+86/181 Ngọc Huyền 1.69s -18dB | Tép tôm nhặt được trả bà mua rau
+87/181 Ngọc Huyền 9.25s -18dB | Bà còng đi chợ trời mưa, Cái tôm cái tép đi đưa bà còng, Đưa bà đến quãng đường cong, Đưa 
+88/181 Ngọc Huyền 1.38s -18dB | Con mèo mà trèo cây cau
+89/181 Ngọc Huyền 1.74s -18dB | Hỏi thăm chú chuột đi đâu vắng nhà
+90/181 Ngọc Huyền 1.35s -18dB | Chú chuột đi chợ đường xa
+91/181 Ngọc Huyền 1.73s -18dB | Mua mắm mua muối giỗ cha chú mèo
+92/181 Ngọc Huyền 6.45s -18dB | Con mèo mà trèo cây cau, Hỏi thăm chú chuột đi đâu vắng nhà, Chú chuột đi chợ đường xa, Mu
+93/181 Ngọc Huyền 1.30s -18dB | Lúa ngô là cô đậu nành
+94/181 Ngọc Huyền 1.31s -18dB | Đậu nành là anh dưa chuột
+95/181 Ngọc Huyền 1.44s -18dB | Dưa chuột là ruột dưa gang
+96/181 Ngọc Huyền 1.39s -18dB | Dưa gang là nàng dưa hấu
+97/181 Ngọc Huyền 1.35s -18dB | Dưa hấu là cậu lúa ngô
+98/181 Ngọc Huyền 1.35s -18dB | Lúa ngô là cô đậu nành
+99/181 Ngọc Huyền 7.91s -18dB | Lúa ngô là cô đậu nành, Đậu nành là anh dưa chuột, Dưa chuột là ruột dưa gang, Dưa gang là
+100/181 Ngọc Huyền 1.03s -18dB | Ông giẳng ông giăng
+101/181 Ngọc Huyền 1.01s -18dB | Xuống chơi với tôi
+102/181 Ngọc Huyền 0.87s -19dB | Có bầu có bạn
+103/181 Ngọc Huyền 1.05s -18dB | Có ván cơm xôi
+104/181 Ngọc Huyền 0.94s -18dB | Có nồi cơm nếp
+105/181 Ngọc Huyền 1.02s -20dB | Có nệp bánh chưng
+106/181 Ngọc Huyền 5.96s -18dB | Ông giẳng ông giăng, Xuống chơi với tôi, Có bầu có bạn, Có ván cơm xôi, Có nồi cơm nếp, Có
+107/181 Ngọc Huyền 1.01s -18dB | Hay chạy lon xon
+108/181 Ngọc Huyền 0.90s -18dB | Là gà mới nở
+109/181 Ngọc Huyền 0.94s -18dB | Vừa đi vừa nhảy
+110/181 Ngọc Huyền 0.99s -18dB | Là em sáo xinh
+111/181 Ngọc Huyền 0.97s -19dB | Hay nói linh tinh
+112/181 Ngọc Huyền 0.98s -19dB | Là con liếu điếu
+113/181 Ngọc Huyền 0.99s -18dB | Hay nghịch hay tếu
+114/181 Ngọc Huyền 1.02s -18dB | Là cậu chìa vôi
+115/181 Ngọc Huyền 0.94s -19dB | Hay chao đớp mồi
+116/181 Ngọc Huyền 1.01s -19dB | Là chim chèo bẻo
+117/181 Ngọc Huyền 0.97s -18dB | Tính hay mách lẻo
+118/181 Ngọc Huyền 0.99s -18dB | Thím khách trước nhà
+119/181 Ngọc Huyền 0.92s -19dB | Hay nhặt lân la
+120/181 Ngọc Huyền 1.01s -18dB | Là bà chim sẻ
+121/181 Ngọc Huyền 0.99s -18dB | Có tình có nghĩa
+122/181 Ngọc Huyền 1.06s -18dB | Là mẹ chim sâu
+123/181 Ngọc Huyền 15.31s -18dB | Hay chạy lon xon, Là gà mới nở, Vừa đi vừa nhảy, Là em sáo xinh, Hay nói linh tinh, Là con
+124/181 Ngọc Huyền 1.36s -18dB | Con kiến mà leo cành đa
+125/181 Ngọc Huyền 2.13s -18dB | Leo phải cành cụt, leo ra leo vào
+126/181 Ngọc Huyền 1.35s -18dB | Con kiến mà leo cành đào
+127/181 Ngọc Huyền 2.08s -18dB | Leo phải cành cụt, leo vào leo ra
+128/181 Ngọc Huyền 6.81s -18dB | Con kiến mà leo cành đa, Leo phải cành cụt, leo ra leo vào, Con kiến mà leo cành đào, Leo 
+129/181 Ngọc Huyền 1.59s -18dB | Bắc kim thang cà lang bí rợ
+130/181 Ngọc Huyền 1.50s -18dB | Cột qua kèo là kèo qua cột
+131/181 Ngọc Huyền 1.55s -18dB | Chú bán dầu qua cầu mà té
+132/181 Ngọc Huyền 1.53s -18dB | Chú bán ếch ở lại làm chi
+133/181 Ngọc Huyền 1.58s -18dB | Con le le đánh trống thổi kèn
+134/181 Ngọc Huyền 1.88s -18dB | Con bìm bịp thổi tò tí te tò te
+135/181 Ngọc Huyền 9.86s -18dB | Bắc kim thang cà lang bí rợ, Cột qua kèo là kèo qua cột, Chú bán dầu qua cầu mà té, Chú bá
+136/181 Ngọc Huyền 1.35s -18dB | Ru em em ngủ cho muồi
+137/181 Ngọc Huyền 1.75s -18dB | Để mẹ đi chợ mua vôi ăn trầu
+138/181 Ngọc Huyền 1.42s -18dB | Mua vôi chợ Quán chợ Cầu
+139/181 Ngọc Huyền 1.84s -18dB | Mua cau Nam Phổ mua trầu chợ Dinh
+140/181 Ngọc Huyền 6.23s -18dB | Ru em em ngủ cho muồi, Để mẹ đi chợ mua vôi ăn trầu, Mua vôi chợ Quán chợ Cầu, Mua cau Nam
+141/181 Ngọc Huyền 1.41s -18dB | Tình bằng có cái trống cơm
+142/181 Ngọc Huyền 2.27s -18dB | Khen ai khéo vỗ, ố mấy bông mà nên bông
+143/181 Ngọc Huyền 1.29s -18dB | Một bầy tang tình con nhện
+144/181 Ngọc Huyền 1.97s -18dB | Ố mấy giăng tơ, ố mấy giăng tơ
+145/181 Ngọc Huyền 1.57s -18dB | Một bầy tang tình con nhện ơi
+146/181 Ngọc Huyền 1.34s -18dB | Nó ra ố mấy đường tơ
+147/181 Ngọc Huyền 9.82s -18dB | Tình bằng có cái trống cơm, Khen ai khéo vỗ, ố mấy bông mà nên bông, Một bầy tang tình con
+148/181 Ngọc Huyền 1.69s -18dB | Con cò cò bay lả lả bay la
+149/181 Ngọc Huyền 2.03s -18dB | Bay qua cửa phủ, bay về Đồng Đăng
+150/181 Ngọc Huyền 1.67s -18dB | Tình tính tang, tang tính tình
+151/181 Ngọc Huyền 1.33s -18dB | Dặn rằng, ơ người ơi
+152/181 Ngọc Huyền 1.21s -18dB | Người có nhớ ta chăng?
+153/181 Ngọc Huyền 7.46s -18dB | Con cò cò bay lả lả bay la, Bay qua cửa phủ, bay về Đồng Đăng, Tình tính tang, tang tính t
+154/181 Ngọc Huyền 1.23s -18dB | Cái ngủ mày ngủ cho lâu
+155/181 Ngọc Huyền 1.77s -18dB | Mẹ mày đi cấy đồng sâu chưa về
+156/181 Ngọc Huyền 1.47s -18dB | Bắt được con trắm con trê
+157/181 Ngọc Huyền 1.66s -18dB | Cầm cổ lôi về cho cái ngủ ăn
+158/181 Ngọc Huyền 6.34s -18dB | Cái ngủ mày ngủ cho lâu, Mẹ mày đi cấy đồng sâu chưa về, Bắt được con trắm con trê, Cầm cổ
+159/181 Ngọc Huyền 1.13s -18dB | Khớp con ngựa ngựa ô
+160/181 Ngọc Huyền 0.93s -18dB | Ngựa ô anh khớp
+161/181 Ngọc Huyền 1.02s -19dB | Khớp cái kiệu vàng
+162/181 Ngọc Huyền 0.91s -18dB | Anh tra khớp bạc
+163/181 Ngọc Huyền 1.03s -18dB | Lục lạc đồng đen
+164/181 Ngọc Huyền 0.99s -19dB | Búp sen lá dặm
+165/181 Ngọc Huyền 1.15s -18dB | Dây cương nhuộm thắm
+166/181 Ngọc Huyền 1.21s -18dB | Cán roi anh bịt vàng
+167/181 Ngọc Huyền 0.73s -19dB | Anh đưa nàng
+168/181 Ngọc Huyền 1.16s -18dB | Anh đưa nàng về dinh
+169/181 Ngọc Huyền 10.14s -18dB | Khớp con ngựa ngựa ô, Ngựa ô anh khớp, Khớp cái kiệu vàng, Anh tra khớp bạc, Lục lạc đồng 
+170/181 Ngọc Huyền 1.23s -18dB | Con cò mà đi ăn đêm
+171/181 Ngọc Huyền 1.75s -18dB | Đậu phải cành mềm lộn cổ xuống ao
+172/181 Ngọc Huyền 1.24s -18dB | Ông ơi ông vớt tôi nao
+173/181 Ngọc Huyền 1.64s -18dB | Tôi có lòng nào ông hãy xáo măng
+174/181 Ngọc Huyền 1.47s -18dB | Có xáo thì xáo nước trong
+175/181 Ngọc Huyền 1.80s -18dB | Đừng xáo nước đục đau lòng cò con
+176/181 Ngọc Huyền 9.51s -18dB | Con cò mà đi ăn đêm, Đậu phải cành mềm lộn cổ xuống ao, Ông ơi ông vớt tôi nao, Tôi có lòn
+177/181 Ngọc Huyền 1.34s -18dB | Ví dầu cầu ván đóng đinh
+178/181 Ngọc Huyền 1.81s -18dB | Cầu tre lắt lẻo gập ghềnh khó đi
+179/181 Ngọc Huyền 1.37s -18dB | Khó đi mẹ dắt con đi
+180/181 Ngọc Huyền 2.01s -18dB | Con thi trường học, mẹ thi trường đời
+181/181 Ngọc Huyền 6.39s -18dB | Ví dầu cầu ván đóng đinh, Cầu tre lắt lẻo gập ghềnh khó đi, Khó đi mẹ dắt con đi, Con thi 
+Lần này: Hải Đăng 0, Ngọc Huyền 181.

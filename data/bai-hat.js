@@ -1158,7 +1158,7 @@ window.HAT_CA = {
       diBan: "Bản phổ biến; có nơi đọc cặp câu cành đào trước, cặp câu cành đa sau, hoặc đổi chỗ “leo ra leo vào” và “leo vào leo ra”. Có nơi đọc thêm các cặp câu khác cùng khuôn.",
       troChoi: "Kiến leo cành",
       tempo: { cham: 72, vua: 96 },
-      amThanh: false,
+      amThanh: true,
       loi: [
         "Con kiến mà leo cành đa",
         "Leo phải cành cụt, leo ra leo vào",
