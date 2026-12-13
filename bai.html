@@ -335,8 +335,8 @@
     var nguon = dich(b.nguon, E.nguon[b.nguon]) + ". " + dich(b.diBan || "", EB.diBan);
     var giong = b.amThanh
       ? (p.id === "baihat"
-        ? T(" Trâu Con hát lời bằng giọng AI để các bạn tập theo; bản hát của thầy cô đang được thu.", " Trâu Con sings the words with an AI voice so you can practise; the teachers' recording is on its way.")
-        : T(" Trâu Con đọc bằng giọng AI.", " Trâu Con reads with an AI voice."))
+        ? T(" Lời bài đọc bằng giọng AI để các bạn tập theo; bản hát của thầy cô đang được thu.", " The words are read with an AI voice so you can practise; the teachers' recording is on its way.")
+        : T(" Lời bài đọc bằng giọng AI.", " The words are read with an AI voice."))
       : T(" Giọng đọc của trường sẽ được thêm sau; hiện nút Nghe tạm dùng giọng đọc của máy.", " The school's reading voice will be added later; for now the Listen button uses the device's voice.") +
         (p.id === "baihat" ? T(" Bài hát cần giọng hát thật; giọng máy chỉ đọc lời.", " This song needs a real singing voice; the device voice only reads the words.") : "");
     t.appendChild(tao("p", "hc-nho-chu", nguon + giong));

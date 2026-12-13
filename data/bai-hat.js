@@ -22,7 +22,7 @@
      "du-kien"      → bài chưa soạn ("Sắp có").
 
    amThanh: false → nút Nghe đọc tạm bằng giọng máy qua bộ mẫu (TTV.phat, quy tắc 7).
-   amThanh: true  → phát tệp audio/<ma>/ (giọng AI Kore của robot giong-ai/, hoặc bản thu người thật đặt đè lên);
+   amThanh: true  → phát tệp audio/<ma>/ (giọng tạm VieNeu-TTS Ngọc Huyền của robot giong-ai/ từ 13-12-2026, hoặc bản thu người thật đặt đè lên);
    trang ghi rõ "giọng AI" dưới bài (bai.html). Xem AM-THANH.md.
 
    goiY (gợi ý cho cha mẹ & thầy cô theo bước; bản dịch ở data/bai-hat-en.js): từ 07-12-2026 (CVCEC) không hiện trong bài nữa,
@@ -1158,7 +1158,7 @@ window.HAT_CA = {
       diBan: "Bản phổ biến; có nơi đọc cặp câu cành đào trước, cặp câu cành đa sau, hoặc đổi chỗ “leo ra leo vào” và “leo vào leo ra”. Có nơi đọc thêm các cặp câu khác cùng khuôn.",
       troChoi: "Kiến leo cành",
       tempo: { cham: 72, vua: 96 },
-      amThanh: false,
+      amThanh: true,
       loi: [
         "Con kiến mà leo cành đa",
         "Leo phải cành cụt, leo ra leo vào",
