@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bật amThanh: true trong data/bai-hat.js cho bài đã có ĐỦ tệp (ca-bai.mp3 và mọi cau-NN.mp3) trong audio/<ma-bai>/.
-Robot giọng đọc AI (tools/giong_ai.py) chạy tệp này sau mỗi lô. Bài chưa đủ tệp thì giữ nguyên."""
+Robot giọng đọc VieNeu-TTS (tools/giong_vieneu.py) chạy tệp này sau mỗi lần lưu. Bài chưa đủ tệp thì giữ nguyên."""
 import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 p = ROOT / 'data/bai-hat.js'
