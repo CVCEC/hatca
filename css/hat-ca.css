@@ -458,6 +458,24 @@ main.hc-bai { padding: 0 14px 32px; }
 
 .hc-sk + .hc-chinh .hc-khung > :first-child { margin-top: 18px; }
 
+/* Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026): header có data-ttv-banner="hat-ca", bộ mẫu chèn
+   img.ttv-banner-anh và lớp ttv-co-banner. Ảnh ở trên, tên góc + phụ đề + nút nằm trên thẻ trắng đè nhẹ
+   mép dưới ảnh; sân khấu SVG và ảnh Trâu Con nhỏ ẩn đi (vẫn hiện nếu ảnh không tải được). */
+.hc-sk.ttv-co-banner { display: flex; flex-direction: column; padding: 0 0 4px; background: var(--ttv-nen); }
+.hc-sk.ttv-co-banner > .ttv-banner-anh { order: 0; }
+.hc-sk.ttv-co-banner .hc-sk-canh, .hc-sk.ttv-co-banner .hc-sk-tram { display: none; }
+.hc-sk.ttv-co-banner > .hc-sk-trong {
+  order: 1; box-sizing: border-box; width: auto; min-width: min(420px, calc(100% - 32px)); max-width: min(760px, calc(100% - 32px));
+  margin: -40px auto 0; padding: 18px 28px 20px; background: var(--ttv-the); border-radius: var(--ttv-bo-goc);
+  box-shadow: 0 6px 18px rgba(0, 48, 96, .12);
+}
+.hc-sk.ttv-co-banner h1, .hc-sk.ttv-co-banner .hc-phu { text-shadow: none; }
+.hc-sk.ttv-co-banner .hc-nut-hang { margin-top: 16px; }
+@media (max-width: 640px) {
+  .hc-sk.ttv-co-banner { padding: 0; }
+  .hc-sk.ttv-co-banner > .hc-sk-trong { width: calc(100% - 32px); margin-top: -20px; padding: 12px 16px 14px; border-radius: 18px; }
+}
+
 /* Lối tắt 4 khu */
 .hc-di-khu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .hc-di { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 12px 6px 6px; border-radius: 20px; text-decoration: none;
