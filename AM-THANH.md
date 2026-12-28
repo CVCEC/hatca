@@ -3,7 +3,7 @@
 Từ 13-12-2026 (CVCEC duyệt) cả 24 bài dùng tệp giọng tạm **VieNeu-TTS** (giọng nữ Ngọc Huyền đọc lời bài, giọng miền Bắc) do robot `giong-ai/` tạo, thay giọng AI Kore (Google Gemini) cũ; tạm dùng tới khi có giọng người thu. Các bài đặt `amThanh: true`. Trang ghi rõ “giọng AI” dưới mỗi bài. Nút 🔊 đi qua bộ mẫu (`TTV.phat({ tep, chu })`, quy tắc 7); tệp lỗi thì bộ mẫu tự đọc bằng giọng máy. Trang không gọi speechSynthesis trực tiếp.
 Thay bằng bản thu người thật: chép tệp đúng tên dưới đây vào `audio/<ma-bai>/` (đè tệp AI) và xoá dòng của tệp trong `giong-ai/vieneu.tsv` (hoặc ghi vào `giong-ai/bo.txt`); robot không ghi đè tệp mà sổ chưa ghi. Phần 3 (dân ca, hát ru) vẫn cần bản hát của thầy cô.
 
-Tổng cộng: **181 tệp** cho 24 bài.
+Tổng cộng: **182 tệp** cho 24 bài.
 
 Tệp này sinh từ dữ liệu bằng `node tools/tao-am-thanh.js`; sửa lời bài thì chạy lại.
 
@@ -128,7 +128,7 @@ Tệp này sinh từ dữ liệu bằng `node tools/tao-am-thanh.js`; sửa lờ
 | cau-05.mp3 | Hai chị em ta |
 | cau-06.mp3 | Ra lộn cầu vồng |
 
-### Bài 9 – Xỉa cá mè (`audio/xia-ca-me/`): 6 tệp
+### Bài 9 – Xỉa cá mè (`audio/xia-ca-me/`): 7 tệp
 
 | Tệp | Lời |
 |---|---|
@@ -138,6 +138,7 @@ Tệp này sinh từ dữ liệu bằng `node tools/tao-am-thanh.js`; sửa lờ
 | cau-03.mp3 | Chân nào đẹp |
 | cau-04.mp3 | Đi buôn men |
 | cau-05.mp3 | Chân nào đen |
+| cau-06.mp3 | Ở nhà nấu bếp |
 
 ### Bài 10 – Con vỏi con voi (`audio/con-voi-con-voi/`): 8 tệp
 

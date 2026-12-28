@@ -58,7 +58,7 @@ Sao: 3 khi đạt từ 90%, 2 khi từ 60%, còn lại 1. Thẻ từ, Che dần 
 | 6 | rong-ran-len-may | Rồng rắn lên mây | |
 | 7 | tha-dia-ba-ba | Thả đỉa ba ba | |
 | 8 | lon-cau-vong | Lộn cầu vồng | |
-| 9 | xia-ca-me | Xỉa cá mè | 5 câu đầu |
+| 9 | xia-ca-me | Xỉa cá mè | 6 câu (thêm “Ở nhà nấu bếp” 28-12-2026) |
 | 10 | con-voi-con-voi | Con vỏi con voi | |
 | 11 | ba-cong-di-cho | Bà còng đi chợ trời mưa | |
 | 12 | ong-giang-ong-giang | Ông giẳng ông giăng | 6 câu đầu |
@@ -93,7 +93,7 @@ Những chỗ từng ngờ (lời soạn theo trí nhớ về bản phổ biến
 - **Chi chi chành chành**: “Chấp chế đi tìm” (có nơi “Bắt dế”, “Cấp kế”); có nơi đọc thêm “Đóng sập cửa vào”.
 - **Rồng rắn lên mây**: “Có cây lúc lắc”, “Có nhà điểm binh” (dị bản “núc nắc”, “hiển binh”); lời hỏi đáp “xin khúc đầu, khúc giữa, khúc đuôi” chỉ tả chung.
 - **Thả đỉa ba ba**: câu cuối “Nhà ấy phải chịu” hay “Nhà nấy phải chịu”.
-- **Xỉa cá mè**: phần sau “Chân nào đen” không chắc nên dừng ở 5 câu.
+- **Xỉa cá mè**: từ 28-12-2026 (chị Trang báo bài thiếu) thêm câu kết “Ở nhà nấu bếp” theo bản 6 câu phổ biến.
 - **Ông giẳng ông giăng**: lấy 6 câu đầu; nghĩa của “nệp” (giải là “một dãy, một chồng bánh”) cần soát.
 - **Vè chim**: “Thím khách trước nhà”, và tên tiếng Anh của liếu điếu.
 - **Con kiến mà leo cành đa** (Bài 16, thay bài cũ từ 03-12-2026): thứ tự hai cặp câu (cành đa / cành đào) và “leo ra leo vào” / “leo vào leo ra”. Giọng AI đang chờ robot tạo lại theo lời mới.

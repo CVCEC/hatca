@@ -641,20 +641,21 @@ window.HAT_CA = {
       ten: "Xỉa cá mè",
       en: "Who is “it”?",
       nguon: "Đồng dao dân gian Việt Nam",
-      diBan: "Bản phổ biến; nhiều nơi đọc tiếp thêm vài câu sau “Chân nào đen”, mỗi nơi một khác. Góc học dùng 5 câu đầu quen thuộc nhất.",
+      diBan: "Bản phổ biến 6 câu, kết bằng “Ở nhà nấu bếp” (bổ sung 28-12-2026). Có nơi đọc tiếp khác sau “Chân nào đen” (làm chó, làm mèo…), mỗi nơi một khác; có bản đổi “chân” thành “tay”.",
       troChoi: "Chọn người",
       tempo: { cham: 76, vua: 100 },
-      amThanh: true,
+      amThanh: false,
       loi: [
         "Xỉa cá mè",
         "Đè cá chép",
         "Chân nào đẹp",
         "Đi buôn men",
-        "Chân nào đen"
+        "Chân nào đen",
+        "Ở nhà nấu bếp"
       ],
       gioiThieu: {
-        vi: "Đây là bài đồng dao ngắn dùng để chọn người. Các bạn ngồi thành hàng, duỗi chân ra. Một bạn vừa đọc vừa chạm vào từng bàn chân, mỗi tiếng một chân. Tiếng “đen” cuối bài trúng chân nào thì chân đó rút về. Chơi tới khi còn lại một chân: bạn có chân ấy làm “cái” trong trò chơi tiếp theo. Cá mè, cá chép là hai loài cá quen thuộc ở ao làng Việt Nam.",
-        en: "A short counting-out chant. Children sit in a row with legs out. One child chants and taps each foot, one per syllable. The foot tapped on the last word “đen” is pulled in. When only one foot is left, its owner is “it” for the next game. Silver carp (cá mè) and common carp (cá chép) are fish found in Vietnamese village ponds."
+        vi: "Đây là bài đồng dao ngắn dùng để chọn người. Các bạn ngồi thành hàng, duỗi chân ra. Một bạn vừa đọc vừa chạm vào từng bàn chân, mỗi tiếng một chân. Tiếng “bếp” cuối bài trúng chân nào thì chân đó rút về. Chơi tới khi còn lại một chân: bạn có chân ấy làm “cái” trong trò chơi tiếp theo. Cá mè, cá chép là hai loài cá quen thuộc ở ao làng Việt Nam.",
+        en: "A short counting-out chant. Children sit in a row with legs out. One child chants and taps each foot, one per syllable. The foot tapped on the last word “bếp” is pulled in. When only one foot is left, its owner is “it” for the next game. Silver carp (cá mè) and common carp (cá chép) are fish found in Vietnamese village ponds."
       },
       tuKho: [
         { tu: "xỉa", hinh: "👉", nghia: "chọc, chỉ nhanh vào", en: "to poke, to point quickly" },
@@ -662,21 +663,22 @@ window.HAT_CA = {
         { tu: "đè", hinh: "✋", nghia: "ấn, đặt lên trên", en: "to press down on" },
         { tu: "cá chép", hinh: "🎏", nghia: "loài cá ao quen thuộc, vảy vàng hoặc đỏ; ngày Ông Công ông Táo người ta thả cá chép", en: "common carp; families release carp on Kitchen Gods' Day" },
         { tu: "buôn", hinh: "🧺", nghia: "mua hàng về rồi bán lại", en: "to trade, to buy and sell" },
-        { tu: "men", hinh: "🫙", nghia: "chất làm cho bột nở, làm cơm lên men", en: "yeast, which makes dough rise or rice ferment" }
+        { tu: "men", hinh: "🫙", nghia: "chất làm cho bột nở, làm cơm lên men", en: "yeast, which makes dough rise or rice ferment" },
+        { tu: "nấu bếp", hinh: "🍳", nghia: "nấu cơm, làm thức ăn trong bếp", en: "to cook in the kitchen" }
       ],
       cauHoi: [
         { hoi: "Bài nói tên hai loài cá nào?", en: "Which two fish are named?",
           chon: [{ chu: "Cá mè, cá chép", hinh: "🐟" }, { chu: "Cá voi, cá mập", hinh: "🐋" }, { chu: "Cá heo, cá vàng", hinh: "🐬" }], dung: 0 },
         { hoi: "Chân nào đi buôn men?", en: "Which foot goes off to trade yeast?",
           chon: [{ chu: "Chân nào đẹp", hinh: "✨" }, { chu: "Chân nào đen", hinh: "🖤" }, { chu: "Chân nào to", hinh: "🦶" }], dung: 0 },
+        { hoi: "Chân nào ở nhà nấu bếp?", en: "Which foot stays home to cook?",
+          chon: [{ chu: "Chân nào đen", hinh: "🖤" }, { chu: "Chân nào đẹp", hinh: "✨" }, { chu: "Chân nào nhỏ", hinh: "🦶" }], dung: 0 },
         { hoi: "Bài này dùng để làm gì?", en: "What is this chant used for?",
           chon: [{ chu: "Chọn người làm “cái”", hinh: "👉" }, { chu: "Ru em ngủ", hinh: "😴" }, { chu: "Đếm tiền", hinh: "💰" }], dung: 0 },
         { hoi: "“Buôn” nghĩa là gì?", en: "What does “buôn” mean?",
-          chon: [{ chu: "Mua về rồi bán lại", hinh: "🧺" }, { chu: "Ngủ trưa", hinh: "😴" }, { chu: "Bơi dưới nước", hinh: "🏊" }], dung: 0 },
-        { hoi: "Cá mè, cá chép sống ở đâu?", en: "Where do these fish live?",
-          chon: [{ chu: "Ở ao, hồ", hinh: "🏞️" }, { chu: "Trên cây", hinh: "🌳" }, { chu: "Trong hang đá", hinh: "🪨" }], dung: 0 }
+          chon: [{ chu: "Mua về rồi bán lại", hinh: "🧺" }, { chu: "Ngủ trưa", hinh: "😴" }, { chu: "Bơi dưới nước", hinh: "🏊" }], dung: 0 }
       ],
-      dienTu: [[0, "mè"], [1, "Đè"], [1, "chép"], [2, "đẹp"], [3, "men"], [4, "đen"]],
+      dienTu: [[0, "mè"], [1, "Đè"], [1, "chép"], [2, "đẹp"], [3, "men"], [4, "đen"], [5, "bếp"]],
       nhieu: ["rô", "trê", "bán", "xanh", "tay"],
       vanCap: [["mè", "đè"], ["chép", "đẹp"], ["men", "đen"], ["cá", "lá"], ["chân", "sân"]],
       cungChoi: {
@@ -686,10 +688,10 @@ window.HAT_CA = {
         buoc: [
           { hinh: "🧑‍🤝‍🧑", chu: "Các bạn ngồi thành hàng, duỗi thẳng hai chân ra trước." },
           { hinh: "👉", chu: "Một bạn vừa đọc vừa xỉa nhẹ vào từng bàn chân, mỗi tiếng một chân." },
-          { hinh: "🦶", chu: "Tiếng “đen” trúng chân nào thì chân ấy rút lại." },
+          { hinh: "🦶", chu: "Tiếng “bếp” trúng chân nào thì chân ấy rút lại." },
           { hinh: "🎯", chu: "Đọc tiếp từ chân kế bên, đến khi còn một chân. Bạn có chân cuối cùng làm “cái” cho trò chơi sau (bịt mắt bắt dê, trốn tìm…)." }
         ],
-        en: "Sit in a row with legs stretched out. One child chants and taps each foot gently, one per syllable. The foot tapped on “đen” is pulled in. Keep going from the next foot until only one is left. That child is “it” for the next game, such as blind man's buff or hide-and-seek.",
+        en: "Sit in a row with legs stretched out. One child chants and taps each foot gently, one per syllable. The foot tapped on “bếp” is pulled in. Keep going from the next foot until only one is left. That child is “it” for the next game, such as blind man's buff or hide-and-seek.",
         anToan: "Xỉa nhẹ bằng đầu ngón tay; không chọc vào mắt, vào mặt bạn."
       },
       thuThach: [

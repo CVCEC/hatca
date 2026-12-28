@@ -148,7 +148,7 @@ window.HAT_CA_EN = {
       cho: "Sitting in a row on a mat, a rug or a step",
       anToan: "Point gently with a fingertip; never poke eyes or faces.",
       thuThach: ["Say the whole chant by heart for your grandparents or parents", "Use “Xỉa cá mè” to choose who is “it” in hide-and-seek", "Look at pictures with your parents, or go to the market to find carp (cá chép, cá mè)"],
-      diBan: "Common version; many places add a few lines after “Chân nào đen”, different in each place. This corner uses the 5 best-known lines.",
+      diBan: "The common 6-line version, ending with “Ở nhà nấu bếp” (stay home and cook; added 28-12-2026). Some places continue differently after “Chân nào đen” (be the dog, be the cat…); one version uses “tay” (hand) instead of “chân” (foot).",
       goiY: {
         nghe: "Only 3 syllables per line, a quick beat, great for beginners. Watch the heavy tone in “đẹp” and the rising tone in “chép”.",
         hieu: "Tell learners about carp on the Kitchen Gods day (the 23rd of the last lunar month): many families release carp into rivers and lakes.",
