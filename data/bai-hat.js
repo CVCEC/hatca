@@ -644,7 +644,7 @@ window.HAT_CA = {
       diBan: "Bản phổ biến 6 câu, kết bằng “Ở nhà nấu bếp” (bổ sung 28-12-2026). Có nơi đọc tiếp khác sau “Chân nào đen” (làm chó, làm mèo…), mỗi nơi một khác; có bản đổi “chân” thành “tay”.",
       troChoi: "Chọn người",
       tempo: { cham: 76, vua: 100 },
-      amThanh: false,
+      amThanh: true,
       loi: [
         "Xỉa cá mè",
         "Đè cá chép",

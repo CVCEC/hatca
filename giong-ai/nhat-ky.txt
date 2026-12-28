@@ -1,2 +1,8 @@
-Hát cùng Trâu Con (Bài 1–24): 181 câu · cần tạo 0 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
-Không còn câu nào cần tạo.
+Hát cùng Trâu Con (Bài 1–24): 182 câu · cần tạo 2 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
+Nạp VieNeu 3.8.7: 14.6 giây; backend=onnx
+  pnnbao-ump/VieNeu-TTS-v3-Turbo: bản đang có trên Hugging Face b5daee790bf7f94da74232259b4d8388dd2b80a7 · ghim b5daee790bf7f94da74232259b4d8388dd2b80a7
+  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano: bản đang có trên Hugging Face 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68 · ghim 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68
+  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX: bản đang có trên Hugging Face ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae · ghim ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae
+1/2 Ngọc Huyền 0.92s -18dB | Ở nhà nấu bếp
+2/2 Ngọc Huyền 4.61s -18dB | Xỉa cá mè, Đè cá chép, Chân nào đẹp, Đi buôn men, Chân nào đen, Ở nhà nấu bếp
+Lần này: Hải Đăng 0, Ngọc Huyền 2.
