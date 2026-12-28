@@ -1376,7 +1376,7 @@ window.HAT_CA = {
       diBan: "Lời theo bản phổ biến (đối chiếu lại 28-12-2026). Khi hát, các câu “Ố mấy bông mà nên bông”, “Một đàn tang tình con xít”, “Đôi con mắt ố mấy lim dim”, “Duyên nợ khách tang bồng” thường hát lặp hai lần; tiếng đệm (tình bằng, tang tình, ố mấy…) mỗi bản hát một khác.",
       troChoi: "Gõ trống theo nhịp",
       tempo: { cham: 66, vua: 84 },
-      amThanh: false,
+      amThanh: true,
       loi: [
         "Tình bằng có cái trống cơm",
         "Khen ai khéo vỗ, ố mấy bông mà nên bông",
