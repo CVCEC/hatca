@@ -17,3 +17,4 @@ audio/ve-chim/ca-bai.mp3
 audio/ve-loai-vat/ca-bai.mp3
 audio/ve-trai-cay/ca-bai.mp3
 audio/xia-ca-me/ca-bai.mp3
+audio/trong-com/ca-bai.mp3
