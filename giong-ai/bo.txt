@@ -1,7 +1,13 @@
 audio/ba-cong-di-cho/ca-bai.mp3
 audio/bac-kim-thang/ca-bai.mp3
+audio/chi-chi-chanh-chanh/ca-bai.mp3
 audio/co-la/ca-bai.mp3
 audio/con-voi-con-voi/ca-bai.mp3
+audio/dung-dang-dung-de/ca-bai.mp3
+audio/keo-cua-lua-xe/ca-bai.mp3
+audio/lon-cau-vong/ca-bai.mp3
+audio/ly-ngua-o/ca-bai.mp3
+audio/nu-na-nu-nong/ca-bai.mp3
 audio/ong-giang-ong-giang/ca-bai.mp3
 audio/rong-ran-len-may/ca-bai.mp3
 audio/tap-tam-vong/ca-bai.mp3
@@ -10,3 +16,4 @@ audio/ve-ca/ca-bai.mp3
 audio/ve-chim/ca-bai.mp3
 audio/ve-loai-vat/ca-bai.mp3
 audio/ve-trai-cay/ca-bai.mp3
+audio/xia-ca-me/ca-bai.mp3
