@@ -3,7 +3,7 @@
 Từ 13-12-2026 (CVCEC duyệt) cả 24 bài dùng tệp giọng tạm **VieNeu-TTS** (giọng nữ Ngọc Huyền đọc lời bài, giọng miền Bắc) do robot `giong-ai/` tạo, thay giọng AI Kore (Google Gemini) cũ; tạm dùng tới khi có giọng người thu. Các bài đặt `amThanh: true`. Trang ghi rõ “giọng AI” dưới mỗi bài. Nút 🔊 đi qua bộ mẫu (`TTV.phat({ tep, chu })`, quy tắc 7); tệp lỗi thì bộ mẫu tự đọc bằng giọng máy. Trang không gọi speechSynthesis trực tiếp.
 Thay bằng bản thu người thật: chép tệp đúng tên dưới đây vào `audio/<ma-bai>/` (đè tệp AI) và xoá dòng của tệp trong `giong-ai/vieneu.tsv` (hoặc ghi vào `giong-ai/bo.txt`); robot không ghi đè tệp mà sổ chưa ghi. Phần 3 (dân ca, hát ru) vẫn cần bản hát của thầy cô.
 
-Tổng cộng: **182 tệp** cho 24 bài.
+Tổng cộng: **186 tệp** cho 24 bài.
 
 Tệp này sinh từ dữ liệu bằng `node tools/tao-am-thanh.js`; sửa lời bài thì chạy lại.
 
@@ -257,17 +257,21 @@ Tệp này sinh từ dữ liệu bằng `node tools/tao-am-thanh.js`; sửa lờ
 | cau-03.mp3 | Mua vôi chợ Quán chợ Cầu |
 | cau-04.mp3 | Mua cau Nam Phổ mua trầu chợ Dinh |
 
-### Bài 19 – Trống cơm (`audio/trong-com/`): 7 tệp · giọng hát, Bắc Bộ
+### Bài 19 – Trống cơm (`audio/trong-com/`): 11 tệp · giọng hát, Bắc Bộ
 
 | Tệp | Lời |
 |---|---|
 | ca-bai.mp3 | Cả bài |
 | cau-01.mp3 | Tình bằng có cái trống cơm |
 | cau-02.mp3 | Khen ai khéo vỗ, ố mấy bông mà nên bông |
-| cau-03.mp3 | Một bầy tang tình con nhện |
-| cau-04.mp3 | Ố mấy giăng tơ, ố mấy giăng tơ |
-| cau-05.mp3 | Một bầy tang tình con nhện ơi |
-| cau-06.mp3 | Nó ra ố mấy đường tơ |
+| cau-03.mp3 | Một đàn tang tình con xít |
+| cau-04.mp3 | Ố mấy lội, lội, lội sông |
+| cau-05.mp3 | Ố mấy đi tìm, em nhớ thương ai |
+| cau-06.mp3 | Đôi con mắt ố mấy lim dim |
+| cau-07.mp3 | Một bầy tang tình con nhện |
+| cau-08.mp3 | Ô ố ô ô mấy giăng tơ |
+| cau-09.mp3 | Giăng tơ ô mấy đi tìm, em nhớ thương ai |
+| cau-10.mp3 | Duyên nợ khách tang bồng |
 
 ### Bài 20 – Cò lả (`audio/co-la/`): 6 tệp · giọng hát, Bắc Bộ
 

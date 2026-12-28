@@ -288,11 +288,11 @@ window.HAT_CA_EN = {
       cho: "At home; use a cardboard box, an upturned pot or a tabletop as a drum",
       anToan: "Tap with your hands or gently with chopsticks; never tap glass.",
       thuThach: ["Sing or say the words for your grandparents or parents", "Make a drum from a cardboard box and tap the beat of the song", "Find out with your parents: besides the rice drum, what other drums does Vietnam have?"],
-      diBan: "Main words, common version; when sung there are many filler sounds (tình bằng, tang tình, ố mấy…) and repeated lines, different in each version. The full song has more verses.",
+      diBan: "Words from the common version (re-checked 28-12-2026). When sung, the lines “Ố mấy bông mà nên bông”, “Một đàn tang tình con xít”, “Đôi con mắt ố mấy lim dim” and “Duyên nợ khách tang bồng” are usually sung twice; the filler sounds (tình bằng, tang tình, ố mấy…) differ between versions.",
       goiY: {
         nghe: "Folk songs have many filler sounds; let learners listen and chant to the beat – no need to sing the exact melody yet. Once the school's sung recording is available, listen many times before singing along.",
         hieu: "Explain the filler sounds: “tình bằng”, “tang tình”, “ố mấy” make the song flow and don't need translating. If possible, show a picture of a rice drum (trống cơm).",
-        nho: "Learn lines 1 and 3 first (“Tình bằng có cái trống cơm”, “Một bầy tang tình con nhện”); the later lines repeat a lot.",
+        nho: "Learn lines 1 and 7 first (“Tình bằng có cái trống cơm”, “Một bầy tang tình con nhện”); when sung, many lines are repeated twice.",
         choi: "Ask for words that rhyme with “cơm” (thơm, rơm, đơm…).",
         cungChoi: "Drumming the beat helps learners feel the pulse of the song. This is a music activity for the song, not a separate folk game."
       }

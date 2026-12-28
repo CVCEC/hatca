@@ -70,7 +70,7 @@ Ghi chú: các "dị bản" dưới đây cũng là ghi theo trí nhớ, **chưa
 - Dị bản hay gặp (cần đối chiếu): "Ru em em théc cho muồi" (tiếng Huế); bản đủ còn kể thêm các chợ khác.
 
 ### Bài 19 · `trong-com` · Trống cơm (dân ca Bắc Bộ)
-- Lời hiện tại: Tình bằng có cái trống cơm / Khen ai khéo vỗ, ố mấy bông mà nên bông / Một bầy tang tình con nhện / Ố mấy giăng tơ, ố mấy giăng tơ / Một bầy tang tình con nhện ơi / Nó ra ố mấy đường tơ
+- Sửa 28-12-2026 (chị Trang báo sai lời; đối chiếu dotchuoinon.com và t-van.net, cùng một bản): Tình bằng có cái trống cơm / Khen ai khéo vỗ, ố mấy bông mà nên bông / Một đàn tang tình con xít / Ố mấy lội, lội, lội sông / Ố mấy đi tìm, em nhớ thương ai / Đôi con mắt ố mấy lim dim / Một bầy tang tình con nhện / Ô ố ô ô mấy giăng tơ / Giăng tơ ô mấy đi tìm, em nhớ thương ai / Duyên nợ khách tang bồng. Bỏ lời cũ (câu 4–6 không đúng bản phổ biến).
 - Chỗ ngờ: câu 4–6 và tiếng đệm "ố mấy" hay "ấy mấy"; thứ tự câu lặp.
 - Cần đối chiếu: bản ký âm dân ca quan họ / đồng bằng Bắc Bộ đã in; bài đủ còn các lời khác.
 

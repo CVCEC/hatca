@@ -1373,21 +1373,25 @@ window.HAT_CA = {
       en: "The rice drum",
       mien: "Bắc Bộ",
       nguon: "Dân ca đồng bằng Bắc Bộ",
-      diBan: "Lời chính, bản phổ biến; khi hát có nhiều tiếng đệm (tình bằng, tang tình, ố mấy…) và câu lặp, mỗi bản hát khác nhau. Bài đủ còn những lời khác.",
+      diBan: "Lời theo bản phổ biến (đối chiếu lại 28-12-2026). Khi hát, các câu “Ố mấy bông mà nên bông”, “Một đàn tang tình con xít”, “Đôi con mắt ố mấy lim dim”, “Duyên nợ khách tang bồng” thường hát lặp hai lần; tiếng đệm (tình bằng, tang tình, ố mấy…) mỗi bản hát một khác.",
       troChoi: "Gõ trống theo nhịp",
       tempo: { cham: 66, vua: 84 },
-      amThanh: true,
+      amThanh: false,
       loi: [
         "Tình bằng có cái trống cơm",
         "Khen ai khéo vỗ, ố mấy bông mà nên bông",
+        "Một đàn tang tình con xít",
+        "Ố mấy lội, lội, lội sông",
+        "Ố mấy đi tìm, em nhớ thương ai",
+        "Đôi con mắt ố mấy lim dim",
         "Một bầy tang tình con nhện",
-        "Ố mấy giăng tơ, ố mấy giăng tơ",
-        "Một bầy tang tình con nhện ơi",
-        "Nó ra ố mấy đường tơ"
+        "Ô ố ô ô mấy giăng tơ",
+        "Giăng tơ ô mấy đi tìm, em nhớ thương ai",
+        "Duyên nợ khách tang bồng"
       ],
       gioiThieu: {
-        vi: "Trống cơm là một loại trống nhỏ, dài, hai mặt bịt da. Khi chơi, người ta lấy cơm nghiền dán lên mặt trống để tiếng trống êm và vang hơn, vì thế mới gọi là trống cơm. Bài dân ca khen người khéo vỗ trống, rồi hát vui về bầy nhện giăng tơ. Những tiếng “tình bằng”, “tang tình”, “ố mấy” là tiếng đệm cho câu hát thêm mượt, thêm vui.",
-        en: "The trống cơm (rice drum) is a small, long drum with two skin heads. Players press a little mashed rice onto the drumheads to make the sound softer and richer – hence its name. The folk song praises whoever plays the drum so skilfully, then sings about a group of spiders spinning their threads. Words like “tình bằng”, “tang tình”, “ố mấy” are filler sounds that make the singing smooth and lively."
+        vi: "Trống cơm là một loại trống nhỏ, dài, hai mặt bịt da. Khi chơi, người ta lấy cơm nghiền dán lên mặt trống để tiếng trống êm và vang hơn, vì thế mới gọi là trống cơm. Bài dân ca khen người khéo vỗ trống, rồi hát về đàn chim xít lội sông, bầy nhện giăng tơ đi tìm người thương. Câu cuối “duyên nợ khách tang bồng” nói về người đi xa bốn phương. Những tiếng “tình bằng”, “tang tình”, “ố mấy” là tiếng đệm cho câu hát thêm mượt, thêm vui.",
+        en: "The trống cơm (rice drum) is a small, long drum with two skin heads. Players press a little mashed rice onto the drumheads to make the sound softer and richer – hence its name. The folk song praises whoever plays the drum so skilfully, then sings of a flock of swamphens (con xít) wading across the river and spiders spinning threads as they go looking for someone dear. The last line, “duyên nợ khách tang bồng”, is about a traveller who roams far and wide. Words like “tình bằng”, “tang tình”, “ố mấy” are filler sounds that make the singing smooth and lively."
       },
       tuKho: [
         { tu: "trống cơm", hinh: "🥁", nghia: "trống nhỏ, dài, hai mặt; dán cơm nghiền lên mặt trống để chỉnh tiếng", en: "a small two-headed drum; mashed rice on the heads tunes its sound" },
@@ -1396,6 +1400,9 @@ window.HAT_CA = {
         { tu: "bầy", hinh: "👪", nghia: "đàn, nhiều con cùng loại ở với nhau", en: "a group of animals" },
         { tu: "con nhện", hinh: "🕷️", nghia: "con vật nhỏ, tám chân, giăng tơ làm lưới", en: "spider" },
         { tu: "giăng tơ", hinh: "🕸️", nghia: "kéo sợi tơ mỏng ra thành lưới", en: "to spin a web" },
+        { tu: "con xít", hinh: "🐦", nghia: "chim xít, loài chim lông xanh tím, chân dài, hay lội ở ruộng, đầm", en: "purple swamphen, a wading bird of marshes and rice fields" },
+        { tu: "lim dim", hinh: "😌", nghia: "mắt nhắm hờ, chưa nhắm hẳn", en: "half-closed (eyes)" },
+        { tu: "khách tang bồng", hinh: "🧳", nghia: "người đi xa bốn phương", en: "a traveller who roams far and wide" },
         { tu: "tình bằng, tang tình, ố mấy", hinh: "🎵", nghia: "tiếng đệm trong câu hát, không cần tìm nghĩa", en: "filler sounds in the song" }
       ],
       cauHoi: [
@@ -1410,7 +1417,7 @@ window.HAT_CA = {
         { hoi: "“Tang tình”, “ố mấy” là gì?", en: "What are “tang tình” and “ố mấy”?",
           chon: [{ chu: "Tiếng đệm cho câu hát", hinh: "🎵" }, { chu: "Tên con vật", hinh: "🐾" }, { chu: "Tên món ăn", hinh: "🍲" }], dung: 0 }
       ],
-      dienTu: [[0, "trống"], [0, "cơm"], [1, "vỗ"], [2, "nhện"], [3, "tơ"], [5, "đường"]],
+      dienTu: [[0, "trống"], [0, "cơm"], [1, "vỗ"], [2, "xít"], [3, "sông"], [6, "nhện"], [7, "tơ"]],
       nhieu: ["chiêng", "sáo", "cá", "lưới", "mèo"],
       vanCap: [["cơm", "thơm"], ["trống", "cống"], ["tơ", "cờ"], ["vỗ", "gỗ"], ["khen", "đèn"]],
       cungChoi: {
@@ -1434,7 +1441,7 @@ window.HAT_CA = {
       goiY: {
         nghe: "Dân ca có nhiều tiếng đệm; cho bé nghe và đọc theo nhịp, chưa cần hát đúng làn điệu. Khi có bản thu giọng hát của trường, nghe nhiều lần trước khi hát theo.",
         hieu: "Giải thích tiếng đệm: “tình bằng”, “tang tình”, “ố mấy” làm câu hát mềm mại, không cần dịch. Nếu có thể, cho bé xem tranh chiếc trống cơm.",
-        nho: "Học thuộc câu 1 và câu 3 trước (“Tình bằng có cái trống cơm”, “Một bầy tang tình con nhện”); các câu sau lặp lại nhiều.",
+        nho: "Học thuộc câu 1 và câu 7 trước (“Tình bằng có cái trống cơm”, “Một bầy tang tình con nhện”); khi hát, nhiều câu được hát lặp hai lần.",
         choi: "Hỏi bé tìm tiếng vần với “cơm” (thơm, rơm, đơm…).",
         cungChoi: "Gõ trống theo nhịp giúp bé cảm được phách của câu hát. Đây là hoạt động âm nhạc theo bài, không phải trò chơi dân gian riêng."
       }
