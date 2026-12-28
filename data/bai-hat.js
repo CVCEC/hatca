@@ -1299,7 +1299,7 @@ window.HAT_CA = {
     {
       ma: "ly-cay-bong", so: 18, phan: "baihat", trangThai: "san-sang",
       // Bản hát mẫu trên YouTube (chị Trang chọn 28-12-2026); chỉ tải khi người học bấm nút.
-      banMau: { youtube: "2bt9ZYSrBKY", kenh: "Diệu Đức" },
+      banMau: { youtube: "2bt9ZYSrBKY", kenh: "Kết Nối Huế Thương (Diệu Đức hát)" },
       ten: "Ru em (hát ru xứ Huế)",
       en: "A Huế lullaby",
       mien: "Trung Bộ",
@@ -1372,7 +1372,7 @@ window.HAT_CA = {
     {
       ma: "trong-com", so: 19, phan: "baihat", trangThai: "san-sang",
       // Bản hát mẫu trên YouTube (chị Trang chọn 28-12-2026); chỉ tải khi người học bấm nút.
-      banMau: { youtube: "S43wSzXRtbQ", kenh: "Nhà hát Dân ca Quan họ Bắc Ninh" },
+      banMau: { youtube: "S43wSzXRtbQ", kenh: "NS Văn Hanh DCQHBN (các nghệ sĩ Nhà hát Dân ca Quan họ Bắc Ninh)" },
       ten: "Trống cơm",
       en: "The rice drum",
       mien: "Bắc Bộ",
@@ -1526,7 +1526,7 @@ window.HAT_CA = {
     {
       ma: "ly-con-sao", so: 21, phan: "baihat", trangThai: "san-sang",
       // Bản hát mẫu trên YouTube (chị Trang chọn 28-12-2026); chỉ tải khi người học bấm nút.
-      banMau: { youtube: "sjnPZ1o_fvc", kenh: "Hoàng Công Dụng" },
+      banMau: { youtube: "RLZXOTOwqX0", kenh: "SOHATV" },
       ten: "Cái ngủ mày ngủ cho lâu",
       en: "Sleep, stay a long while",
       mien: "Bắc Bộ",
