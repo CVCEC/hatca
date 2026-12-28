@@ -20,3 +20,4 @@ audio/xia-ca-me/ca-bai.mp3
 audio/trong-com/ca-bai.mp3
 audio/ly-cay-bong/ca-bai.mp3
 audio/ly-con-sao/ca-bai.mp3
+audio/vi-dau/ca-bai.mp3
