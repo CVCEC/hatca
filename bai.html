@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/hat-ca.css?v=9">
+<link rel="stylesheet" href="css/hat-ca.css?v=10">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
-<script src="data/bai-hat.js?v=8"></script>
+<script src="data/bai-hat.js?v=9"></script>
 <script src="data/bai-hat-en.js?v=6"></script>
 <script src="js/chung.js?v=3"></script>
 </head>
@@ -293,6 +293,30 @@
   }
 
   /* =============== BƯỚC 1: NGHE & ĐỌC THEO =============== */
+  /* ---------- Bản hát mẫu trên YouTube (b.banMau = { youtube: mã video, kenh: tên kênh }) ----------
+     Chỉ tải khung YouTube (youtube-nocookie, rel=0) khi người học bấm nút, để không gửi gì sang YouTube trước đó. */
+  function veBanMau(cha) {
+    if (!b.banMau || !/^[\w-]{11}$/.test(b.banMau.youtube)) return false;
+    var k = tao("div", "hc-ban-mau");
+    var n = nutBt("ttv-nut-phu", "loa", T("Nghe bản hát mẫu (YouTube)", "Listen to a sung version (YouTube)"), function () {
+      dungGiong();
+      var v = tao("div", "hc-video");
+      var f = tao("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.banMau.youtube + "?rel=0&playsinline=1&autoplay=1";
+      f.title = T("Bản hát mẫu: ", "Sung version: ") + b.ten;
+      f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+      f.setAttribute("allowfullscreen", ""); f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      v.appendChild(f); k.replaceChild(v, n);
+    });
+    k.appendChild(n);
+    var gc = tao("p", "hc-nho-chu", T("Bản hát mẫu từ YouTube, kênh ", "A sung version from YouTube, channel "));
+    gc.appendChild(chuVi("span", null, b.banMau.kenh));
+    gc.appendChild(document.createTextNode(T(". Video mở trên YouTube khi bấm nút.", ". The video opens from YouTube when you tap the button.")));
+    k.appendChild(gc);
+    cha.appendChild(k);
+    return true;
+  }
+
   function veNghe(noi) {
     var t = the(T("Lời bài", "Lyrics")), o = veLoi(t, { ngheCau: true });
     var hang = tao("div", "hc-hang-nut");
@@ -316,6 +340,7 @@
     hang.appendChild(nutDoc); hang.appendChild(chonNhip());
     hang.appendChild(nutBt("ttv-nut-phu", "loa", T("Nghe cả bài", "Listen to the whole piece"), function () { phatGiong(HC.tepCaBai(b), b.loi.join(". ")); }));
     t.appendChild(hang);
+    veBanMau(t);
 
     // Ô vỗ tay: chạm đúng lúc mõ gõ thì sáng xanh
     var vo = tao("div", "hc-vo-tay"), nutVo = nut("", "👏", null), ketQua = tao("p", null, T("Vỗ tay vào đây theo nhịp nhé! Mỗi tiếng một cái vỗ.", "Clap here to the beat! One clap for each syllable."));
@@ -698,6 +723,10 @@
       v.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       v.setAttribute("aria-label", T("Video học hát bài ", "Singing lesson video: ") + b.ten);
       k.appendChild(v);
+    } else if (b.banMau) {
+      k = null;
+      o.appendChild(tao("p", "hc-phu", T("Video của thầy cô đang được chuẩn bị. Trong lúc chờ, các bạn nghe bản hát mẫu và hát theo nhé.", "The teacher's video is on its way. Meanwhile, listen to a sung version and sing along.")));
+      veBanMau(o);
     } else {
       k.classList.add("cho");
       var im = tao("img"); im.src = HC.trau("trau-listening.png"); im.alt = ""; k.appendChild(im);
@@ -705,7 +734,7 @@
       var phu = tao("span", null, T("Video coming soon", "The music teacher's video will be added here.")); phu.lang = "en"; k.appendChild(phu);
       k.setAttribute("role", "img"); k.setAttribute("aria-label", T("Video học hát đang cập nhật", "Singing lesson video coming soon"));
     }
-    o.appendChild(k);
+    if (k) o.appendChild(k);
     noi.appendChild(o);
   }
 

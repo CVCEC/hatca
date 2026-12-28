@@ -549,3 +549,8 @@ main.hc-bai { padding: 0 14px 32px; }
   .hc-o-than { padding: 10px 12px; gap: 6px; min-width: 0; }
   .hc-nghe { top: 10px; right: 10px; }
 }
+
+/* Bản hát mẫu YouTube (28-12-2026) */
+.hc-ban-mau { margin-top: 12px; }
+.hc-ban-mau .ttv-nut-phu { min-height: 44px; }
+.hc-video iframe { display: block; width: 100%; height: 100%; border: 0; }
